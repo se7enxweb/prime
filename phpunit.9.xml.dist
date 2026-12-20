@@ -2,9 +2,12 @@
 <!--
   PHPUnit 9.6 configuration, used on PHP 7.4, 8.0 and 8.1 (PHPUnit 11 needs PHP 8.2+).
   Same suite, exclusions and groups as phpunit.xml.dist; keep the two in step.
+  PHP warnings, notices and deprecations are reported, not turned into exceptions,
+  as PHPUnit 10+ does with phpunit.xml.dist (old dev dependencies such as
+  doctrine/orm 2.4 raise compile warnings on PHP 7.3+).
   Run: phpunit -c phpunit.9.xml.dist (a PHPUnit 9.6 PHAR or global install)
 -->
-<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd" backupGlobals="false" colors="true" bootstrap="vendor/autoload.php" convertDeprecationsToExceptions="false">
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd" backupGlobals="false" colors="true" bootstrap="vendor/autoload.php" convertDeprecationsToExceptions="false" convertWarningsToExceptions="false" convertNoticesToExceptions="false">
   <php>
     <ini name="error_reporting" value="-1"/>
     <ini name="intl.default_locale" value="en"/>
@@ -80,6 +83,9 @@
     <exclude>
       <group>benchmark</group>
       <group>intl-data</group>
+      <!-- need a terminal / the live internet; CI runs them in separate steps -->
+      <group>tty</group>
+      <group>network</group>
     </exclude>
   </groups>
 </phpunit>

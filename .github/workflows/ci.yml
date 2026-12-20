@@ -82,3 +82,13 @@ jobs:
         run: |
           phpunit --version
           phpunit -c ${{ matrix.config }} --no-coverage
+
+      - name: Run terminal tests (group tty, under a pseudo-terminal)
+        shell: 'script -q -e -c "bash --noprofile --norc -eo pipefail {0}"'
+        run: phpunit -c ${{ matrix.config }} --no-coverage --group tty
+
+      # Compares Response reason phrases with the live IANA registry, which
+      # changes over time (RFC 9110 renamed 413 and 422); reported, not blocking.
+      - name: Run network tests (group network, informational)
+        continue-on-error: true
+        run: phpunit -c ${{ matrix.config }} --no-coverage --group network

@@ -75,6 +75,9 @@
     <exclude>
       <group>benchmark</group>
       <group>intl-data</group>
+      <!-- need a terminal / the live internet; CI runs them in separate steps -->
+      <group>tty</group>
+      <group>network</group>
     </exclude>
   </groups>
   <source>
