@@ -55,6 +55,11 @@ jobs:
           coverage: none
           tools: composer:v2, phpunit:${{ matrix.phpunit }}
 
+      - name: Show PHP environment
+        run: |
+          php -v
+          php -r 'echo "libxml ", LIBXML_DOTTED_VERSION, ", ICU ", defined("INTL_ICU_VERSION") ? INTL_ICU_VERSION : "none", PHP_EOL;'
+
       - name: Validate composer.json
         run: composer validate --no-check-publish --no-check-lock
 

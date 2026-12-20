@@ -146,8 +146,14 @@ EOF
         , 'UTF-8');
 
         $errors = libxml_get_errors();
-        $this->assertCount(1, $errors);
-        $this->assertEquals("Tag nav invalid\n", $errors[0]->message);
+        if (\LIBXML_VERSION >= 21400) {
+            // libxml2 2.14 parses HTML with an HTML5 tokenizer and accepts
+            // unknown tags such as <nav> without reporting an error.
+            $this->assertCount(0, $errors);
+        } else {
+            $this->assertCount(1, $errors);
+            $this->assertEquals("Tag nav invalid\n", $errors[0]->message);
+        }
 
         libxml_clear_errors();
         libxml_use_internal_errors($internalErrors);
