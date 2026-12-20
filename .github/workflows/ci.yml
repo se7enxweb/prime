@@ -19,6 +19,11 @@ jobs:
     name: PHP ${{ matrix.php }} (PHPUnit ${{ matrix.phpunit }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # The package replaces symfony/* at self.version; on a feature branch or
+      # a pull request the root version would be dev-<branch>, which satisfies
+      # no ~2.x constraint of the dependencies (security-acl, monolog-bundle).
+      COMPOSER_ROOT_VERSION: 2.9.x-dev
     strategy:
       fail-fast: false
       matrix:
@@ -55,10 +60,11 @@ jobs:
 
       - name: Lint (php -l)
         run: |
-          # Test fixtures that are compared as text (not executed) may hold PHP 8-only
-          # syntax or deliberate name clashes; they are linted on PHP 8.0+ only.
-          if php -r 'exit(PHP_VERSION_ID >= 80000 ? 0 : 1);'; then EXCL='^$'; else EXCL='/Tests/(.*/)?Fixtures/'; fi
-          find src -name '*.php' -print | grep -vE "$EXCL" | tr '\n' '\0' \
+          # Test fixtures are left out: some are expected dumper output compared as
+          # text (services1-1.php declares a class whose name it also imports), some
+          # are loaded only on the PHP versions they are written for. The fixtures
+          # that run are exercised by the test suite below.
+          find src -name '*.php' -print | grep -vE '/Tests/(.*/)?Fixtures/' | tr '\n' '\0' \
             | xargs -0 -n 50 -P 4 sh -c 'for f do out=$(php -l "$f" 2>&1) || { echo "$out"; exit 1; }; done' sh
 
       - name: Install dependencies
