@@ -24,8 +24,28 @@ class ConcreteProxy extends AbstractProxy
 {
 }
 
-class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \SessionHandlerInterface
+class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \SessionHandlerInterface, \SessionIdInterface, \SessionUpdateTimestampHandlerInterface
 {
+    // PHP 8.6 warns when a SessionHandlerInterface class lacks create_sid() and
+    // validateId(), which PHP 9 will require; the double implements them.
+    #[\ReturnTypeWillChange]
+    public function create_sid()
+    {
+        return 'id';
+    }
+
+    #[\ReturnTypeWillChange]
+    public function validateId($id)
+    {
+        return true;
+    }
+
+    #[\ReturnTypeWillChange]
+    public function updateTimestamp($id, $data)
+    {
+        return true;
+    }
+
     public function open($savePath, $sessionName): bool
     {
         return false;

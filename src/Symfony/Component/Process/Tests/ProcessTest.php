@@ -461,6 +461,12 @@ class ProcessTest extends TestCase
         $this->assertGreaterThan(0, $process->getExitCode());
     }
 
+    /**
+     * Needs a terminal (/dev/tty); run with --group tty.
+     *
+     * @group tty
+     */
+    #[Group('tty')]
     public function testTTYCommand()
     {
         if ('\\' === \DIRECTORY_SEPARATOR) {
@@ -476,6 +482,12 @@ class ProcessTest extends TestCase
         $this->assertSame(Process::STATUS_TERMINATED, $process->getStatus());
     }
 
+    /**
+     * Needs a terminal (/dev/tty); run with --group tty.
+     *
+     * @group tty
+     */
+    #[Group('tty')]
     public function testTTYCommandExitCode()
     {
         if ('\\' === \DIRECTORY_SEPARATOR) {

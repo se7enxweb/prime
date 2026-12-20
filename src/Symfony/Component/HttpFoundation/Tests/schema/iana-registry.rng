@@ -53,6 +53,9 @@
       <optional>
         <attribute name="lastupdated"><ref name="genericDate"/></attribute>
       </optional>
+      <optional>
+        <attribute name="section"><text/></attribute>
+      </optional>
       <choice>
         <group>
           <attribute name="type"><value>uri</value></attribute>
@@ -117,6 +120,7 @@
       <zeroOrMore>
         <text/>
         <optional><ref name="xref"/></optional>
+        <optional><element name="artwork"><text/></element></optional>
       </zeroOrMore>
     </interleave>
   </define>

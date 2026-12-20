@@ -950,6 +950,11 @@ class ResponseTest extends ResponseTestCase
                 continue;
             }
 
+            // Provisional registrations are not part of a standard yet.
+            if (false !== strpos($description, '(TEMPORARY')) {
+                continue;
+            }
+
             if (preg_match('/^([0-9]+)\s*\-\s*([0-9]+)$/', $value, $matches)) {
                 for ($value = $matches[1]; $value <= $matches[2]; ++$value) {
                     $ianaCodesReasonPhrases[] = array($value, $description);
@@ -963,8 +968,13 @@ class ResponseTest extends ResponseTestCase
     }
 
     /**
+     * Compares the reason phrases with the live IANA registry, which changes
+     * over time; run with --group network.
+     *
+     * @group network
      * @dataProvider ianaCodesReasonPhrasesProvider
      */
+    #[Group('network')]
     #[DataProvider('ianaCodesReasonPhrasesProvider')]
     public function testReasonPhraseDefaultsAgainstIana($code, $reasonPhrase)
     {
