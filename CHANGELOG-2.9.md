@@ -52,6 +52,11 @@ It is NOT affiliated with Fabien Potencier or the upstream Symfony project.
  * Twig bridge: the `trans` and `transchoice` tags pass the template
    `Source` to `SyntaxError`; with Twig 2 a template name there turned the
    syntax error into a `TypeError`.
+ * Debug `ErrorHandler::handleFatalError()` stops probing the exception
+   handler stack when a handler it already collected comes back, instead
+   of looping until memory runs out.
+ * VarDumper `ReflectionCaster`: parameters of internal functions dump on
+   PHP 7 (PHP 7 throws a plain `Exception` from `getDefaultValue()` there).
 
 ### Test suite
 
@@ -63,6 +68,15 @@ It is NOT affiliated with Fabien Potencier or the upstream Symfony project.
    and 422 ("Unprocessable Content"); `Response::$statusTexts` keeps the
    2.8 phrases.
  * The bundled IANA registry schema accepts the current registry format.
+ * Tests that only PHPUnit 10+ could run use version-neutral helpers on
+   PHPUnit 9: a new `ExpectUserDeprecationMessageTrait` in the PhpUnit
+   bridge (autoload-dev), test-name and test-double helpers, and attributes
+   that shared a line with a brace now have their own line.
+ * `ErrorHandlerTest::testHandleFatalErrorOnHHVM` no longer hangs the
+   suite (it ran out of memory on PHP 7.4 to 8.4 and was skipped on 8.5+);
+   it runs on every PHP version.
+ * The `doctrine/doctrine-bundle` dev dependency is limited to 1.6 (1.10
+   clashes with doctrine/dbal 2.13 console options).
  * `phpunit.9.xml.dist` reports PHP warnings and notices instead of
    converting them to exceptions, as PHPUnit 10+ does.
  * The `ocramius/proxy-manager` dev dependency is limited to `~0.4|~1.0`
