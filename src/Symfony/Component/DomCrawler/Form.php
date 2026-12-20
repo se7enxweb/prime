@@ -315,7 +315,8 @@ class Form extends Link implements \ArrayAccess
      *
      * @throws \InvalidArgumentException if the field does not exist
      */
-    public function offsetGet($name): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($name)
     {
         return $this->fields->get($name);
     }

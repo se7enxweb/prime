@@ -176,7 +176,8 @@ class PhpEngine implements EngineInterface, \ArrayAccess
      *
      * @throws \InvalidArgumentException if the helper is not defined
      */
-    public function offsetGet(mixed $offset): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($offset)
     {
         return $this->get($offset);
     }
@@ -188,7 +189,7 @@ class PhpEngine implements EngineInterface, \ArrayAccess
      *
      * @return bool true if the helper is defined, false otherwise
      */
-    public function offsetExists(mixed $offset): bool
+    public function offsetExists($offset): bool
     {
         return isset($this->helpers[$offset]);
     }
@@ -199,7 +200,7 @@ class PhpEngine implements EngineInterface, \ArrayAccess
      * @param mixed $offset The helper name
      * @param mixed $value  An alias
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet($offset, $value): void
     {
         $this->set($offset, $value);
     }
@@ -211,7 +212,7 @@ class PhpEngine implements EngineInterface, \ArrayAccess
      *
      * @throws \LogicException
      */
-    public function offsetUnset(mixed $offset): void
+    public function offsetUnset($offset): void
     {
         throw new \LogicException(sprintf('You can\'t unset a helper (%s).', $offset));
     }

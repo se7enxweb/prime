@@ -44,7 +44,8 @@ class ArrayAccessibleResourceBundle implements \ArrayAccess, \IteratorAggregate,
         return null !== $this->bundleImpl->get($offset);
     }
 
-    public function offsetGet($offset): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($offset)
     {
         return $this->get($offset);
     }

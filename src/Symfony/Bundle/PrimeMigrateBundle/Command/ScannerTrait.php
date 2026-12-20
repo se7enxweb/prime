@@ -374,10 +374,9 @@ trait ScannerTrait
 
         foreach (self::formTypeMap() as $alias => $fqcn) {
             $className  = str_replace('::class', '', $fqcn);
-            $map[$alias] = match ($alias) {
-                'entity' => 'Symfony\\Bridge\\Doctrine\\Form\\Type\\EntityType',
-                default  => $coreNs . $className,
-            };
+            $map[$alias] = 'entity' === $alias
+                ? 'Symfony\\Bridge\\Doctrine\\Form\\Type\\EntityType'
+                : $coreNs . $className;
         }
 
         return $map;
