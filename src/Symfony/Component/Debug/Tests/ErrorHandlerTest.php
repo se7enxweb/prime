@@ -561,12 +561,11 @@ class ErrorHandlerTest extends TestCase
     #[Group('no-hhvm')]
     public function testHandleFatalErrorOnHHVM()
     {
-        if (\PHP_VERSION_ID >= 80500) {
-            $this->markTestSkipped('Skipped on PHP 8.5+: this HHVM emulation test can hang while probing exception handlers.');
-        }
-
         try {
             $handler = ErrorHandler::register();
+            // The handler logs the error_reporting() level in force; the
+            // runner does not always leave it at -1.
+            $level = error_reporting();
 
             $logger = $this->getMockBuilder('Psr\Log\LoggerInterface')->getMock();
             $logger
@@ -579,7 +578,7 @@ class ErrorHandlerTest extends TestCase
                         'type' => 1,
                         'file' => 'bar',
                         'line' => 123,
-                        'level' => -1,
+                        'level' => $level,
                         'stack' => array(456),
                     ))
                 )

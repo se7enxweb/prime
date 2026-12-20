@@ -660,6 +660,13 @@ class ErrorHandler
             }
             restore_exception_handler();
 
+            if ($handler !== $previousHandler && \in_array($handler, $handlers, true)) {
+                // A handler seen before came back: restore_exception_handler()
+                // no longer pops the stack and the probe would loop forever,
+                // collecting the same handlers until memory runs out.
+                $handler = null;
+                break;
+            }
             if ($handler !== $previousHandler) {
                 array_unshift($handlers, $handler);
                 $previousHandler = $handler;
