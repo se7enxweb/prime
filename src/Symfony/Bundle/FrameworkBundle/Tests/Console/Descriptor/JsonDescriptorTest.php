@@ -14,9 +14,10 @@ namespace Symfony\Bundle\FrameworkBundle\Tests\Console\Descriptor;
 
 use PHPUnit\Framework\Attributes\RequiresPhp;
 use Symfony\Bundle\FrameworkBundle\Console\Descriptor\JsonDescriptor;
-    #[RequiresPhp('5.4')]
 /**
+ * @requires PHP 5.4
  */
+    #[RequiresPhp('5.4')]
 class JsonDescriptorTest extends AbstractDescriptorTest
 {
     protected function getDescriptor()

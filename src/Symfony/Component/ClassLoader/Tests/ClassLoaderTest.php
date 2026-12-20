@@ -40,7 +40,11 @@ class ClassLoaderTest extends TestCase
         $this->assertCount(2, $fallback_dirs);
     }
 
-    #[DataProvider('getLoadClassTests')]    public function testLoadClass($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadClassTests
+     */
+    #[DataProvider('getLoadClassTests')]
+    public function testLoadClass($className, $testClassName, $message)
     {
         $loader = new ClassLoader();
         $loader->addPrefix('Namespaced2\\', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -57,7 +61,11 @@ class ClassLoaderTest extends TestCase
         );
     }
 
-    #[DataProvider('getLoadNonexistentClassTests')]    public function testLoadNonexistentClass($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadNonexistentClassTests
+     */
+    #[DataProvider('getLoadNonexistentClassTests')]
+    public function testLoadNonexistentClass($className, $testClassName, $message)
     {
         $loader = new ClassLoader();
         $loader->addPrefix('Namespaced2\\', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -124,7 +132,11 @@ class ClassLoaderTest extends TestCase
         set_include_path($includePath);
     }
 
-    #[DataProvider('getLoadClassFromFallbackTests')]    public function testLoadClassFromFallback($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadClassFromFallbackTests
+     */
+    #[DataProvider('getLoadClassFromFallbackTests')]
+    public function testLoadClassFromFallback($className, $testClassName, $message)
     {
         $loader = new ClassLoader();
         $loader->addPrefix('Namespaced2\\', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -144,7 +156,11 @@ class ClassLoaderTest extends TestCase
         );
     }
 
-    #[DataProvider('getLoadClassNamespaceCollisionTests')]    public function testLoadClassNamespaceCollision($namespaces, $className, $message)
+    /**
+     * @dataProvider getLoadClassNamespaceCollisionTests
+     */
+    #[DataProvider('getLoadClassNamespaceCollisionTests')]
+    public function testLoadClassNamespaceCollision($namespaces, $className, $message)
     {
         $loader = new ClassLoader();
         $loader->addPrefixes($namespaces);

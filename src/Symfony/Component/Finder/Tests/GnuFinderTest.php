@@ -16,9 +16,10 @@ use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Finder\Adapter\GnuFindAdapter;
 use Symfony\Component\Finder\Finder;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class GnuFinderTest extends FinderTest
 {
     public function testSymlinksNotResolved()

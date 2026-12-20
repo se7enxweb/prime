@@ -71,7 +71,11 @@ abstract class MergeCollectionListenerTest extends TestCase
 
     abstract protected function getData(array $data);
 
-    #[DataProvider('getBooleanMatrix1')]    public function testAddExtraEntriesIfAllowAdd($allowDelete)
+    /**
+     * @dataProvider getBooleanMatrix1
+     */
+    #[DataProvider('getBooleanMatrix1')]
+    public function testAddExtraEntriesIfAllowAdd($allowDelete)
     {
         $originalData = $this->getData(array(1 => 'second'));
         $newData = $this->getData(array(0 => 'first', 1 => 'second', 2 => 'third'));
@@ -92,7 +96,11 @@ abstract class MergeCollectionListenerTest extends TestCase
         $this->assertEquals($newData, $event->getData());
     }
 
-    #[DataProvider('getBooleanMatrix1')]    public function testAddExtraEntriesIfAllowAddDontOverwriteExistingIndices($allowDelete)
+    /**
+     * @dataProvider getBooleanMatrix1
+     */
+    #[DataProvider('getBooleanMatrix1')]
+    public function testAddExtraEntriesIfAllowAddDontOverwriteExistingIndices($allowDelete)
     {
         $originalData = $this->getData(array(1 => 'first'));
         $newData = $this->getData(array(0 => 'first', 1 => 'second'));
@@ -113,7 +121,11 @@ abstract class MergeCollectionListenerTest extends TestCase
         $this->assertEquals($this->getData(array(1 => 'first', 2 => 'second')), $event->getData());
     }
 
-    #[DataProvider('getBooleanMatrix1')]    public function testDoNothingIfNotAllowAdd($allowDelete)
+    /**
+     * @dataProvider getBooleanMatrix1
+     */
+    #[DataProvider('getBooleanMatrix1')]
+    public function testDoNothingIfNotAllowAdd($allowDelete)
     {
         $originalDataArray = array(1 => 'second');
         $originalData = $this->getData($originalDataArray);
@@ -135,7 +147,11 @@ abstract class MergeCollectionListenerTest extends TestCase
         $this->assertEquals($this->getData($originalDataArray), $event->getData());
     }
 
-    #[DataProvider('getBooleanMatrix1')]    public function testRemoveMissingEntriesIfAllowDelete($allowAdd)
+    /**
+     * @dataProvider getBooleanMatrix1
+     */
+    #[DataProvider('getBooleanMatrix1')]
+    public function testRemoveMissingEntriesIfAllowDelete($allowAdd)
     {
         $originalData = $this->getData(array(0 => 'first', 1 => 'second', 2 => 'third'));
         $newData = $this->getData(array(1 => 'second'));
@@ -156,7 +172,11 @@ abstract class MergeCollectionListenerTest extends TestCase
         $this->assertEquals($newData, $event->getData());
     }
 
-    #[DataProvider('getBooleanMatrix1')]    public function testDoNothingIfNotAllowDelete($allowAdd)
+    /**
+     * @dataProvider getBooleanMatrix1
+     */
+    #[DataProvider('getBooleanMatrix1')]
+    public function testDoNothingIfNotAllowDelete($allowAdd)
     {
         $originalDataArray = array(0 => 'first', 1 => 'second', 2 => 'third');
         $originalData = $this->getData($originalDataArray);
@@ -178,7 +198,11 @@ abstract class MergeCollectionListenerTest extends TestCase
         $this->assertEquals($this->getData($originalDataArray), $event->getData());
     }
 
-    #[DataProvider('getBooleanMatrix2')]    public function testRequireArrayOrTraversable($allowAdd, $allowDelete)
+    /**
+     * @dataProvider getBooleanMatrix2
+     */
+    #[DataProvider('getBooleanMatrix2')]
+    public function testRequireArrayOrTraversable($allowAdd, $allowDelete)
     {
         $this->expectException(\Symfony\Component\Form\Exception\UnexpectedTypeException::class);
 
@@ -203,7 +227,11 @@ abstract class MergeCollectionListenerTest extends TestCase
         $this->assertSame($originalData, $event->getData());
     }
 
-    #[DataProvider('getBooleanMatrix1')]    public function testDealWithNullOriginalDataIfAllowAdd($allowDelete)
+    /**
+     * @dataProvider getBooleanMatrix1
+     */
+    #[DataProvider('getBooleanMatrix1')]
+    public function testDealWithNullOriginalDataIfAllowAdd($allowDelete)
     {
         $originalData = null;
         $newData = $this->getData(array(0 => 'first', 1 => 'second', 2 => 'third'));
@@ -218,7 +246,11 @@ abstract class MergeCollectionListenerTest extends TestCase
         $this->assertSame($newData, $event->getData());
     }
 
-    #[DataProvider('getBooleanMatrix1')]    public function testDontDealWithNullOriginalDataIfNotAllowAdd($allowDelete)
+    /**
+     * @dataProvider getBooleanMatrix1
+     */
+    #[DataProvider('getBooleanMatrix1')]
+    public function testDontDealWithNullOriginalDataIfNotAllowAdd($allowDelete)
     {
         $originalData = null;
         $newData = $this->getData(array(0 => 'first', 1 => 'second', 2 => 'third'));

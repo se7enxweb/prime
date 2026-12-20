@@ -17,7 +17,11 @@ class UrlTypeTest extends TextTypeTest
 {
     const TESTED_TYPE = 'Symfony\Component\Form\Extension\Core\Type\UrlType';
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('url');
 

@@ -64,7 +64,11 @@ class ResolveInvalidReferencesPassTest extends TestCase
         $this->assertEquals(array(), $def->getProperties());
     }
 
-    #[Group('legacy')]    public function testStrictFlagIsPreserved()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testStrictFlagIsPreserved()
     {
         $container = new ContainerBuilder();
         $container->register('bar');

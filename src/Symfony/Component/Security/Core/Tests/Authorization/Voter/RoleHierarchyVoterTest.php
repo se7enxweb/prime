@@ -19,7 +19,11 @@ use Symfony\Component\Security\Core\Role\RoleHierarchy;
 
 class RoleHierarchyVoterTest extends RoleVoterTest
 {
-    #[DataProvider('getVoteTests')]    public function testVote($roles, $attributes, $expected)
+    /**
+     * @dataProvider getVoteTests
+     */
+    #[DataProvider('getVoteTests')]
+    public function testVote($roles, $attributes, $expected)
     {
         $voter = new RoleHierarchyVoter(new RoleHierarchy(array('ROLE_FOO' => array('ROLE_FOOBAR'))));
 
@@ -33,7 +37,11 @@ class RoleHierarchyVoterTest extends RoleVoterTest
         ));
     }
 
-    #[DataProvider('getVoteWithEmptyHierarchyTests')]    public function testVoteWithEmptyHierarchy($roles, $attributes, $expected)
+    /**
+     * @dataProvider getVoteWithEmptyHierarchyTests
+     */
+    #[DataProvider('getVoteWithEmptyHierarchyTests')]
+    public function testVoteWithEmptyHierarchy($roles, $attributes, $expected)
     {
         $voter = new RoleHierarchyVoter(new RoleHierarchy(array()));
 

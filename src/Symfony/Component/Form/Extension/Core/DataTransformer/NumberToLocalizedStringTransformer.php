@@ -213,7 +213,12 @@ class NumberToLocalizedStringTransformer implements DataTransformerInterface
             }
         }
 
-        if (false !== $encoding = mb_detect_encoding($value, null, true)) {
+        // Since PHP 8.4 the intl extension reports the parse position as a byte
+        // offset; before, and in the Intl component stub, it is a character offset.
+        if (\PHP_VERSION_ID >= 80400 && \extension_loaded('intl')) {
+            $length = \strlen($value);
+            $remainder = substr($value, $position, $length);
+        } elseif (false !== $encoding = mb_detect_encoding($value, null, true)) {
             $length = mb_strlen($value, $encoding);
             $remainder = mb_substr($value, $position, $length, $encoding);
         } else {

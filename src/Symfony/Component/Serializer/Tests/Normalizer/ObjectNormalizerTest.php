@@ -103,7 +103,11 @@ class ObjectNormalizerTest extends TestCase
         $this->assertEquals('bar', $obj->bar);
     }
 
-    #[Group('legacy')]    public function testLegacyDenormalizeOnCamelCaseFormat()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyDenormalizeOnCamelCaseFormat()
     {
         $this->normalizer->setCamelizedAttributes(array('camel_case'));
         $obj = $this->normalizer->denormalize(
@@ -158,11 +162,12 @@ class ObjectNormalizerTest extends TestCase
         $this->assertEquals(array(1, 2, 3), $obj->getBaz());
     }
 
-    #[RequiresPhp('5.3.17')]
     /**
      * @see https://bugs.php.net/62715
      *
+     * @requires PHP 5.3.17
      */
+    #[RequiresPhp('5.3.17')]
     public function testConstructorDenormalizeWithOptionalDefaultArgument()
     {
         $obj = $this->normalizer->denormalize(
@@ -296,7 +301,11 @@ class ObjectNormalizerTest extends TestCase
         );
     }
 
-    #[DataProvider('provideCallbacks')]    public function testCallbacks($callbacks, $value, $result, $message)
+    /**
+     * @dataProvider provideCallbacks
+     */
+    #[DataProvider('provideCallbacks')]
+    public function testCallbacks($callbacks, $value, $result, $message)
     {
         $this->normalizer->setCallbacks($callbacks);
 

@@ -32,7 +32,11 @@ class PhpDocExtractorTest extends TestCase
         $this->extractor = new PhpDocExtractor();
     }
 
-    #[DataProvider('typesProvider')]    public function testExtract($property, ?array $type, $shortDescription, $longDescription)
+    /**
+     * @dataProvider typesProvider
+     */
+    #[DataProvider('typesProvider')]
+    public function testExtract($property, ?array $type, $shortDescription, $longDescription)
     {
         $this->assertEquals($type, $this->extractor->getTypes('Symfony\Component\PropertyInfo\Tests\Fixtures\Dummy', $property));
         $this->assertSame($shortDescription, $this->extractor->getShortDescription('Symfony\Component\PropertyInfo\Tests\Fixtures\Dummy', $property));

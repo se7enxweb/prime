@@ -19,7 +19,11 @@ use Symfony\Component\HttpFoundation\RequestMatcher;
 
 class RequestMatcherTest extends TestCase
 {
-    #[DataProvider('getMethodData')]    public function testMethod($requestMethod, $matcherMethod, $isMatch)
+    /**
+     * @dataProvider getMethodData
+     */
+    #[DataProvider('getMethodData')]
+    public function testMethod($requestMethod, $matcherMethod, $isMatch)
     {
         $matcher = new RequestMatcher();
         $matcher->matchMethod($matcherMethod);
@@ -62,7 +66,11 @@ class RequestMatcherTest extends TestCase
         $this->assertTrue($matcher->matches($httpRequest));
     }
 
-    #[DataProvider('getHostData')]    public function testHost($pattern, $isMatch)
+    /**
+     * @dataProvider getHostData
+     */
+    #[DataProvider('getHostData')]
+    public function testHost($pattern, $isMatch)
     {
         $matcher = new RequestMatcher();
         $request = Request::create('', 'get', array(), array(), array(), array('HTTP_HOST' => 'foo.example.com'));

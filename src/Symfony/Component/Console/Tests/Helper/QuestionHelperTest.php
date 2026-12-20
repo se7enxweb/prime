@@ -26,9 +26,10 @@ use Symfony\Component\Console\Question\ChoiceQuestion;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Symfony\Component\Console\Question\Question;
 
-#[Group('tty')]
 /**
+ * @group tty
  */
+#[Group('tty')]
 class QuestionHelperTest extends TestCase
 {
     public function testAskChoice()
@@ -301,7 +302,11 @@ class QuestionHelperTest extends TestCase
         $this->assertEquals('8AM', $dialog->ask($this->createInputInterfaceMock(), $this->createOutputInterface(), $question));
     }
 
-    #[DataProvider('getAskConfirmationData')]    public function testAskConfirmation($question, $expected, $default = true)
+    /**
+     * @dataProvider getAskConfirmationData
+     */
+    #[DataProvider('getAskConfirmationData')]
+    public function testAskConfirmation($question, $expected, $default = true)
     {
         $dialog = new QuestionHelper();
 
@@ -365,7 +370,11 @@ class QuestionHelperTest extends TestCase
         }
     }
 
-    #[DataProvider('simpleAnswerProvider')]    public function testSelectChoiceFromSimpleChoices($providedAnswer, $expectedValue)
+    /**
+     * @dataProvider simpleAnswerProvider
+     */
+    #[DataProvider('simpleAnswerProvider')]
+    public function testSelectChoiceFromSimpleChoices($providedAnswer, $expectedValue)
     {
         $possibleChoices = array(
             'My environment 1',
@@ -397,7 +406,11 @@ class QuestionHelperTest extends TestCase
         );
     }
 
-    #[DataProvider('specialCharacterInMultipleChoice')]    public function testSpecialCharacterChoiceFromMultipleChoiceList($providedAnswer, $expectedValue)
+    /**
+     * @dataProvider specialCharacterInMultipleChoice
+     */
+    #[DataProvider('specialCharacterInMultipleChoice')]
+    public function testSpecialCharacterChoiceFromMultipleChoiceList($providedAnswer, $expectedValue)
     {
         $possibleChoices = array(
             '.',
@@ -425,7 +438,11 @@ class QuestionHelperTest extends TestCase
         );
     }
 
-    #[DataProvider('mixedKeysChoiceListAnswerProvider')]    public function testChoiceFromChoicelistWithMixedKeys($providedAnswer, $expectedValue)
+    /**
+     * @dataProvider mixedKeysChoiceListAnswerProvider
+     */
+    #[DataProvider('mixedKeysChoiceListAnswerProvider')]
+    public function testChoiceFromChoicelistWithMixedKeys($providedAnswer, $expectedValue)
     {
         $possibleChoices = array(
             '0' => 'No environment',
@@ -458,7 +475,11 @@ class QuestionHelperTest extends TestCase
         );
     }
 
-    #[DataProvider('answerProvider')]    public function testSelectChoiceFromChoiceList($providedAnswer, $expectedValue)
+    /**
+     * @dataProvider answerProvider
+     */
+    #[DataProvider('answerProvider')]
+    public function testSelectChoiceFromChoiceList($providedAnswer, $expectedValue)
     {
         $possibleChoices = array(
             'env_1' => 'My environment 1',
@@ -519,7 +540,11 @@ class QuestionHelperTest extends TestCase
         $this->assertEquals('not yet', $dialog->ask($this->createInputInterfaceMock(false), $this->createOutputInterface(), $question));
     }
 
-    #[RequiresFunction('mb_strwidth')]    public function testChoiceOutputFormattingQuestionForUtf8Keys()
+    /**
+     * @requires function mb_strwidth
+     */
+    #[RequiresFunction('mb_strwidth')]
+    public function testChoiceOutputFormattingQuestionForUtf8Keys()
     {
         $question = 'Lorem ipsum?';
         $possibleChoices = array(

@@ -18,12 +18,17 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\ClassLoader\UniversalClassLoader;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyUniversalClassLoaderTest extends TestCase
 {
-    #[DataProvider('getLoadClassTests')]    public function testLoadClass($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadClassTests
+     */
+    #[DataProvider('getLoadClassTests')]
+    public function testLoadClass($className, $testClassName, $message)
     {
         $loader = new UniversalClassLoader();
         $loader->registerNamespace('Namespaced', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -85,7 +90,11 @@ class LegacyUniversalClassLoaderTest extends TestCase
         $this->assertArrayHasKey('Bas', $prefixes);
     }
 
-    #[DataProvider('getLoadClassFromFallbackTests')]    public function testLoadClassFromFallback($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadClassFromFallbackTests
+     */
+    #[DataProvider('getLoadClassFromFallbackTests')]
+    public function testLoadClassFromFallback($className, $testClassName, $message)
     {
         $loader = new UniversalClassLoader();
         $loader->registerNamespace('Namespaced', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -120,7 +129,11 @@ class LegacyUniversalClassLoaderTest extends TestCase
         $this->assertEquals(array(__DIR__.\DIRECTORY_SEPARATOR.'Fixtures/Namespaced/fallback'), $loader->getNamespaceFallbacks());
     }
 
-    #[DataProvider('getLoadClassNamespaceCollisionTests')]    public function testLoadClassNamespaceCollision($namespaces, $className, $message)
+    /**
+     * @dataProvider getLoadClassNamespaceCollisionTests
+     */
+    #[DataProvider('getLoadClassNamespaceCollisionTests')]
+    public function testLoadClassNamespaceCollision($namespaces, $className, $message)
     {
         $loader = new UniversalClassLoader();
         $loader->registerNamespaces($namespaces);
@@ -167,7 +180,11 @@ class LegacyUniversalClassLoaderTest extends TestCase
         );
     }
 
-    #[DataProvider('getLoadClassPrefixCollisionTests')]    public function testLoadClassPrefixCollision($prefixes, $className, $message)
+    /**
+     * @dataProvider getLoadClassPrefixCollisionTests
+     */
+    #[DataProvider('getLoadClassPrefixCollisionTests')]
+    public function testLoadClassPrefixCollision($prefixes, $className, $message)
     {
         $loader = new UniversalClassLoader();
         $loader->registerPrefixes($prefixes);

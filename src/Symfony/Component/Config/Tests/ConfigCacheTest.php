@@ -37,7 +37,11 @@ class ConfigCacheTest extends TestCase
         }
     }
 
-    #[DataProvider('debugModes')]    public function testCacheIsNotValidIfNothingHasBeenCached($debug)
+    /**
+     * @dataProvider debugModes
+     */
+    #[DataProvider('debugModes')]
+    public function testCacheIsNotValidIfNothingHasBeenCached($debug)
     {
         unlink($this->cacheFile); // remove tempnam() side effect
         $cache = new ConfigCache($this->cacheFile, $debug);
@@ -56,7 +60,11 @@ class ConfigCacheTest extends TestCase
         $this->assertTrue($cache->isFresh());
     }
 
-    #[DataProvider('debugModes')]    public function testIsFreshWhenNoResourceProvided($debug)
+    /**
+     * @dataProvider debugModes
+     */
+    #[DataProvider('debugModes')]
+    public function testIsFreshWhenNoResourceProvided($debug)
     {
         $cache = new ConfigCache($this->cacheFile, $debug);
         $cache->write('', array());

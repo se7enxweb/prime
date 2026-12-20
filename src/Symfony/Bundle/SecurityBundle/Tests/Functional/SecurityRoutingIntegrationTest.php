@@ -15,7 +15,11 @@ namespace Symfony\Bundle\SecurityBundle\Tests\Functional;
 use PHPUnit\Framework\Attributes\DataProvider;
 class SecurityRoutingIntegrationTest extends WebTestCase
 {
-    #[DataProvider('getConfigs')]    public function testRoutingErrorIsNotExposedForProtectedResourceWhenAnonymous($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testRoutingErrorIsNotExposedForProtectedResourceWhenAnonymous($config)
     {
         $client = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config));
         $client->request('GET', '/protected_resource');
@@ -23,7 +27,11 @@ class SecurityRoutingIntegrationTest extends WebTestCase
         $this->assertRedirect($client->getResponse(), '/login');
     }
 
-    #[DataProvider('getConfigs')]    public function testRoutingErrorIsExposedWhenNotProtected($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testRoutingErrorIsExposedWhenNotProtected($config)
     {
         $client = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config));
         $client->request('GET', '/unprotected_resource');
@@ -31,7 +39,11 @@ class SecurityRoutingIntegrationTest extends WebTestCase
         $this->assertEquals(404, $client->getResponse()->getStatusCode(), (string) $client->getResponse());
     }
 
-    #[DataProvider('getConfigs')]    public function testRoutingErrorIsNotExposedForProtectedResourceWhenLoggedInWithInsufficientRights($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testRoutingErrorIsNotExposedForProtectedResourceWhenLoggedInWithInsufficientRights($config)
     {
         $client = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config));
 
@@ -45,7 +57,11 @@ class SecurityRoutingIntegrationTest extends WebTestCase
         $this->assertNotEquals(404, $client->getResponse()->getStatusCode());
     }
 
-    #[DataProvider('getConfigs')]    public function testSecurityConfigurationForSingleIPAddress($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testSecurityConfigurationForSingleIPAddress($config)
     {
         $allowedClient = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config), array('REMOTE_ADDR' => '10.10.10.10'));
         $barredClient = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config), array('REMOTE_ADDR' => '10.10.20.10'));
@@ -54,7 +70,11 @@ class SecurityRoutingIntegrationTest extends WebTestCase
         $this->assertRestricted($barredClient, '/secured-by-one-ip');
     }
 
-    #[DataProvider('getConfigs')]    public function testSecurityConfigurationForMultipleIPAddresses($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testSecurityConfigurationForMultipleIPAddresses($config)
     {
         $allowedClientA = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config), array('REMOTE_ADDR' => '1.1.1.1'));
         $allowedClientB = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config), array('REMOTE_ADDR' => '2.2.2.2'));
@@ -65,7 +85,11 @@ class SecurityRoutingIntegrationTest extends WebTestCase
         $this->assertRestricted($barredClient, '/secured-by-two-ips');
     }
 
-    #[DataProvider('getConfigs')]    public function testSecurityConfigurationForExpression($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testSecurityConfigurationForExpression($config)
     {
         $allowedClient = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config), array('HTTP_USER_AGENT' => 'Firefox 1.0'));
         $this->assertAllowed($allowedClient, '/protected-via-expression');

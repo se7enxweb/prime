@@ -17,9 +17,10 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Compiler\ResolveParameterPlaceHoldersPass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyResolveParameterPlaceHoldersPassTest extends TestCase
 {
     public function testFactoryClassParametersShouldBeResolved()

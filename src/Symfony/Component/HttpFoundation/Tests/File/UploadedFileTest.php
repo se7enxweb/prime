@@ -234,7 +234,11 @@ class UploadedFileTest extends TestCase
         $this->assertTrue($file->isValid());
     }
 
-    #[DataProvider('uploadedFileErrorProvider')]    public function testIsInvalidOnUploadError($error)
+    /**
+     * @dataProvider uploadedFileErrorProvider
+     */
+    #[DataProvider('uploadedFileErrorProvider')]
+    public function testIsInvalidOnUploadError($error)
     {
         $file = new UploadedFile(
             __DIR__.'/Fixtures/test.gif',

@@ -22,13 +22,21 @@ use Symfony\Bridge\Doctrine\Test\DoctrineTestHelper;
 
 class ORMQueryBuilderLoaderTest extends TestCase
 {
-    #[Group('legacy')]    public function testItOnlyWorksWithQueryBuilderOrClosure()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testItOnlyWorksWithQueryBuilderOrClosure()
     {
         $this->expectException(\Symfony\Component\Form\Exception\UnexpectedTypeException::class);
 
         new ORMQueryBuilderLoader(new \stdClass());
     }
-    #[Group('legacy')]    public function testClosureRequiresTheEntityManager()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testClosureRequiresTheEntityManager()
     {
         $this->expectException(\Symfony\Component\Form\Exception\UnexpectedTypeException::class);
 
@@ -104,7 +112,11 @@ $loader->getEntitiesByIds('id', array(1, 2));
         $loader = new ORMQueryBuilderLoader($qb);
 $loader->getEntitiesByIds('id', array(1, '', 2, 3, 'foo', '9223372036854775808'));
     }
-    #[DataProvider('provideGuidEntityClasses')]    public function testFilterEmptyUuids($entityClass)
+    /**
+     * @dataProvider provideGuidEntityClasses
+     */
+    #[DataProvider('provideGuidEntityClasses')]
+    public function testFilterEmptyUuids($entityClass)
     {
         $em = DoctrineTestHelper::createTestEntityManager();
 

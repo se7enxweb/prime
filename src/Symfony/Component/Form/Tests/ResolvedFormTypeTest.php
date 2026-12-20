@@ -335,7 +335,11 @@ $this->assertSame('\stdClass', $builder->getDataClass());
         $this->resolvedType->finishView($view, $form, $options);
     }
 
-    #[DataProvider('provideValidNames')]    public function testGetName($name)
+    /**
+     * @dataProvider provideValidNames
+     */
+    #[DataProvider('provideValidNames')]
+    public function testGetName($name)
     {
         $this->type->expects($this->once())
             ->method('getName')
@@ -346,7 +350,11 @@ $this->assertSame('\stdClass', $builder->getDataClass());
 $this->assertSame($name, $resolvedType->getName());
     }
 
-    #[DataProvider('provideInvalidNames')]    public function testGetNameFailsIfInvalidChars($name)
+    /**
+     * @dataProvider provideInvalidNames
+     */
+    #[DataProvider('provideInvalidNames')]
+    public function testGetNameFailsIfInvalidChars($name)
     {
         $this->expectException(\Symfony\Component\Form\Exception\InvalidArgumentException::class);
 
@@ -386,7 +394,11 @@ $this->assertSame($name, $resolvedType->getName());
 $this->assertSame('my_prefix', $resolvedType->getBlockPrefix());
     }
 
-    #[Group('legacy')]    public function testBlockPrefixDefaultsToNameIfSet()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testBlockPrefixDefaultsToNameIfSet()
     {
         // Type without getBlockPrefix() method
         $type = $this->getMockBuilder('Symfony\Component\Form\FormTypeInterface')->getMock();
@@ -400,7 +412,11 @@ $this->assertSame('my_prefix', $resolvedType->getBlockPrefix());
 $this->assertSame('my_prefix', $resolvedType->getBlockPrefix());
     }
 
-    #[DataProvider('provideTypeClassBlockPrefixTuples')]    public function testBlockPrefixDefaultsToFQCNIfNoName($typeClass, $blockPrefix)
+    /**
+     * @dataProvider provideTypeClassBlockPrefixTuples
+     */
+    #[DataProvider('provideTypeClassBlockPrefixTuples')]
+    public function testBlockPrefixDefaultsToFQCNIfNoName($typeClass, $blockPrefix)
     {
 $resolvedType = new ResolvedFormType(new $typeClass());
 

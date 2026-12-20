@@ -25,12 +25,17 @@ use Twig\Node\Expression\ConstantExpression;
 use Twig\Parser;
 use Twig\Source;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyRenderTokenParserTest extends TestCase
 {
-    #[DataProvider('getTestsForRender')]    public function testCompile($source, $expected)
+    /**
+     * @dataProvider getTestsForRender
+     */
+    #[DataProvider('getTestsForRender')]
+    public function testCompile($source, $expected)
     {
         $env = new Environment($this->getMockBuilder('Twig\Loader\LoaderInterface')->getMock(), array('cache' => false, 'autoescape' => false, 'optimizations' => 0));
         $env->addTokenParser(new RenderTokenParser());

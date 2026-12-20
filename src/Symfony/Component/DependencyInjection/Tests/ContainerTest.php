@@ -32,7 +32,11 @@ class ContainerTest extends TestCase
         $this->assertEquals(array('foo' => 'bar'), $sc->getParameterBag()->all(), '__construct() takes an array of parameters as its first argument');
     }
 
-    #[DataProvider('dataForTestCamelize')]    public function testCamelize($id, $expected)
+    /**
+     * @dataProvider dataForTestCamelize
+     */
+    #[DataProvider('dataForTestCamelize')]
+    public function testCamelize($id, $expected)
     {
         $this->assertEquals($expected, Container::camelize($id), sprintf('Container::camelize("%s")', $id));
     }
@@ -53,7 +57,11 @@ class ContainerTest extends TestCase
         );
     }
 
-    #[DataProvider('dataForTestUnderscore')]    public function testUnderscore($id, $expected)
+    /**
+     * @dataProvider dataForTestUnderscore
+     */
+    #[DataProvider('dataForTestUnderscore')]
+    public function testUnderscore($id, $expected)
     {
         $this->assertEquals($expected, Container::underscore($id), sprintf('Container::underscore("%s")', $id));
     }
@@ -142,7 +150,11 @@ class ContainerTest extends TestCase
         $this->assertFalse($sc->has('foo'), '->set() with null service resets the service');
     }
 
-    #[Group('legacy')]    public function testSetDoesNotAllowPrototypeScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSetDoesNotAllowPrototypeScope()
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -150,7 +162,11 @@ class ContainerTest extends TestCase
         $c->set('foo', new \stdClass(), Container::SCOPE_PROTOTYPE);
     }
 
-    #[Group('legacy')]    public function testSetDoesNotAllowInactiveScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSetDoesNotAllowInactiveScope()
     {
         $this->expectException(\RuntimeException::class);
 
@@ -159,7 +175,11 @@ class ContainerTest extends TestCase
         $c->set('foo', new \stdClass(), 'foo');
     }
 
-    #[Group('legacy')]    public function testSetAlsoSetsScopedService()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSetAlsoSetsScopedService()
     {
         $c = new Container();
         $c->addScope(new Scope('foo'));
@@ -171,7 +191,11 @@ class ContainerTest extends TestCase
         $this->assertSame($foo, $scoped['foo']['foo'], '->set() sets a scoped service');
     }
 
-    #[Group('legacy')]    public function testSetAlsoCallsSynchronizeService()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSetAlsoCallsSynchronizeService()
     {
         $c = new ProjectServiceContainer();
         $c->addScope(new Scope('foo'));
@@ -246,7 +270,11 @@ class ContainerTest extends TestCase
         }
     }
 
-    #[Group('legacy')]    public function testGetReturnsNullOnInactiveScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetReturnsNullOnInactiveScope()
     {
         $sc = new ProjectServiceContainer();
         $this->assertNull($sc->get('inactive', ContainerInterface::NULL_ON_INVALID_REFERENCE));
@@ -300,7 +328,11 @@ class ContainerTest extends TestCase
         $this->assertNull($c->get('bar', ContainerInterface::NULL_ON_INVALID_REFERENCE));
     }
 
-    #[Group('legacy')]    public function testCannotResetInActiveScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCannotResetInActiveScope()
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\LogicException::class);
         $this->expectExceptionMessage('Resetting the container is not allowed when a scope is active.');
@@ -314,7 +346,11 @@ class ContainerTest extends TestCase
         $c->reset();
     }
 
-    #[Group('legacy')]    public function testResetAfterLeavingScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testResetAfterLeavingScope()
     {
         $c = new Container();
         $c->addScope(new Scope('foo'));
@@ -328,7 +364,11 @@ class ContainerTest extends TestCase
         $this->assertNull($c->get('bar', ContainerInterface::NULL_ON_INVALID_REFERENCE));
     }
 
-    #[Group('legacy')]    public function testEnterLeaveCurrentScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testEnterLeaveCurrentScope()
     {
         $container = new ProjectServiceContainer();
         $container->addScope(new Scope('foo'));
@@ -356,7 +396,11 @@ class ContainerTest extends TestCase
         $this->assertSame($scopedFoo1, $scopedFoo3);
     }
 
-    #[Group('legacy')]    public function testEnterLeaveScopeWithChildScopes()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testEnterLeaveScopeWithChildScopes()
     {
         $container = new Container();
         $container->addScope(new Scope('foo'));
@@ -386,7 +430,11 @@ class ContainerTest extends TestCase
         $this->assertFalse($container->has('a'));
     }
 
-    #[Group('legacy')]    public function testEnterScopeRecursivelyWithInactiveChildScopes()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testEnterScopeRecursivelyWithInactiveChildScopes()
     {
         $container = new Container();
         $container->addScope(new Scope('foo'));
@@ -427,7 +475,11 @@ class ContainerTest extends TestCase
         $this->assertTrue($container->has('a'));
     }
 
-    #[Group('legacy')]    public function testEnterChildScopeRecursively()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testEnterChildScopeRecursively()
     {
         $container = new Container();
         $container->addScope(new Scope('foo'));
@@ -462,7 +514,11 @@ class ContainerTest extends TestCase
         $this->assertTrue($container->has('a'));
     }
 
-    #[Group('legacy')]    public function testEnterScopeNotAdded()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testEnterScopeNotAdded()
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -470,7 +526,11 @@ class ContainerTest extends TestCase
         $container->enterScope('foo');
     }
 
-    #[Group('legacy')]    public function testEnterScopeDoesNotAllowInactiveParentScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testEnterScopeDoesNotAllowInactiveParentScope()
     {
         $this->expectException(\RuntimeException::class);
 
@@ -480,7 +540,11 @@ class ContainerTest extends TestCase
         $container->enterScope('bar');
     }
 
-    #[Group('legacy')]    public function testLeaveScopeNotActive()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLeaveScopeNotActive()
     {
         $container = new Container();
         $container->addScope(new Scope('foo'));
@@ -502,10 +566,12 @@ class ContainerTest extends TestCase
         }
     }
 
+    /**
+     * @dataProvider getLegacyBuiltInScopes
+     * @group legacy
+     */
     #[DataProvider('getLegacyBuiltInScopes')]
     #[Group('legacy')]
-    /**
-     */
     public function testAddScopeDoesNotAllowBuiltInScopes($scope)
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -514,7 +580,11 @@ class ContainerTest extends TestCase
         $container->addScope(new Scope($scope));
     }
 
-    #[Group('legacy')]    public function testAddScopeDoesNotAllowExistingScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testAddScopeDoesNotAllowExistingScope()
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -523,10 +593,12 @@ class ContainerTest extends TestCase
         $container->addScope(new Scope('foo'));
     }
 
+    /**
+     * @dataProvider getLegacyInvalidParentScopes
+     * @group legacy
+     */
     #[DataProvider('getLegacyInvalidParentScopes')]
     #[Group('legacy')]
-    /**
-     */
     public function testAddScopeDoesNotAllowInvalidParentScope($scope)
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -535,7 +607,11 @@ class ContainerTest extends TestCase
         $c->addScope(new Scope('foo', $scope));
     }
 
-    #[Group('legacy')]    public function testAddScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testAddScope()
     {
         $c = new Container();
         $c->addScope(new Scope('foo'));
@@ -550,7 +626,11 @@ class ContainerTest extends TestCase
         $this->assertSame(array('foo' => array('bar', 'baz'), 'bar' => array('baz'), 'baz' => array()), $this->getField($c, 'scopeChildren'));
     }
 
-    #[Group('legacy')]    public function testHasScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testHasScope()
     {
         $c = new Container();
 
@@ -599,7 +679,11 @@ class ContainerTest extends TestCase
         $this->assertFalse($c->initialized('throws_exception_on_service_configuration'));
     }
 
-    #[Group('legacy')]    public function testIsScopeActive()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testIsScopeActive()
     {
         $c = new Container();
 
@@ -634,6 +718,9 @@ class ContainerTest extends TestCase
     protected function getField($obj, $field)
     {
         $reflection = new \ReflectionProperty($obj, $field);
+        if (\PHP_VERSION_ID < 80100) {
+            $reflection->setAccessible(true);
+        }
 
         return $reflection->getValue($obj);
     }

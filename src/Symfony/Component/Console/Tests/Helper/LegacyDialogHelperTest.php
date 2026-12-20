@@ -22,9 +22,10 @@ use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\ConsoleOutput;
 use Symfony\Component\Console\Output\StreamOutput;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyDialogHelperTest extends TestCase
 {
     public function testSelect()
@@ -135,7 +136,11 @@ class LegacyDialogHelperTest extends TestCase
         $this->assertEquals('FooBundle', $dialog->ask($this->getOutputStream(), 'Please select a bundle', 'FrameworkBundle', $bundles));
     }
 
-    #[Group('tty')]    public function testAskHiddenResponse()
+    /**
+     * @group tty
+     */
+    #[Group('tty')]
+    public function testAskHiddenResponse()
     {
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('This test is not supported on Windows');
@@ -148,7 +153,11 @@ class LegacyDialogHelperTest extends TestCase
         $this->assertEquals('8AM', $dialog->askHiddenResponse($this->getOutputStream(), 'What time is it?'));
     }
 
-    #[Group('tty')]    public function testAskHiddenResponseOnErrorOutput()
+    /**
+     * @group tty
+     */
+    #[Group('tty')]
+    public function testAskHiddenResponseOnErrorOutput()
     {
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('This test is not supported on Windows');

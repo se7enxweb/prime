@@ -53,16 +53,23 @@ class CurrencyValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Currency());
     }
 
-    #[DataProvider('getValidCurrencies')]    public function testValidCurrencies($currency)
+    /**
+     * @dataProvider getValidCurrencies
+     */
+    #[DataProvider('getValidCurrencies')]
+    public function testValidCurrencies($currency)
     {
         $this->validator->validate($currency, new Currency());
 
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getValidCurrencies')]
     /**
      **/
+    /**
+     * @dataProvider getValidCurrencies
+     */
+    #[DataProvider('getValidCurrencies')]
     public function testValidCurrenciesWithCountrySpecificLocale($currency)
     {
         IntlTestHelper::requireFullIntl($this, false);
@@ -85,7 +92,11 @@ class CurrencyValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidCurrencies')]    public function testInvalidCurrencies($currency)
+    /**
+     * @dataProvider getInvalidCurrencies
+     */
+    #[DataProvider('getInvalidCurrencies')]
+    public function testInvalidCurrencies($currency)
     {
         $constraint = new Currency(array(
             'message' => 'myMessage',

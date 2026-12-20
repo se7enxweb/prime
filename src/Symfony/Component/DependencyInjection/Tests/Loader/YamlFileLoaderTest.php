@@ -46,6 +46,9 @@ class YamlFileLoaderTest extends TestCase
         $loader = new YamlFileLoader(new ContainerBuilder(), new FileLocator(self::$fixturesPath.'/ini'));
         $r = new \ReflectionObject($loader);
         $m = $r->getMethod('loadFile');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $m->invoke($loader, 'foo.yml');
     }
@@ -61,11 +64,18 @@ class YamlFileLoaderTest extends TestCase
         $loader = new YamlFileLoader(new ContainerBuilder(), new FileLocator($path));
         $r = new \ReflectionObject($loader);
         $m = $r->getMethod('loadFile');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $m->invoke($loader, $path.'/parameters.ini');
     }
 
-    #[DataProvider('provideInvalidFiles')]    public function testLoadInvalidFile($file)
+    /**
+     * @dataProvider provideInvalidFiles
+     */
+    #[DataProvider('provideInvalidFiles')]
+    public function testLoadInvalidFile($file)
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\InvalidArgumentException::class);
 
@@ -117,7 +127,11 @@ class YamlFileLoaderTest extends TestCase
         $loader->load('services4_bad_import.yml');
     }
 
-    #[Group('legacy')]    public function testLegacyLoadServices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyLoadServices()
     {
         $container = new ContainerBuilder();
         $loader = new YamlFileLoader($container, new FileLocator(self::$fixturesPath.'/yaml'));

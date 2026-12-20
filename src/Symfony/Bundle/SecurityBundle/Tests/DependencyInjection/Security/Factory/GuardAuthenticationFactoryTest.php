@@ -21,7 +21,11 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class GuardAuthenticationFactoryTest extends TestCase
 {
-    #[DataProvider('getValidConfigurationTests')]    public function testAddValidConfiguration(array $inputConfig, array $expectedConfig)
+    /**
+     * @dataProvider getValidConfigurationTests
+     */
+    #[DataProvider('getValidConfigurationTests')]
+    public function testAddValidConfiguration(array $inputConfig, array $expectedConfig)
     {
         $factory = new GuardAuthenticationFactory();
         $nodeDefinition = new ArrayNodeDefinition('guard');
@@ -34,7 +38,11 @@ class GuardAuthenticationFactoryTest extends TestCase
         $this->assertEquals($expectedConfig, $finalizedConfig);
     }
 
-    #[DataProvider('getInvalidConfigurationTests')]    public function testAddInvalidConfiguration(array $inputConfig)
+    /**
+     * @dataProvider getInvalidConfigurationTests
+     */
+    #[DataProvider('getInvalidConfigurationTests')]
+    public function testAddInvalidConfiguration(array $inputConfig)
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidConfigurationException::class);
 

@@ -63,7 +63,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         ), self::methodExceptGetProvider());
     }
 
-    #[DataProvider('methodProvider')]    public function testSubmitIfNameInRequest($method)
+    /**
+     * @dataProvider methodProvider
+     */
+    #[DataProvider('methodProvider')]
+    public function testSubmitIfNameInRequest($method)
     {
         $form = $this->getMockForm('param1', $method);
 
@@ -78,7 +82,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('methodProvider')]    public function testDoNotSubmitIfWrongRequestMethod($method)
+    /**
+     * @dataProvider methodProvider
+     */
+    #[DataProvider('methodProvider')]
+    public function testDoNotSubmitIfWrongRequestMethod($method)
     {
         $form = $this->getMockForm('param1', $method);
 
@@ -94,7 +102,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('methodExceptGetProvider')]    public function testDoNoSubmitSimpleFormIfNameNotInRequestAndNotGetRequest($method)
+    /**
+     * @dataProvider methodExceptGetProvider
+     */
+    #[DataProvider('methodExceptGetProvider')]
+    public function testDoNoSubmitSimpleFormIfNameNotInRequestAndNotGetRequest($method)
     {
         $form = $this->getMockForm('param1', $method, false);
 
@@ -108,7 +120,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('methodExceptGetProvider')]    public function testDoNotSubmitCompoundFormIfNameNotInRequestAndNotGetRequest($method)
+    /**
+     * @dataProvider methodExceptGetProvider
+     */
+    #[DataProvider('methodExceptGetProvider')]
+    public function testDoNotSubmitCompoundFormIfNameNotInRequestAndNotGetRequest($method)
     {
         $form = $this->getMockForm('param1', $method, true);
 
@@ -136,6 +152,9 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
+    /**
+     * @dataProvider methodProvider
+     */
     #[DataProvider('methodProvider')]
     public function testSubmitFormWithEmptyNameIfAtLeastOneFieldInRequest($method)
     {
@@ -159,6 +178,9 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
+    /**
+     * @dataProvider methodProvider
+     */
     #[DataProvider('methodProvider')]
     public function testDoNotSubmitFormWithEmptyNameIfNoFieldInRequest($method)
     {
@@ -180,7 +202,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('methodExceptGetProvider')]    public function testMergeParamsAndFiles($method)
+    /**
+     * @dataProvider methodExceptGetProvider
+     */
+    #[DataProvider('methodExceptGetProvider')]
+    public function testMergeParamsAndFiles($method)
     {
         $form = $this->getMockForm('param1', $method);
         $file = $this->getMockFile();
@@ -205,7 +231,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('methodExceptGetProvider')]    public function testParamTakesPrecedenceOverFile($method)
+    /**
+     * @dataProvider methodExceptGetProvider
+     */
+    #[DataProvider('methodExceptGetProvider')]
+    public function testParamTakesPrecedenceOverFile($method)
     {
         $form = $this->getMockForm('param1', $method);
         $file = $this->getMockFile();
@@ -223,7 +253,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('methodExceptGetProvider')]    public function testSubmitFileIfNoParam($method)
+    /**
+     * @dataProvider methodExceptGetProvider
+     */
+    #[DataProvider('methodExceptGetProvider')]
+    public function testSubmitFileIfNoParam($method)
     {
         $form = $this->getMockForm('param1', $method);
         $file = $this->getMockFile();
@@ -241,7 +275,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('methodExceptGetProvider')]    public function testSubmitMultipleFiles($method)
+    /**
+     * @dataProvider methodExceptGetProvider
+     */
+    #[DataProvider('methodExceptGetProvider')]
+    public function testSubmitMultipleFiles($method)
     {
         $form = $this->getMockForm('param1', $method);
         $file = $this->getMockFile();
@@ -261,7 +299,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('methodExceptGetProvider')]    public function testSubmitFileWithNamelessForm($method)
+    /**
+     * @dataProvider methodExceptGetProvider
+     */
+    #[DataProvider('methodExceptGetProvider')]
+    public function testSubmitFileWithNamelessForm($method)
     {
         $form = $this->getMockForm(null, $method);
         $file = $this->getMockFile();
@@ -279,7 +321,11 @@ abstract class AbstractRequestHandlerTest extends TestCase
         $this->requestHandler->handleRequest($form, $this->request);
     }
 
-    #[DataProvider('getPostMaxSizeFixtures')]    public function testAddFormErrorIfPostMaxSizeExceeded($contentLength, $iniMax, $shouldFail, array $errorParams = array())
+    /**
+     * @dataProvider getPostMaxSizeFixtures
+     */
+    #[DataProvider('getPostMaxSizeFixtures')]
+    public function testAddFormErrorIfPostMaxSizeExceeded($contentLength, $iniMax, $shouldFail, array $errorParams = array())
     {
         $this->serverParams->expects($this->once())
             ->method('getContentLength')

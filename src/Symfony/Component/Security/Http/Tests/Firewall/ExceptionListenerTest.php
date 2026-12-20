@@ -30,7 +30,11 @@ use Symfony\Component\Security\Http\HttpUtils;
 
 class ExceptionListenerTest extends TestCase
 {
-    #[DataProvider('getAuthenticationExceptionProvider')]    public function testAuthenticationExceptionWithoutEntryPoint(\Exception $exception, \Exception $eventException)
+    /**
+     * @dataProvider getAuthenticationExceptionProvider
+     */
+    #[DataProvider('getAuthenticationExceptionProvider')]
+    public function testAuthenticationExceptionWithoutEntryPoint(\Exception $exception, \Exception $eventException)
     {
         $event = $this->createEvent($exception);
 
@@ -41,7 +45,11 @@ class ExceptionListenerTest extends TestCase
         $this->assertEquals($eventException, $event->getException());
     }
 
-    #[DataProvider('getAuthenticationExceptionProvider')]    public function testAuthenticationExceptionWithEntryPoint(\Exception $exception, ?\Exception $eventException = null)
+    /**
+     * @dataProvider getAuthenticationExceptionProvider
+     */
+    #[DataProvider('getAuthenticationExceptionProvider')]
+    public function testAuthenticationExceptionWithEntryPoint(\Exception $exception, ?\Exception $eventException = null)
     {
         $event = $this->createEvent($exception = new AuthenticationException());
 
@@ -63,7 +71,11 @@ class ExceptionListenerTest extends TestCase
         );
     }
 
-    #[DataProvider('getAccessDeniedExceptionProvider')]    public function testAccessDeniedExceptionFullFledgedAndWithoutAccessDeniedHandlerAndWithoutErrorPage(\Exception $exception, ?\Exception $eventException = null)
+    /**
+     * @dataProvider getAccessDeniedExceptionProvider
+     */
+    #[DataProvider('getAccessDeniedExceptionProvider')]
+    public function testAccessDeniedExceptionFullFledgedAndWithoutAccessDeniedHandlerAndWithoutErrorPage(\Exception $exception, ?\Exception $eventException = null)
     {
         $event = $this->createEvent($exception);
 
@@ -74,7 +86,11 @@ class ExceptionListenerTest extends TestCase
         $this->assertSame(null === $eventException ? $exception : $eventException, $event->getException()->getPrevious());
     }
 
-    #[DataProvider('getAccessDeniedExceptionProvider')]    public function testAccessDeniedExceptionFullFledgedAndWithoutAccessDeniedHandlerAndWithErrorPage(\Exception $exception, ?\Exception $eventException = null)
+    /**
+     * @dataProvider getAccessDeniedExceptionProvider
+     */
+    #[DataProvider('getAccessDeniedExceptionProvider')]
+    public function testAccessDeniedExceptionFullFledgedAndWithoutAccessDeniedHandlerAndWithErrorPage(\Exception $exception, ?\Exception $eventException = null)
     {
         $kernel = $this->getMockBuilder('Symfony\Component\HttpKernel\HttpKernelInterface')->getMock();
         $kernel->expects($this->once())->method('handle')->willReturn(new Response('error'));
@@ -91,7 +107,11 @@ class ExceptionListenerTest extends TestCase
         $this->assertSame(null === $eventException ? $exception : $eventException, $event->getException()->getPrevious());
     }
 
-    #[DataProvider('getAccessDeniedExceptionProvider')]    public function testAccessDeniedExceptionFullFledgedAndWithAccessDeniedHandlerAndWithoutErrorPage(\Exception $exception, ?\Exception $eventException = null)
+    /**
+     * @dataProvider getAccessDeniedExceptionProvider
+     */
+    #[DataProvider('getAccessDeniedExceptionProvider')]
+    public function testAccessDeniedExceptionFullFledgedAndWithAccessDeniedHandlerAndWithoutErrorPage(\Exception $exception, ?\Exception $eventException = null)
     {
         $event = $this->createEvent($exception);
 
@@ -105,6 +125,9 @@ class ExceptionListenerTest extends TestCase
         $this->assertSame(null === $eventException ? $exception : $eventException, $event->getException()->getPrevious());
     }
 
+    /**
+     * @dataProvider getAccessDeniedExceptionProvider
+     */
     #[DataProvider('getAccessDeniedExceptionProvider')]
     public function testAccessDeniedExceptionNotFullFledged(\Exception $exception, ?\Exception $eventException = null)
     {

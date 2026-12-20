@@ -56,7 +56,11 @@ class PropertyPathTest extends TestCase
         );
     }
 
-    #[DataProvider('providePathsContainingUnexpectedCharacters')]    public function testUnexpectedCharacters($path)
+    /**
+     * @dataProvider providePathsContainingUnexpectedCharacters
+     */
+    #[DataProvider('providePathsContainingUnexpectedCharacters')]
+    public function testUnexpectedCharacters($path)
     {
         $this->expectException(\Symfony\Component\PropertyAccess\Exception\InvalidPropertyPathException::class);
 

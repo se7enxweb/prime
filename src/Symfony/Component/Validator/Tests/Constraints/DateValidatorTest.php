@@ -59,7 +59,11 @@ class DateValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Date());
     }
 
-    #[DataProvider('getValidDates')]    public function testValidDates($date)
+    /**
+     * @dataProvider getValidDates
+     */
+    #[DataProvider('getValidDates')]
+    public function testValidDates($date)
     {
         $this->validator->validate($date, new Date());
 
@@ -75,7 +79,11 @@ class DateValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidDates')]    public function testInvalidDates($date, $code)
+    /**
+     * @dataProvider getInvalidDates
+     */
+    #[DataProvider('getInvalidDates')]
+    public function testInvalidDates($date, $code)
     {
         $constraint = new Date(array(
             'message' => 'myMessage',

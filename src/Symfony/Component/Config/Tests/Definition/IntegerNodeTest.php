@@ -18,17 +18,22 @@ use Symfony\Component\Config\Definition\IntegerNode;
 
 class IntegerNodeTest extends TestCase
 {
-    #[DataProvider('getValidValues')]    public function testNormalize($value)
+    /**
+     * @dataProvider getValidValues
+     */
+    #[DataProvider('getValidValues')]
+    public function testNormalize($value)
     {
         $node = new IntegerNode('test');
         $this->assertSame($value, $node->normalize($value));
     }
 
-    #[DataProvider('getValidValues')]
     /**
      *
      * @param int $value
+     * @dataProvider getValidValues
      */
+    #[DataProvider('getValidValues')]
     public function testValidNonEmptyValues($value)
     {
         $node = new IntegerNode('test');
@@ -46,7 +51,11 @@ class IntegerNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getInvalidValues')]    public function testNormalizeThrowsExceptionOnInvalidValues($value)
+    /**
+     * @dataProvider getInvalidValues
+     */
+    #[DataProvider('getInvalidValues')]
+    public function testNormalizeThrowsExceptionOnInvalidValues($value)
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidTypeException::class);
 

@@ -32,7 +32,11 @@ class CheckDefinitionValidityPassTest extends TestCase
         $this->process($container);
     }
 
-    #[Group('legacy')]    public function testProcessDetectsSyntheticPrototypeDefinitions()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessDetectsSyntheticPrototypeDefinitions()
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\RuntimeException::class);
 
@@ -42,7 +46,11 @@ class CheckDefinitionValidityPassTest extends TestCase
         $this->process($container);
     }
 
-    #[Group('legacy')]    public function testProcessDetectsSharedPrototypeDefinitions()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessDetectsSharedPrototypeDefinitions()
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\RuntimeException::class);
 
@@ -64,7 +72,11 @@ class CheckDefinitionValidityPassTest extends TestCase
         $this->process($container);
     }
 
-    #[Group('legacy')]    public function testLegacyProcessDetectsBothFactorySyntaxesUsed()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyProcessDetectsBothFactorySyntaxesUsed()
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\RuntimeException::class);
 

@@ -96,7 +96,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->objectChoices = null;
     }
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('choice');
 
@@ -154,7 +158,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertCount(\count($this->choices), $form, 'Each choice should become a new field');
     }
 
-    #[Group('legacy')]    public function testExpandedFlippedChoicesOptionsTurnIntoChildren()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testExpandedFlippedChoicesOptionsTurnIntoChildren()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'expanded' => true,
@@ -413,7 +421,11 @@ class ChoiceTypeTest extends BaseTypeTest
         }
     }
 
-    #[Group('legacy')]    public function testExpandedChoicesFlippedOptionsAreFlattened()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testExpandedChoicesFlippedOptionsAreFlattened()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'expanded' => true,
@@ -832,7 +844,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertSame(array('test'), $form->getData());
     }
 
-    #[Group('legacy')]    public function testLegacyNullChoices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyNullChoices()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => false,
@@ -844,7 +860,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertFalse($form->getConfig()->getOption('expanded'));
     }
 
-    #[Group('legacy')]    public function testLegacySubmitSingleNonExpandedObjectChoices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySubmitSingleNonExpandedObjectChoices()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => false,
@@ -969,7 +989,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertTrue($form->isSynchronized());
     }
 
-    #[Group('legacy')]    public function testLegacySubmitMultipleNonExpandedObjectChoices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySubmitMultipleNonExpandedObjectChoices()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => true,
@@ -1467,7 +1491,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertNull($form[4]->getViewData());
     }
 
-    #[Group('legacy')]    public function testLegacySubmitSingleExpandedObjectChoices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySubmitSingleExpandedObjectChoices()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => false,
@@ -1500,7 +1528,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertNull($form[4]->getViewData());
     }
 
-    #[Group('legacy')]    public function testSubmitSingleExpandedNumericChoicesFlipped()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSubmitSingleExpandedNumericChoicesFlipped()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => false,
@@ -1707,7 +1739,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertNull($form[4]->getViewData());
     }
 
-    #[Group('legacy')]    public function testLegacySubmitMultipleExpandedObjectChoices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySubmitMultipleExpandedObjectChoices()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => true,
@@ -1740,7 +1776,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertNull($form[4]->getViewData());
     }
 
-    #[Group('legacy')]    public function testSubmitMultipleExpandedNumericChoices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSubmitMultipleExpandedNumericChoices()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => true,
@@ -1816,12 +1856,13 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertFalse($selectedChecker($view->vars['choices'][1]->value, $view->vars['value']));
     }
 
-    #[Group('legacy')]
     /**
      * We need this functionality to create choice fields for Boolean types,
      * e.g. false => 'No', true => 'Yes'.
      *
+     * @group legacy
      */
+    #[Group('legacy')]
     public function testSetDataSingleNonExpandedAcceptsBoolean()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -1837,7 +1878,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertTrue($form->isSynchronized());
     }
 
-    #[Group('legacy')]    public function testSetDataMultipleNonExpandedAcceptsBoolean()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSetDataMultipleNonExpandedAcceptsBoolean()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => true,
@@ -1975,7 +2020,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertSame('', $view->vars['placeholder']);
     }
 
-    #[DataProvider('getOptionsWithPlaceholder')]    public function testPassPlaceholderToView($multiple, $expanded, $required, $placeholder, $viewValue)
+    /**
+     * @dataProvider getOptionsWithPlaceholder
+     */
+    #[DataProvider('getOptionsWithPlaceholder')]
+    public function testPassPlaceholderToView($multiple, $expanded, $required, $placeholder, $viewValue)
     {
         $view = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => $multiple,
@@ -1991,10 +2040,12 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertFalse($view->vars['placeholder_in_choices']);
     }
 
+    /**
+     * @dataProvider getOptionsWithPlaceholder
+     * @group legacy
+     */
     #[DataProvider('getOptionsWithPlaceholder')]
     #[Group('legacy')]
-    /**
-     */
     public function testPassEmptyValueBC($multiple, $expanded, $required, $placeholder, $viewValue)
     {
         $view = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -2013,7 +2064,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertFalse($view->vars['empty_value_in_choices']);
     }
 
-    #[DataProvider('getOptionsWithPlaceholder')]    public function testDontPassPlaceholderIfContainedInChoices($multiple, $expanded, $required, $placeholder, $viewValue)
+    /**
+     * @dataProvider getOptionsWithPlaceholder
+     */
+    #[DataProvider('getOptionsWithPlaceholder')]
+    public function testDontPassPlaceholderIfContainedInChoices($multiple, $expanded, $required, $placeholder, $viewValue)
     {
         $view = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => $multiple,
@@ -2073,10 +2128,12 @@ class ChoiceTypeTest extends BaseTypeTest
         );
     }
 
+    /**
+     * @dataProvider getOptionsWithPlaceholderAndEmptyValue
+     * @group legacy
+     */
     #[DataProvider('getOptionsWithPlaceholderAndEmptyValue')]
     #[Group('legacy')]
-    /**
-     */
     public function testPlaceholderOptionWithEmptyValueOption($multiple, $expanded, $required, $placeholder, $emptyValue, $viewValue)
     {
         $view = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -2285,7 +2342,11 @@ class ChoiceTypeTest extends BaseTypeTest
         ), $view->vars['choices']);
     }
 
-    #[Group('legacy')]    public function testDuplicateChoiceLabels()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testDuplicateChoiceLabels()
     {
         $view = $this->factory->create(static::TESTED_TYPE, null, array(
             'choices' => array('a' => 'A', 'b' => 'B', 'c' => 'A'),
@@ -2369,7 +2430,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertNull($form->get('subChoice')->getConfig()->getOption('choice_label'));
     }
 
-    #[DataProvider('invalidNestedValueTestMatrix')]    public function testSubmitInvalidNestedValue($multiple, $expanded, $submissionData)
+    /**
+     * @dataProvider invalidNestedValueTestMatrix
+     */
+    #[DataProvider('invalidNestedValueTestMatrix')]
+    public function testSubmitInvalidNestedValue($multiple, $expanded, $submissionData)
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'choices' => $this->choices,
@@ -2530,7 +2595,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertEquals('_09name', $view->vars['full_name']);
     }
 
-    #[DataProvider('provideTrimCases')]    public function testTrimIsDisabled($multiple, $expanded)
+    /**
+     * @dataProvider provideTrimCases
+     */
+    #[DataProvider('provideTrimCases')]
+    public function testTrimIsDisabled($multiple, $expanded)
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'multiple' => $multiple,
@@ -2550,7 +2619,11 @@ class ChoiceTypeTest extends BaseTypeTest
         $this->assertNull($form->getData());
     }
 
-    #[DataProvider('provideTrimCases')]    public function testSubmitValueWithWhiteSpace($multiple, $expanded)
+    /**
+     * @dataProvider provideTrimCases
+     */
+    #[DataProvider('provideTrimCases')]
+    public function testSubmitValueWithWhiteSpace($multiple, $expanded)
     {
         $valueWhitWhiteSpace = '1 ';
 

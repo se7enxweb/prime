@@ -42,7 +42,11 @@ class BCryptPasswordEncoderTest extends TestCase
         new BCryptPasswordEncoder(32);
     }
 
-    #[DataProvider('validRangeData')]    public function testCostInRange($cost)
+    /**
+     * @dataProvider validRangeData
+     */
+    #[DataProvider('validRangeData')]
+    public function testCostInRange($cost)
     {
         $this->assertInstanceOf('Symfony\Component\Security\Core\Encoder\BCryptPasswordEncoder', new BCryptPasswordEncoder($cost));
     }

@@ -57,7 +57,11 @@ class ArrayInputTest extends TestCase
         $this->assertEquals(array('name' => 'foo'), $input->getArguments(), '->parse() parses required arguments');
     }
 
-    #[DataProvider('provideOptions')]    public function testParseOptions($input, $options, $expectedOptions, $message)
+    /**
+     * @dataProvider provideOptions
+     */
+    #[DataProvider('provideOptions')]
+    public function testParseOptions($input, $options, $expectedOptions, $message)
     {
         $input = new ArrayInput($input, new InputDefinition($options));
 
@@ -94,7 +98,11 @@ class ArrayInputTest extends TestCase
         );
     }
 
-    #[DataProvider('provideInvalidInput')]    public function testParseInvalidInput($parameters, $definition, $expectedExceptionMessage)
+    /**
+     * @dataProvider provideInvalidInput
+     */
+    #[DataProvider('provideInvalidInput')]
+    public function testParseInvalidInput($parameters, $definition, $expectedExceptionMessage)
     {
         if (method_exists($this, 'expectException')) {
             $this->expectException('InvalidArgumentException');

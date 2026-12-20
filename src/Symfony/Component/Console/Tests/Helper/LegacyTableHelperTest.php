@@ -19,9 +19,10 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Helper\TableHelper;
 use Symfony\Component\Console\Output\StreamOutput;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyTableHelperTest extends TestCase
 {
     protected $stream;
@@ -37,7 +38,11 @@ class LegacyTableHelperTest extends TestCase
         $this->stream = null;
     }
 
-    #[DataProvider('renderProvider')]    public function testRender($headers, $rows, $layout, $expected)
+    /**
+     * @dataProvider renderProvider
+     */
+    #[DataProvider('renderProvider')]
+    public function testRender($headers, $rows, $layout, $expected)
     {
         $table = new TableHelper();
         $table
@@ -50,7 +55,11 @@ class LegacyTableHelperTest extends TestCase
         $this->assertEquals($expected, $this->getOutputContent($output));
     }
 
-    #[DataProvider('renderProvider')]    public function testRenderAddRows($headers, $rows, $layout, $expected)
+    /**
+     * @dataProvider renderProvider
+     */
+    #[DataProvider('renderProvider')]
+    public function testRenderAddRows($headers, $rows, $layout, $expected)
     {
         $table = new TableHelper();
         $table
@@ -63,7 +72,11 @@ class LegacyTableHelperTest extends TestCase
         $this->assertEquals($expected, $this->getOutputContent($output));
     }
 
-    #[DataProvider('renderProvider')]    public function testRenderAddRowsOneByOne($headers, $rows, $layout, $expected)
+    /**
+     * @dataProvider renderProvider
+     */
+    #[DataProvider('renderProvider')]
+    public function testRenderAddRowsOneByOne($headers, $rows, $layout, $expected)
     {
         $table = new TableHelper();
         $table

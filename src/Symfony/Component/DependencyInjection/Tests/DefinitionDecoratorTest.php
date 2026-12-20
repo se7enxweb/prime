@@ -28,7 +28,11 @@ class DefinitionDecoratorTest extends TestCase
         $this->assertEquals(array(), $def->getChanges());
     }
 
-    #[DataProvider('getPropertyTests')]    public function testSetProperty($property, $changeKey)
+    /**
+     * @dataProvider getPropertyTests
+     */
+    #[DataProvider('getPropertyTests')]
+    public function testSetProperty($property, $changeKey)
     {
         $def = new DefinitionDecorator('foo');
 
@@ -51,10 +55,12 @@ class DefinitionDecoratorTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider provideLegacyPropertyTests
+     * @group legacy
+     */
     #[DataProvider('provideLegacyPropertyTests')]
     #[Group('legacy')]
-    /**
-     */
     public function testLegacySetProperty($property, $changeKey)
     {
         $def = new DefinitionDecorator('foo');

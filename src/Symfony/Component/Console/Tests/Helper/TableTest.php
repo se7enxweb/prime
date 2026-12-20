@@ -35,7 +35,11 @@ class TableTest extends TestCase
         $this->stream = null;
     }
 
-    #[DataProvider('renderProvider')]    public function testRender($headers, $rows, $style, $expected, $decorated = false)
+    /**
+     * @dataProvider renderProvider
+     */
+    #[DataProvider('renderProvider')]
+    public function testRender($headers, $rows, $style, $expected, $decorated = false)
     {
         $table = new Table($output = $this->getOutputStream($decorated));
         $table
@@ -48,7 +52,11 @@ class TableTest extends TestCase
         $this->assertEquals($expected, $this->getOutputContent($output));
     }
 
-    #[DataProvider('renderProvider')]    public function testRenderAddRows($headers, $rows, $style, $expected, $decorated = false)
+    /**
+     * @dataProvider renderProvider
+     */
+    #[DataProvider('renderProvider')]
+    public function testRenderAddRows($headers, $rows, $style, $expected, $decorated = false)
     {
         $table = new Table($output = $this->getOutputStream($decorated));
         $table
@@ -61,7 +69,11 @@ class TableTest extends TestCase
         $this->assertEquals($expected, $this->getOutputContent($output));
     }
 
-    #[DataProvider('renderProvider')]    public function testRenderAddRowsOneByOne($headers, $rows, $style, $expected, $decorated = false)
+    /**
+     * @dataProvider renderProvider
+     */
+    #[DataProvider('renderProvider')]
+    public function testRenderAddRowsOneByOne($headers, $rows, $style, $expected, $decorated = false)
     {
         $table = new Table($output = $this->getOutputStream($decorated));
         $table

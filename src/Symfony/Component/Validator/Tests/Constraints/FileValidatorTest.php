@@ -163,7 +163,11 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('provideMaxSizeExceededTests')]    public function testMaxSizeExceeded($bytesWritten, $limit, $sizeAsString, $limitAsString, $suffix)
+    /**
+     * @dataProvider provideMaxSizeExceededTests
+     */
+    #[DataProvider('provideMaxSizeExceededTests')]
+    public function testMaxSizeExceeded($bytesWritten, $limit, $sizeAsString, $limitAsString, $suffix)
     {
         fseek($this->file, $bytesWritten - 1, SEEK_SET);
         fwrite($this->file, '0');
@@ -208,7 +212,11 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('provideMaxSizeNotExceededTests')]    public function testMaxSizeNotExceeded($bytesWritten, $limit)
+    /**
+     * @dataProvider provideMaxSizeNotExceededTests
+     */
+    #[DataProvider('provideMaxSizeNotExceededTests')]
+    public function testMaxSizeNotExceeded($bytesWritten, $limit)
     {
         fseek($this->file, $bytesWritten - 1, SEEK_SET);
         fwrite($this->file, '0');
@@ -259,7 +267,11 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('provideBinaryFormatTests')]    public function testBinaryFormat($bytesWritten, $limit, $binaryFormat, $sizeAsString, $limitAsString, $suffix)
+    /**
+     * @dataProvider provideBinaryFormatTests
+     */
+    #[DataProvider('provideBinaryFormatTests')]
+    public function testBinaryFormat($bytesWritten, $limit, $binaryFormat, $sizeAsString, $limitAsString, $suffix)
     {
         fseek($this->file, $bytesWritten - 1, SEEK_SET);
         fwrite($this->file, '0');
@@ -406,7 +418,11 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('uploadedFileErrorProvider')]    public function testUploadedFileError($error, $message, array $params = array(), $maxSize = null)
+    /**
+     * @dataProvider uploadedFileErrorProvider
+     */
+    #[DataProvider('uploadedFileErrorProvider')]
+    public function testUploadedFileError($error, $message, array $params = array(), $maxSize = null)
     {
         $file = new UploadedFile('/path/to/file', 'originalName', 'mime', 0, $error);
 
@@ -450,6 +466,9 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
             // access FileValidator::factorizeSizes() private method to format max file size
             $reflection = new \ReflectionClass(\get_class(new FileValidator()));
             $method = $reflection->getMethod('factorizeSizes');
+            if (\PHP_VERSION_ID < 80100) {
+                $method->setAccessible(true);
+            }
             list($sizeAsString, $limit, $suffix) = $method->invokeArgs(new FileValidator(), array(0, UploadedFile::getMaxFilesize(), false));
 
             // it correctly parses the maxSize option and not only uses simple string comparison

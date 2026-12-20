@@ -19,12 +19,20 @@ use Symfony\Component\HttpKernel\Controller\ControllerReference;
 
 class RoutableFragmentRendererTest extends TestCase
 {
-    #[DataProvider('getGenerateFragmentUriData')]    public function testGenerateFragmentUri($uri, $controller)
+    /**
+     * @dataProvider getGenerateFragmentUriData
+     */
+    #[DataProvider('getGenerateFragmentUriData')]
+    public function testGenerateFragmentUri($uri, $controller)
     {
         $this->assertEquals($uri, $this->callGenerateFragmentUriMethod($controller, Request::create('/')));
     }
 
-    #[DataProvider('getGenerateFragmentUriData')]    public function testGenerateAbsoluteFragmentUri($uri, $controller)
+    /**
+     * @dataProvider getGenerateFragmentUriData
+     */
+    #[DataProvider('getGenerateFragmentUriData')]
+    public function testGenerateAbsoluteFragmentUri($uri, $controller)
     {
         $this->assertEquals('http://localhost'.$uri, $this->callGenerateFragmentUriMethod($controller, Request::create('/'), true));
     }
@@ -51,7 +59,11 @@ class RoutableFragmentRendererTest extends TestCase
         $this->assertEquals('/_fragment?_path=_format%3Djson%26_locale%3Dfr%26_controller%3Dcontroller', $this->callGenerateFragmentUriMethod($controller, $request));
     }
 
-    #[DataProvider('getGenerateFragmentUriDataWithNonScalar')]    public function testGenerateFragmentUriWithNonScalar($controller)
+    /**
+     * @dataProvider getGenerateFragmentUriDataWithNonScalar
+     */
+    #[DataProvider('getGenerateFragmentUriDataWithNonScalar')]
+    public function testGenerateFragmentUriWithNonScalar($controller)
     {
         $this->expectException(\LogicException::class);
 
@@ -71,6 +83,9 @@ class RoutableFragmentRendererTest extends TestCase
         $renderer = $this->createMock('Symfony\Component\HttpKernel\Fragment\RoutableFragmentRenderer');
         $r = new \ReflectionObject($renderer);
         $m = $r->getMethod('generateFragmentUri');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         return $m->invoke($renderer, $reference, $request, $absolute);
     }

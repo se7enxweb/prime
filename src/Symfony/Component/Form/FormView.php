@@ -109,7 +109,7 @@ class FormView implements \ArrayAccess, \IteratorAggregate, \Countable
      * @return self The child view
      */
     #[\ReturnTypeWillChange]
-    public function offsetGet($name): mixed
+    public function offsetGet($name)
     {
         return $this->children[$name];
     }

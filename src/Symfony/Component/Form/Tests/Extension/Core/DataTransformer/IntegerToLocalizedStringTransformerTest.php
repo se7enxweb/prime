@@ -77,7 +77,11 @@ class IntegerToLocalizedStringTransformerTest extends TestCase
         );
     }
 
-    #[DataProvider('transformWithRoundingProvider')]    public function testTransformWithRounding($input, $output, $roundingMode)
+    /**
+     * @dataProvider transformWithRoundingProvider
+     */
+    #[DataProvider('transformWithRoundingProvider')]
+    public function testTransformWithRounding($input, $output, $roundingMode)
     {
         $transformer = new IntegerToLocalizedStringTransformer(null, null, $roundingMode);
 
@@ -172,7 +176,11 @@ class IntegerToLocalizedStringTransformerTest extends TestCase
         );
     }
 
-    #[DataProvider('reverseTransformWithRoundingProvider')]    public function testReverseTransformWithRounding($input, $output, $roundingMode)
+    /**
+     * @dataProvider reverseTransformWithRoundingProvider
+     */
+    #[DataProvider('reverseTransformWithRoundingProvider')]
+    public function testReverseTransformWithRounding($input, $output, $roundingMode)
     {
         $transformer = new IntegerToLocalizedStringTransformer(null, null, $roundingMode);
 

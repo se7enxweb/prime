@@ -121,6 +121,9 @@ $this->assertTrue($loader->exists($template));
         $loader->addPath(__DIR__.'/../DependencyInjection/Fixtures/Resources/views');
 
         $method = new \ReflectionMethod('Symfony\Bundle\TwigBundle\Loader\FilesystemLoader', 'findTemplate');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $method->invoke($loader, 'name.format.engine');
     }
 
@@ -133,6 +136,9 @@ $this->assertTrue($loader->exists($template));
         $loader->addPath(__DIR__.'/../DependencyInjection/Fixtures/Resources/views');
 
         $method = new \ReflectionMethod('Symfony\Bundle\TwigBundle\Loader\FilesystemLoader', 'findTemplate');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $this->assertFalse($method->invoke($loader, 'name.format.engine', false));
     }
 }

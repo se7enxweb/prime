@@ -43,7 +43,11 @@ class ConfigurationTest extends TestCase
 
         $this->assertEquals(array('FrameworkBundle:Form'), $config['templating']['form']['resources']);
     }
-    #[DataProvider('getTestValidSessionName')]    public function testValidSessionName($sessionName)
+    /**
+     * @dataProvider getTestValidSessionName
+     */
+    #[DataProvider('getTestValidSessionName')]
+    public function testValidSessionName($sessionName)
     {
         $processor = new Processor();
         $config = $processor->processConfiguration(
@@ -63,7 +67,11 @@ class ConfigurationTest extends TestCase
             array(',_-!@#$%^*(){}:<>/?'),
         );
     }
-    #[DataProvider('getTestInvalidSessionName')]    public function testInvalidSessionName($sessionName)
+    /**
+     * @dataProvider getTestInvalidSessionName
+     */
+    #[DataProvider('getTestInvalidSessionName')]
+    public function testInvalidSessionName($sessionName)
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidConfigurationException::class);
 
@@ -85,7 +93,11 @@ class ConfigurationTest extends TestCase
             array('a+b'),
         );
     }
-    #[DataProvider('getTestValidTrustedProxiesData')]    public function testValidTrustedProxies($trustedProxies, $processedProxies)
+    /**
+     * @dataProvider getTestValidTrustedProxiesData
+     */
+    #[DataProvider('getTestValidTrustedProxiesData')]
+    public function testValidTrustedProxies($trustedProxies, $processedProxies)
     {
         $processor = new Processor();
         $configuration = new Configuration(true);
@@ -143,7 +155,11 @@ class ConfigurationTest extends TestCase
             ),
         ));
     }
-    #[Group('legacy')]    public function testLegacyInvalidValueAssets()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyInvalidValueAssets()
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidConfigurationException::class);
         $this->expectExceptionMessage('You cannot use assets settings under "framework.templating" and "assets" configurations in the same project.');

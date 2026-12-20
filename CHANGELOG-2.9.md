@@ -9,6 +9,106 @@ It is NOT affiliated with Fabien Potencier or the upstream Symfony project.
 
 ---
 
+2.9.0.1 (unreleased)
+--------------------
+
+### PHP 7.4 to 8.6 support
+
+ * **PHP range widened to `^7.4 || ^8.0`** (was `^8.0`). Nothing that 2.9.0.0
+   supported is dropped: PHP 8.0 to 8.5 stay supported, and 8.6 is now tested.
+ * Tested on PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6.
+ * Session handlers (`Pdo`, `LegacyPdo`, `Memcache`, `Memcached`, `MongoDb`,
+   `Null`, `WriteCheck`, Doctrine `DbalSessionHandler`, `SessionHandlerProxy`):
+   `read()` and `gc()` no longer declare the PHP 8-only `string|false` /
+   `int|false` union return types; they carry `#[\ReturnTypeWillChange]`
+   instead, so they load on PHP 7.4 and stay free of deprecations on 8.1+.
+   Subclasses that declare those return types keep working.
+ * `ArrayAccess` / `Iterator` implementations (`Form\FormView`,
+   `Form\FormErrorIterator`, `Form\Util\OrderedHashMap(Iterator)`,
+   `EventDispatcher\GenericEvent`, `DomCrawler\Form`, `Templating\PhpEngine`,
+   `Intl` `RingBuffer` and `ArrayAccessibleResourceBundle`): the `mixed`
+   return and parameter types, which PHP 7.4 reads as a class name, are replaced
+   by `#[\ReturnTypeWillChange]`.
+ * PrimeMigrateBundle: `static` return type and a `match` expression replaced
+   by PHP 7.4 equivalents (`@return $this`, a conditional expression).
+ * `symfony/polyfill-php80` is now required, providing `str_contains()`,
+   `str_starts_with()`, `str_ends_with()`, `get_debug_type()` and `\ValueError`
+   on PHP 7.4.
+
+### Fixes
+
+ * Reflection `setAccessible(true)` calls removed in 2.9.0.0 are back,
+   guarded by `PHP_VERSION_ID < 80100` (a no-op since 8.1, deprecated in
+   8.5). PHP 7.4 and 8.0 need them: without them `PropertyNormalizer`,
+   `PropertyMetadata`, `ExceptionListener`, `AssetExtension`,
+   `AssetsHelper`, `TableHelper`, `FatalErrorException`,
+   `ConfigDebugCommand` and the PhpUnit bridge's `DeprecationErrorHandler`
+   failed on private and protected members.
+ * Form `NumberToLocalizedStringTransformer` and
+   `PercentToLocalizedStringTransformer`: since PHP 8.4
+   `NumberFormatter::parse()` reports a byte offset, so the "unrecognized
+   characters" message lost characters after a multibyte grouping
+   separator (`"oo8"` instead of `"foo8"`). Fixed for PHP 8.4+.
+ * Twig bridge: the `trans` and `transchoice` tags pass the template
+   `Source` to `SyntaxError`; with Twig 2 a template name there turned the
+   syntax error into a `TypeError`.
+ * Debug `ErrorHandler::handleFatalError()` stops probing the exception
+   handler stack when a handler it already collected comes back, instead
+   of looping until memory runs out.
+ * VarDumper `ReflectionCaster`: parameters of internal functions dump on
+   PHP 7 (PHP 7 throws a plain `Exception` from `getDefaultValue()` there).
+
+### Test suite
+
+ * The `tty` group (console question/dialog helpers, TTY processes) and
+   the new `network` group (reason phrases against the live IANA
+   registry) are left out of the default run; CI runs `tty` under a
+   pseudo-terminal and `network` as an informational step. The live
+   registry now uses the RFC 9110 phrases for 413 ("Content Too Large")
+   and 422 ("Unprocessable Content"); `Response::$statusTexts` keeps the
+   2.8 phrases.
+ * The bundled IANA registry schema accepts the current registry format.
+ * Tests that only PHPUnit 10+ could run use version-neutral helpers on
+   PHPUnit 9: a new `ExpectUserDeprecationMessageTrait` in the PhpUnit
+   bridge (autoload-dev), test-name and test-double helpers, and attributes
+   that shared a line with a brace now have their own line.
+ * `ErrorHandlerTest::testHandleFatalErrorOnHHVM` no longer hangs the
+   suite (it ran out of memory on PHP 7.4 to 8.4 and was skipped on 8.5+);
+   it runs on every PHP version.
+ * The `doctrine/doctrine-bundle` dev dependency is limited to 1.6 (1.10
+   clashes with doctrine/dbal 2.13 console options).
+ * `phpunit.9.xml.dist` reports PHP warnings and notices instead of
+   converting them to exceptions, as PHPUnit 10+ does.
+ * The `ocramius/proxy-manager` dev dependency is limited to `~0.4|~1.0`
+   (the ProxyManager bridge is written against `Zend\Code`; 2.x uses
+   laminas-code).
+
+ * Test metadata: every PHPUnit 11 attribute now sits on its own line (written
+   on the declaration line, PHP 7.4 read it as a comment that swallowed the
+   declaration), and each is mirrored as the equivalent docblock annotation
+   (`@dataProvider`, `@group`, `@depends`, `@requires`,
+   `@preserveGlobalState`, `@runInSeparateProcess`), so PHPUnit 9.6 and
+   PHPUnit 11 see the same metadata. PHPUnit 10+ ignores the annotations
+   whenever attributes are present.
+ * New `phpunit.9.xml.dist`: the same suite, exclusions and groups for
+   PHPUnit 9.6 on PHP 7.4 to 8.1. `phpunit.xml.dist` stays the PHPUnit 11.5
+   configuration for PHP 8.2+.
+ * The `\Memcache` test double with the PHP 8 memcache extension signatures
+   moved to `HttpFoundation/Tests/Session/Storage/Handler/Fixtures/MemcacheMock.php`
+   and is loaded on PHP 8 only; PHP 7.4 mocks `\Memcache` directly.
+ * Two `fn() => throw` closures in tests rewritten as plain closures.
+
+### Continuous integration
+
+ * New GitHub Actions workflow `.github/workflows/ci.yml` (push, pull request,
+   `workflow_dispatch`): PHP 7.4 to 8.6 matrix on `ubuntu-latest` with
+   `shivammathur/setup-php`; `composer validate`, `php -l` on every source
+   file, `composer update` with insecure packages blocked
+   (`config.audit.block-insecure`), a blocking `composer audit`, and the full
+   PHPUnit suite (9.6 on PHP 7.4 to 8.1, 11.5 on PHP 8.2+).
+
+---
+
 2.9.0 (2026-05-10)
 -------------------
 

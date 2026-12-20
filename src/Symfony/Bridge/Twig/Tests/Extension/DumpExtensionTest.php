@@ -22,7 +22,11 @@ use Twig\Loader\ArrayLoader;
 
 class DumpExtensionTest extends TestCase
 {
-    #[DataProvider('getDumpTags')]    public function testDumpTag($template, $debug, $expectedOutput, $expectedDumped)
+    /**
+     * @dataProvider getDumpTags
+     */
+    #[DataProvider('getDumpTags')]
+    public function testDumpTag($template, $debug, $expectedOutput, $expectedDumped)
     {
         $extension = new DumpExtension(new VarCloner());
         $twig = new Environment(new ArrayLoader(array('template' => $template)), array(
@@ -58,7 +62,11 @@ class DumpExtensionTest extends TestCase
             array('A{% dump %}B', false, 'AB', null),
         );
     }
-    #[DataProvider('getDumpArgs')]    public function testDump($context, $args, $expectedOutput, $debug = true)
+    /**
+     * @dataProvider getDumpArgs
+     */
+    #[DataProvider('getDumpArgs')]
+    public function testDump($context, $args, $expectedOutput, $debug = true)
     {
         $extension = new DumpExtension(new VarCloner());
         $twig = new Environment($this->getMockBuilder('Twig\Loader\LoaderInterface')->getMock(), array(

@@ -234,7 +234,11 @@ class RouteCollectionBuilderTest extends TestCase
         $this->assertEquals(array('GET', 'POST'), $actualEditRoute->getMethods());
     }
 
-    #[DataProvider('providePrefixTests')]    public function testFlushPrefixesPaths($collectionPrefix, $routePath, $expectedPath)
+    /**
+     * @dataProvider providePrefixTests
+     */
+    #[DataProvider('providePrefixTests')]
+    public function testFlushPrefixesPaths($collectionPrefix, $routePath, $expectedPath)
     {
         $routes = new RouteCollectionBuilder();
 

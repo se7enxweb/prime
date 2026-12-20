@@ -4,6 +4,7 @@ namespace Symfony\Bridge\Twig\Tests;
 
 
 
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -22,7 +23,11 @@ class AppVariableTest extends TestCase
     {
         $this->appVariable = new AppVariable();
     }
-    #[DataProvider('debugDataProvider')]    public function testDebug($debugFlag)
+    /**
+     * @dataProvider debugDataProvider
+     */
+    #[DataProvider('debugDataProvider')]
+    public function testDebug($debugFlag)
     {
         $this->appVariable->setDebug($debugFlag);
 
@@ -43,9 +48,12 @@ class AppVariableTest extends TestCase
 
         $this->assertEquals('dev', $this->appVariable->getEnvironment());
     }
-    #[RunInSeparateProcess]
     /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
      */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
     public function testGetSession()
     {
         $request = $this->getMockBuilder('Symfony\Component\HttpFoundation\Request')->getMock();

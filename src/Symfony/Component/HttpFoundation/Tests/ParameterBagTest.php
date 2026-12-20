@@ -78,10 +78,12 @@ class ParameterBagTest extends TestCase
         $this->assertNull($bag->get('foo[bar]'));
     }
 
+    /**
+     * @group legacy
+     * @dataProvider getInvalidPaths
+     */
     #[Group('legacy')]
     #[DataProvider('getInvalidPaths')]
-    /**
-     */
     public function testGetDeepWithInvalidPaths($path)
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -101,7 +103,11 @@ class ParameterBagTest extends TestCase
         );
     }
 
-    #[Group('legacy')]    public function testGetDeep()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetDeep()
     {
         $bag = new ParameterBag(array('foo' => array('bar' => array('moo' => 'boo'))));
 

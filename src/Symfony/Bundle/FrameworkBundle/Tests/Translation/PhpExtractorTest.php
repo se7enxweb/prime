@@ -19,11 +19,12 @@ use Symfony\Component\Translation\MessageCatalogue;
 
 class PhpExtractorTest extends TestCase
 {
-    #[DataProvider('resourcesProvider')]
     /**
      *
      * @param array|string $resource
+     * @dataProvider resourcesProvider
      */
+    #[DataProvider('resourcesProvider')]
     public function testExtraction($resource)
     {
         // Arrange

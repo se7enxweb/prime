@@ -98,7 +98,11 @@ class RouterTest extends TestCase
         $this->assertSame($routeCollection, $this->router->getRouteCollection());
     }
 
-    #[DataProvider('provideMatcherOptionsPreventingCaching')]    public function testMatcherIsCreatedIfCacheIsNotConfigured($option)
+    /**
+     * @dataProvider provideMatcherOptionsPreventingCaching
+     */
+    #[DataProvider('provideMatcherOptionsPreventingCaching')]
+    public function testMatcherIsCreatedIfCacheIsNotConfigured($option)
     {
         $this->router->setOption($option, null);
 
@@ -117,7 +121,11 @@ class RouterTest extends TestCase
         );
     }
 
-    #[DataProvider('provideGeneratorOptionsPreventingCaching')]    public function testGeneratorIsCreatedIfCacheIsNotConfigured($option)
+    /**
+     * @dataProvider provideGeneratorOptionsPreventingCaching
+     */
+    #[DataProvider('provideGeneratorOptionsPreventingCaching')]
+    public function testGeneratorIsCreatedIfCacheIsNotConfigured($option)
     {
         $this->router->setOption($option, null);
 
@@ -142,6 +150,9 @@ class RouterTest extends TestCase
         $matcher->expects($this->once())->method('match');
 
         $p = new \ReflectionProperty($this->router, 'matcher');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $p->setValue($this->router, $matcher);
 
         $this->router->matchRequest(Request::create('/'));
@@ -153,6 +164,9 @@ class RouterTest extends TestCase
         $matcher->expects($this->once())->method('matchRequest');
 
         $p = new \ReflectionProperty($this->router, 'matcher');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $p->setValue($this->router, $matcher);
 
         $this->router->matchRequest(Request::create('/'));

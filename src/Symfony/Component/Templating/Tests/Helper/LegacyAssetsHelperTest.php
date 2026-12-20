@@ -16,9 +16,10 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Templating\Helper\AssetsHelper;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyAssetsHelperTest extends TestCase
 {
     public function testGetVersion()

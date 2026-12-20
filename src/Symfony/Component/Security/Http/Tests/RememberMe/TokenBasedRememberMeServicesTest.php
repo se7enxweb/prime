@@ -112,10 +112,11 @@ class TokenBasedRememberMeServicesTest extends TestCase
         $this->assertTrue($request->attributes->get(RememberMeServicesInterface::COOKIE_ATTR_NAME)->isCleared());
     }
 
-    #[DataProvider('provideUsernamesForAutoLogin')]
     /**
      * @param string $username
+     * @dataProvider provideUsernamesForAutoLogin
      */
+    #[DataProvider('provideUsernamesForAutoLogin')]
     public function testAutoLogin($username)
     {
         $user = $this->getMockBuilder('Symfony\Component\Security\Core\User\UserInterface')->getMock();
@@ -258,6 +259,9 @@ class TokenBasedRememberMeServicesTest extends TestCase
     {
         $service = $this->getService();
         $r = new \ReflectionMethod($service, 'generateCookieValue');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         return $r->invoke($service, $class, $username, $expires, $password);
     }
@@ -266,6 +270,9 @@ class TokenBasedRememberMeServicesTest extends TestCase
     {
         $service = $this->getService();
         $r = new \ReflectionMethod($service, 'encodeCookie');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         return $r->invoke($service, $parts);
     }

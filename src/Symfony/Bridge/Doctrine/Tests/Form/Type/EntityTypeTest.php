@@ -114,7 +114,11 @@ class EntityTypeTest extends BaseTypeTest
         // no clear, because entities managed by the choice field must
         // be managed!
     }
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $field = $this->factory->createNamed('name', static::TESTED_TYPE, null, array(
             'em' => 'default',
@@ -1243,7 +1247,11 @@ class EntityTypeTest extends BaseTypeTest
         $this->assertSame($choiceLoader1, $choiceLoader2);
         $this->assertSame($choiceLoader1, $choiceLoader3);
     }
-    #[Group('legacy')]    public function testCacheChoiceLists()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCacheChoiceLists()
     {
         $entity1 = new SingleIntIdEntity(1, 'Foo');
 
@@ -1266,7 +1274,11 @@ class EntityTypeTest extends BaseTypeTest
         $this->assertInstanceOf('Symfony\Component\Form\ChoiceList\Loader\ChoiceLoaderInterface', $field1->getConfig()->getOption('choice_loader'));
         $this->assertSame($field1->getConfig()->getOption('choice_loader'), $field2->getConfig()->getOption('choice_loader'));
     }
-    #[Group('legacy')]    public function testPropertyOption()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testPropertyOption()
     {
         $entity1 = new SingleIntIdEntity(1, 'Foo');
         $entity2 = new SingleIntIdEntity(2, 'Bar');

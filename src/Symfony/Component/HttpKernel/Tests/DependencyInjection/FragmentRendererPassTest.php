@@ -22,7 +22,11 @@ use Symfony\Component\HttpKernel\Fragment\FragmentRendererInterface;
 
 class FragmentRendererPassTest extends TestCase
 {
-    #[Group('legacy')]    public function testLegacyFragmentRedererWithoutAlias()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyFragmentRedererWithoutAlias()
     {
         $builder = new ContainerBuilder();
         $fragmentHandlerDefinition = $builder->register('fragment.handler');

@@ -49,7 +49,8 @@ class WriteCheckSessionHandler implements \SessionHandlerInterface
     /**
      * {@inheritdoc}
      */
-    public function gc($maxlifetime): int|false
+    #[\ReturnTypeWillChange]
+    public function gc($maxlifetime)
     {
         return $this->wrappedSessionHandler->gc($maxlifetime);
     }
@@ -65,7 +66,8 @@ class WriteCheckSessionHandler implements \SessionHandlerInterface
     /**
      * {@inheritdoc}
      */
-    public function read($sessionId): string|false
+    #[\ReturnTypeWillChange]
+    public function read($sessionId)
     {
         $session = $this->wrappedSessionHandler->read($sessionId);
 

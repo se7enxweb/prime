@@ -16,9 +16,10 @@ use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\HttpKernel\Profiler\MemcacheProfilerStorage;
 use Symfony\Component\HttpKernel\Tests\Profiler\Mock\MemcacheMock;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class MemcacheProfilerStorageTest extends AbstractProfilerStorageTest
 {
     protected static $storage;

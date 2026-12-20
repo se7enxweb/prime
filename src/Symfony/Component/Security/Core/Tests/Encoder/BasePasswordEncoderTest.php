@@ -66,6 +66,9 @@ class BasePasswordEncoderTest extends TestCase
         $encoder = new PasswordEncoder();
         $r = new \ReflectionObject($encoder);
         $m = $r->getMethod('demergePasswordAndSalt');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         return $m->invoke($encoder, $password);
     }
@@ -75,6 +78,9 @@ class BasePasswordEncoderTest extends TestCase
         $encoder = new PasswordEncoder();
         $r = new \ReflectionObject($encoder);
         $m = $r->getMethod('mergePasswordAndSalt');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         return $m->invoke($encoder, $password, $salt);
     }
@@ -84,6 +90,9 @@ class BasePasswordEncoderTest extends TestCase
         $encoder = new PasswordEncoder();
         $r = new \ReflectionObject($encoder);
         $m = $r->getMethod('comparePasswords');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         return $m->invoke($encoder, $p1, $p2);
     }
@@ -93,6 +102,9 @@ class BasePasswordEncoderTest extends TestCase
         $encoder = new PasswordEncoder();
         $r = new \ReflectionObject($encoder);
         $m = $r->getMethod('isPasswordTooLong');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         return $m->invoke($encoder, $p);
     }

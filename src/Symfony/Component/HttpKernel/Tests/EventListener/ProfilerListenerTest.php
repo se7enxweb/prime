@@ -25,11 +25,12 @@ use Symfony\Component\HttpKernel\Kernel;
 
 class ProfilerListenerTest extends TestCase
 {
-    #[Group('legacy')]
     /**
      * Test to ensure BC without RequestStack.
      *
+     * @group legacy
      */
+    #[Group('legacy')]
     public function testLegacyEventsWithoutRequestStack()
     {
         $profile = $this->getMockBuilder('Symfony\Component\HttpKernel\Profiler\Profile')

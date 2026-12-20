@@ -199,7 +199,11 @@ class PropertyPathBuilderTest extends TestCase
         $this->assertEquals($path, $this->builder->getPropertyPath());
     }
 
-    #[DataProvider('provideInvalidOffsets')]    public function testReplaceDoesNotAllowInvalidOffsets($offset)
+    /**
+     * @dataProvider provideInvalidOffsets
+     */
+    #[DataProvider('provideInvalidOffsets')]
+    public function testReplaceDoesNotAllowInvalidOffsets($offset)
     {
         $this->expectException(\OutOfBoundsException::class);
 

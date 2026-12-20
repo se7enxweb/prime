@@ -43,7 +43,11 @@ class IbanValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getValidIbans')]    public function testValidIbans($iban)
+    /**
+     * @dataProvider getValidIbans
+     */
+    #[DataProvider('getValidIbans')]
+    public function testValidIbans($iban)
     {
         $this->validator->validate($iban, new Iban());
 
@@ -163,7 +167,11 @@ class IbanValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getIbansWithInvalidFormat')]    public function testIbansWithInvalidFormat($iban)
+    /**
+     * @dataProvider getIbansWithInvalidFormat
+     */
+    #[DataProvider('getIbansWithInvalidFormat')]
+    public function testIbansWithInvalidFormat($iban)
     {
         $this->assertViolationRaised($iban, Iban::INVALID_FORMAT_ERROR);
     }
@@ -278,7 +286,11 @@ class IbanValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getIbansWithValidFormatButIncorrectChecksum')]    public function testIbansWithValidFormatButIncorrectChecksum($iban)
+    /**
+     * @dataProvider getIbansWithValidFormatButIncorrectChecksum
+     */
+    #[DataProvider('getIbansWithValidFormatButIncorrectChecksum')]
+    public function testIbansWithValidFormatButIncorrectChecksum($iban)
     {
         $this->assertViolationRaised($iban, Iban::CHECKSUM_FAILED_ERROR);
     }
@@ -386,7 +398,11 @@ class IbanValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getUnsupportedCountryCodes')]    public function testIbansWithUnsupportedCountryCode($countryCode)
+    /**
+     * @dataProvider getUnsupportedCountryCodes
+     */
+    #[DataProvider('getUnsupportedCountryCodes')]
+    public function testIbansWithUnsupportedCountryCode($countryCode)
     {
         $this->assertViolationRaised($countryCode.'260211000000230064016', Iban::NOT_SUPPORTED_COUNTRY_CODE_ERROR);
     }
@@ -407,7 +423,11 @@ class IbanValidatorTest extends AbstractConstraintValidatorTest
         $this->assertViolationRaised('CH930076201162385295]', Iban::INVALID_CHARACTERS_ERROR);
     }
 
-    #[DataProvider('getIbansWithInvalidCountryCode')]    public function testIbansWithInvalidCountryCode($iban)
+    /**
+     * @dataProvider getIbansWithInvalidCountryCode
+     */
+    #[DataProvider('getIbansWithInvalidCountryCode')]
+    public function testIbansWithInvalidCountryCode($iban)
     {
         $this->assertViolationRaised($iban, Iban::INVALID_COUNTRY_CODE_ERROR);
     }

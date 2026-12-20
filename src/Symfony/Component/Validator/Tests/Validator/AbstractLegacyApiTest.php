@@ -22,12 +22,13 @@ use Symfony\Component\Validator\Tests\Fixtures\Entity;
 use Symfony\Component\Validator\Tests\Fixtures\Reference;
 use Symfony\Component\Validator\ValidatorInterface as LegacyValidatorInterface;
 
-#[Group('legacy')]
 /**
  * Verifies that a validator satisfies the API of Symfony < 2.5.
  *
  * @author Bernhard Schussek <bschussek@gmail.com>
+ * @group legacy
  */
+#[Group('legacy')]
 abstract class AbstractLegacyApiTest extends AbstractValidatorTest
 {
     /**

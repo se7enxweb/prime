@@ -71,7 +71,11 @@ class DoctrineDataCollectorTest extends TestCase
         $c->collect(new Request(), new Response());
         $this->assertEquals(3, $c->getTime());
     }
-    #[DataProvider('paramProvider')]    public function testCollectQueries($param, $types, $expected, $explainable)
+    /**
+     * @dataProvider paramProvider
+     */
+    #[DataProvider('paramProvider')]
+    public function testCollectQueries($param, $types, $expected, $explainable)
     {
         $queries = array(
             array('sql' => 'SELECT * FROM table1 WHERE field1 = ?1', 'params' => array($param), 'types' => $types, 'executionMS' => 1),
@@ -99,7 +103,11 @@ class DoctrineDataCollectorTest extends TestCase
         $this->assertEquals(array(), $collectedQueries['default'][1]['params']);
         $this->assertTrue($collectedQueries['default'][1]['explainable']);
     }
-    #[DataProvider('paramProvider')]    public function testSerialization($param, $types, $expected, $explainable)
+    /**
+     * @dataProvider paramProvider
+     */
+    #[DataProvider('paramProvider')]
+    public function testSerialization($param, $types, $expected, $explainable)
     {
         $queries = array(
             array('sql' => 'SELECT * FROM table1 WHERE field1 = ?1', 'params' => array($param), 'types' => $types, 'executionMS' => 1),

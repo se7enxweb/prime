@@ -852,7 +852,11 @@ abstract class AbstractLanguageDataProviderTest extends AbstractDataProviderTest
         $this->assertEquals(static::$languages, $this->dataProvider->getLanguages());
     }
 
-    #[DataProvider('provideLocales')]    public function testGetNames($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetNames($displayLocale)
     {
         $languages = array_keys($this->dataProvider->getNames($displayLocale));
 
@@ -872,7 +876,11 @@ abstract class AbstractLanguageDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLocaleAliases')]    public function testGetNamesSupportsAliases($alias, $ofLocale)
+    /**
+     * @dataProvider provideLocaleAliases
+     */
+    #[DataProvider('provideLocaleAliases')]
+    public function testGetNamesSupportsAliases($alias, $ofLocale)
     {
         // Can't use assertSame(), because some aliases contain scripts with
         // different collation (=order of output) than their aliased locale
@@ -883,7 +891,11 @@ abstract class AbstractLanguageDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLocales')]    public function testGetName($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetName($displayLocale)
     {
         $names = $this->dataProvider->getNames($displayLocale);
 
@@ -911,7 +923,11 @@ abstract class AbstractLanguageDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLanguagesWithAlpha3Equivalent')]    public function testGetAlpha3Code($language)
+    /**
+     * @dataProvider provideLanguagesWithAlpha3Equivalent
+     */
+    #[DataProvider('provideLanguagesWithAlpha3Equivalent')]
+    public function testGetAlpha3Code($language)
     {
         $this->assertSame(static::$alpha2ToAlpha3[$language], $this->dataProvider->getAlpha3Code($language));
     }
@@ -924,7 +940,11 @@ abstract class AbstractLanguageDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLanguagesWithoutAlpha3Equivalent')]    public function testGetAlpha3CodeFailsIfNoAlpha3Equivalent($currency)
+    /**
+     * @dataProvider provideLanguagesWithoutAlpha3Equivalent
+     */
+    #[DataProvider('provideLanguagesWithoutAlpha3Equivalent')]
+    public function testGetAlpha3CodeFailsIfNoAlpha3Equivalent($currency)
     {
         $this->expectException(\Symfony\Component\Intl\Exception\MissingResourceException::class);
 

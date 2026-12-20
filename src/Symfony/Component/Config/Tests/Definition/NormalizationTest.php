@@ -19,7 +19,11 @@ use Symfony\Component\Config\Definition\NodeInterface;
 
 class NormalizationTest extends TestCase
 {
-    #[DataProvider('getEncoderTests')]    public function testNormalizeEncoders($denormalized)
+    /**
+     * @dataProvider getEncoderTests
+     */
+    #[DataProvider('getEncoderTests')]
+    public function testNormalizeEncoders($denormalized)
     {
         $tb = new TreeBuilder();
         $tree = $tb
@@ -91,7 +95,11 @@ class NormalizationTest extends TestCase
         }, $configs);
     }
 
-    #[DataProvider('getAnonymousKeysTests')]    public function testAnonymousKeysArray($denormalized)
+    /**
+     * @dataProvider getAnonymousKeysTests
+     */
+    #[DataProvider('getAnonymousKeysTests')]
+    public function testAnonymousKeysArray($denormalized)
     {
         $tb = new TreeBuilder();
         $tree = $tb
@@ -134,7 +142,11 @@ class NormalizationTest extends TestCase
         return array_map(function ($v) { return array($v); }, $configs);
     }
 
-    #[DataProvider('getNumericKeysTests')]    public function testNumericKeysAsAttributes($denormalized)
+    /**
+     * @dataProvider getNumericKeysTests
+     */
+    #[DataProvider('getNumericKeysTests')]
+    public function testNumericKeysAsAttributes($denormalized)
     {
         $normalized = array(
             'thing' => array(42 => array('foo', 'bar'), 1337 => array('baz', 'qux')),

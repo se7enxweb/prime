@@ -66,7 +66,11 @@ $choices = array((object) array('property' => 'value'));
 $this->assertSame(array('value'), $this->factory->createListFromChoices($choices, new PropertyPath('property')));
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoices()
     {
         // Property paths are not supported here, because array keys can never
         // be objects anyway

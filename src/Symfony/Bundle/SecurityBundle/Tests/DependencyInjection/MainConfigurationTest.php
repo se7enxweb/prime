@@ -94,7 +94,11 @@ class MainConfigurationTest extends TestCase
         $this->assertEquals('a_token_id', $processedConfig['firewalls']['stub']['logout']['csrf_token_id']);
     }
 
-    #[Group('legacy')]    public function testLegacyCsrfAliases()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCsrfAliases()
     {
         $config = array(
             'firewalls' => array(

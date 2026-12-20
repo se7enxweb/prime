@@ -20,7 +20,11 @@ use Symfony\Component\Asset\VersionStrategy\StaticVersionStrategy;
 
 class PackageTest extends TestCase
 {
-    #[DataProvider('getConfigs')]    public function testGetUrl($version, $format, $path, $expected)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testGetUrl($version, $format, $path, $expected)
     {
         $package = new Package($version ? new StaticVersionStrategy($version, $format) : new EmptyVersionStrategy());
         $this->assertEquals($expected, $package->getUrl($path));

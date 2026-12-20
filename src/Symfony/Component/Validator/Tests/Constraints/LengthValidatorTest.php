@@ -100,7 +100,11 @@ class LengthValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getFiveOrMoreCharacters')]    public function testValidValuesMin($value)
+    /**
+     * @dataProvider getFiveOrMoreCharacters
+     */
+    #[DataProvider('getFiveOrMoreCharacters')]
+    public function testValidValuesMin($value)
     {
         $constraint = new Length(array('min' => 5));
         $this->validator->validate($value, $constraint);
@@ -108,7 +112,11 @@ class LengthValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getThreeOrLessCharacters')]    public function testValidValuesMax($value)
+    /**
+     * @dataProvider getThreeOrLessCharacters
+     */
+    #[DataProvider('getThreeOrLessCharacters')]
+    public function testValidValuesMax($value)
     {
         $constraint = new Length(array('max' => 3));
         $this->validator->validate($value, $constraint);
@@ -116,7 +124,11 @@ class LengthValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getFourCharacters')]    public function testValidValuesExact($value)
+    /**
+     * @dataProvider getFourCharacters
+     */
+    #[DataProvider('getFourCharacters')]
+    public function testValidValuesExact($value)
     {
         $constraint = new Length(4);
         $this->validator->validate($value, $constraint);
@@ -124,7 +136,11 @@ class LengthValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getThreeOrLessCharacters')]    public function testInvalidValuesMin($value)
+    /**
+     * @dataProvider getThreeOrLessCharacters
+     */
+    #[DataProvider('getThreeOrLessCharacters')]
+    public function testInvalidValuesMin($value)
     {
         $constraint = new Length(array(
             'min' => 4,
@@ -142,7 +158,11 @@ class LengthValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getFiveOrMoreCharacters')]    public function testInvalidValuesMax($value)
+    /**
+     * @dataProvider getFiveOrMoreCharacters
+     */
+    #[DataProvider('getFiveOrMoreCharacters')]
+    public function testInvalidValuesMax($value)
     {
         $constraint = new Length(array(
             'max' => 4,
@@ -160,7 +180,11 @@ class LengthValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getThreeOrLessCharacters')]    public function testInvalidValuesExactLessThanFour($value)
+    /**
+     * @dataProvider getThreeOrLessCharacters
+     */
+    #[DataProvider('getThreeOrLessCharacters')]
+    public function testInvalidValuesExactLessThanFour($value)
     {
         $constraint = new Length(array(
             'min' => 4,
@@ -179,7 +203,11 @@ class LengthValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getFiveOrMoreCharacters')]    public function testInvalidValuesExactMoreThanFour($value)
+    /**
+     * @dataProvider getFiveOrMoreCharacters
+     */
+    #[DataProvider('getFiveOrMoreCharacters')]
+    public function testInvalidValuesExactMoreThanFour($value)
     {
         $constraint = new Length(array(
             'min' => 4,
@@ -198,7 +226,11 @@ class LengthValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getOneCharset')]    public function testOneCharset($value, $charset, $isValid)
+    /**
+     * @dataProvider getOneCharset
+     */
+    #[DataProvider('getOneCharset')]
+    public function testOneCharset($value, $charset, $isValid)
     {
         $constraint = new Length(array(
             'min' => 1,

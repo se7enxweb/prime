@@ -323,6 +323,9 @@ class PersistentTokenBasedRememberMeServicesTest extends TestCase
     {
         $service = $this->getService();
         $r = new \ReflectionMethod($service, 'encodeCookie');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         return $r->invoke($service, $parts);
     }

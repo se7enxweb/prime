@@ -24,6 +24,14 @@ use Symfony\Component\HttpKernel\Tests\Fixtures\Controller\VariadicController;
 
 class ControllerResolverTest extends TestCase
 {
+    /**
+     * TestCase::name() since PHPUnit 10, getName() before.
+     */
+    private function currentTestName()
+    {
+        return method_exists($this, 'name') ? $this->name() : $this->getName(false);
+    }
+
     public function testGetControllerWithoutControllerParameter()
     {
         $logger = $this->getMockBuilder('Psr\Log\LoggerInterface')->getMock();
@@ -117,7 +125,11 @@ class ControllerResolverTest extends TestCase
         $this->assertSame('Symfony\Component\HttpKernel\Tests\Controller\some_controller_function', $controller);
     }
 
-    #[DataProvider('getUndefinedControllers')]    public function testGetControllerOnNonUndefinedFunction($controller)
+    /**
+     * @dataProvider getUndefinedControllers
+     */
+    #[DataProvider('getUndefinedControllers')]
+    public function testGetControllerOnNonUndefinedFunction($controller)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -143,17 +155,17 @@ class ControllerResolverTest extends TestCase
         $resolver = $this->createControllerResolver();
 
         $request = Request::create('/');
-        $controller = array(new self($this->name()), 'testGetArguments');
+        $controller = array(new self($this->currentTestName()), 'testGetArguments');
         $this->assertEquals(array(), $resolver->getArguments($request, $controller), '->getArguments() returns an empty array if the method takes no arguments');
 
         $request = Request::create('/');
         $request->attributes->set('foo', 'foo');
-        $controller = array(new self($this->name()), 'controllerMethod1');
+        $controller = array(new self($this->currentTestName()), 'controllerMethod1');
         $this->assertEquals(array('foo'), $resolver->getArguments($request, $controller), '->getArguments() returns an array of arguments for the controller method');
 
         $request = Request::create('/');
         $request->attributes->set('foo', 'foo');
-        $controller = array(new self($this->name()), 'controllerMethod2');
+        $controller = array(new self($this->currentTestName()), 'controllerMethod2');
         $this->assertEquals(array('foo', ''), $resolver->getArguments($request, $controller), '->getArguments() uses default values if present');
 
         $request->attributes->set('bar', 'bar');
@@ -171,7 +183,7 @@ class ControllerResolverTest extends TestCase
 
         $request = Request::create('/');
         $request->attributes->set('foo', 'foo');
-        $controller = new self($this->name());
+        $controller = new self($this->currentTestName());
         $this->assertEquals(array('foo', ''), $resolver->getArguments($request, $controller));
         $request->attributes->set('bar', 'bar');
         $this->assertEquals(array('foo', 'bar'), $resolver->getArguments($request, $controller));
@@ -185,7 +197,7 @@ class ControllerResolverTest extends TestCase
         $request = Request::create('/');
         $request->attributes->set('foo', 'foo');
         $request->attributes->set('foobar', 'foobar');
-        $controller = array(new self($this->name()), 'controllerMethod3');
+        $controller = array(new self($this->currentTestName()), 'controllerMethod3');
 
         if (\PHP_VERSION_ID === 50316) {
             $this->markTestSkipped('PHP 5.3.16 has a major bug in the Reflection sub-system');
@@ -199,13 +211,14 @@ class ControllerResolverTest extends TestCase
         }
 
         $request = Request::create('/');
-        $controller = array(new self($this->name()), 'controllerMethod5');
+        $controller = array(new self($this->currentTestName()), 'controllerMethod5');
         $this->assertEquals(array($request), $resolver->getArguments($request, $controller), '->getArguments() injects the request');
     }
 
-    #[RequiresPhp('5.6')]
     /**
+     * @requires PHP 5.6
      */
+    #[RequiresPhp('5.6')]
     public function testGetVariadicArguments()
     {
         $resolver = new ControllerResolver();
@@ -241,9 +254,10 @@ class ControllerResolverTest extends TestCase
         $resolver->getArguments($request, $controller);
     }
 
-    #[RequiresPhp('7.1')]
     /**
+     * @requires PHP 7.1
      */
+    #[RequiresPhp('7.1')]
     public function testGetNullableArguments()
     {
         $resolver = new ControllerResolver();
@@ -256,9 +270,10 @@ class ControllerResolverTest extends TestCase
         $this->assertEquals(array('foo', new \stdClass(), 'mandatory', 'value'), $resolver->getArguments($request, $controller));
     }
 
-    #[RequiresPhp('7.1')]
     /**
+     * @requires PHP 7.1
      */
+    #[RequiresPhp('7.1')]
     public function testGetNullableArgumentsWithDefaults()
     {
         $resolver = new ControllerResolver();

@@ -146,6 +146,9 @@ class KernelTest extends TestCase
 
         $reflection = new \ReflectionClass(\get_class($kernel));
         $method = $reflection->getMethod('buildContainer');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $method->invoke($kernel);
 
         $found = false;
@@ -333,21 +336,33 @@ EOF;
         $this->assertEquals($expected, $output);
     }
 
-    #[Group('legacy')]    public function testLegacyIsClassInActiveBundleFalse()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyIsClassInActiveBundleFalse()
     {
         $kernel = $this->getKernelMockForIsClassInActiveBundleTest();
 
         $this->assertFalse($kernel->isClassInActiveBundle('Not\In\Active\Bundle'));
     }
 
-    #[Group('legacy')]    public function testLegacyIsClassInActiveBundleFalseNoNamespace()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyIsClassInActiveBundleFalseNoNamespace()
     {
         $kernel = $this->getKernelMockForIsClassInActiveBundleTest();
 
         $this->assertFalse($kernel->isClassInActiveBundle('NotNamespacedClass'));
     }
 
-    #[Group('legacy')]    public function testLegacyIsClassInActiveBundleTrue()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyIsClassInActiveBundleTrue()
     {
         $kernel = $this->getKernelMockForIsClassInActiveBundleTest();
 
@@ -848,6 +863,9 @@ EOF;
             ->willReturn($bundles)
         ;
         $p = new \ReflectionProperty($kernel, 'rootDir');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $p->setValue($kernel, __DIR__.'/Fixtures');
 
         return $kernel;
@@ -860,6 +878,9 @@ EOF;
             ->onlyMethods($methods)
             ->getMock();
         $p = new \ReflectionProperty($kernel, 'rootDir');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $p->setValue($kernel, __DIR__.'/Fixtures');
 
         return $kernel;

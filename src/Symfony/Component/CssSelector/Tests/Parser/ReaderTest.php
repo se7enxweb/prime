@@ -96,6 +96,9 @@ class ReaderTest extends TestCase
     private function assignPosition(Reader $reader, $value)
     {
         $position = new \ReflectionProperty($reader, 'position');
+        if (\PHP_VERSION_ID < 80100) {
+            $position->setAccessible(true);
+        }
         $position->setValue($reader, $value);
     }
 }

@@ -20,7 +20,11 @@ use Symfony\Component\CssSelector\Parser\Shortcut\ClassParser;
  * @author Jean-François Simon <jeanfrancois.simon@sensiolabs.com>
  */
 class ClassParserTest extends TestCase
-{    #[DataProvider('getParseTestData')]
+{
+    /**
+     * @dataProvider getParseTestData
+     */
+    #[DataProvider('getParseTestData')]
     public function testParse($source, $representation)
     {
         $parser = new ClassParser();

@@ -19,7 +19,11 @@ use Symfony\Component\Debug\FatalErrorHandler\UndefinedFunctionFatalErrorHandler
 
 class UndefinedFunctionFatalErrorHandlerTest extends TestCase
 {
-    #[DataProvider('provideUndefinedFunctionData')]    public function testUndefinedFunction($error, $translatedMessage)
+    /**
+     * @dataProvider provideUndefinedFunctionData
+     */
+    #[DataProvider('provideUndefinedFunctionData')]
+    public function testUndefinedFunction($error, $translatedMessage)
     {
         $handler = new UndefinedFunctionFatalErrorHandler();
         $exception = $handler->handleError($error, new FatalErrorException('', 0, $error['type'], $error['file'], $error['line']));

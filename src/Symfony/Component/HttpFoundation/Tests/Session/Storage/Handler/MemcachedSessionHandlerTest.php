@@ -19,9 +19,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Session\Storage\Handler\MemcachedSessionHandler;
 
-#[RequiresPhpExtension('memcached')]
 /**
+ * @requires extension memcached
  */
+#[RequiresPhpExtension('memcached')]
 class MemcachedSessionHandlerTest extends TestCase
 {
     const PREFIX = 'prefix_';
@@ -110,7 +111,11 @@ $this->assertTrue($this->storage->destroy('id'));
 $this->assertNotFalse($this->storage->gc(123));
     }
 
-    #[DataProvider('getOptionFixtures')]    public function testSupportedOptions($options, $supported)
+    /**
+     * @dataProvider getOptionFixtures
+     */
+    #[DataProvider('getOptionFixtures')]
+    public function testSupportedOptions($options, $supported)
     {
         try {
             new MemcachedSessionHandler($this->memcached, $options);
@@ -133,6 +138,9 @@ $this->assertNotFalse($this->storage->gc(123));
     public function testGetConnection()
     {
         $method = new \ReflectionMethod($this->storage, 'getMemcached');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $this->assertInstanceOf('\Memcached', $method->invoke($this->storage));
     }

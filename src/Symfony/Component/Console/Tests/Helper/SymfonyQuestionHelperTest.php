@@ -12,9 +12,10 @@ use Symfony\Component\Console\Output\StreamOutput;
 use Symfony\Component\Console\Question\ChoiceQuestion;
 use Symfony\Component\Console\Question\Question;
 
-#[Group('tty')]
 /**
+ * @group tty
  */
+#[Group('tty')]
 class SymfonyQuestionHelperTest extends TestCase
 {
     public function testAskChoice()

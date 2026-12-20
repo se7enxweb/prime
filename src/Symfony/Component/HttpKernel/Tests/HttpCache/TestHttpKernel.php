@@ -36,6 +36,9 @@ class TestHttpKernel extends HttpKernel implements ControllerResolverInterface
         $this->headers = $headers;
         $this->customizer = $customizer;
         $this->trustedHeadersReflector = new \ReflectionProperty('Symfony\Component\HttpFoundation\Request', 'trustedHeaders');
+        if (\PHP_VERSION_ID < 80100) {
+            $this->trustedHeadersReflector->setAccessible(true);
+        }
 
         parent::__construct(new EventDispatcher(), $this);
     }

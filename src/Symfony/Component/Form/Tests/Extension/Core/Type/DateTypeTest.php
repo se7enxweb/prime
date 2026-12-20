@@ -36,7 +36,11 @@ class DateTypeTest extends BaseTypeTest
         \Locale::setDefault('en');
     }
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('date');
 
@@ -326,7 +330,11 @@ class DateTypeTest extends BaseTypeTest
         $this->assertEquals('06*2010*02', $form->getViewData());
     }
 
-    #[DataProvider('provideDateFormats')]    public function testDatePatternWithFormatOption($format, $pattern)
+    /**
+     * @dataProvider provideDateFormats
+     */
+    #[DataProvider('provideDateFormats')]
+    public function testDatePatternWithFormatOption($format, $pattern)
     {
         $view = $this->factory->create(static::TESTED_TYPE, null, array(
             'format' => $format,
@@ -777,7 +785,11 @@ class DateTypeTest extends BaseTypeTest
         $this->assertSame('Empty', $view['day']->vars['placeholder']);
     }
 
-    #[Group('legacy')]    public function testPassEmptyValueBC()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testPassEmptyValueBC()
     {
         $view = $this->factory->create(static::TESTED_TYPE, null, array(
             'empty_value' => 'Empty',
@@ -890,7 +902,11 @@ class DateTypeTest extends BaseTypeTest
         );
     }
 
-    #[DataProvider('provideCompoundWidgets')]    public function testYearErrorsBubbleUp($widget)
+    /**
+     * @dataProvider provideCompoundWidgets
+     */
+    #[DataProvider('provideCompoundWidgets')]
+    public function testYearErrorsBubbleUp($widget)
     {
         $error = new FormError('Invalid!');
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -902,7 +918,11 @@ class DateTypeTest extends BaseTypeTest
         $this->assertSame(array($error), iterator_to_array($form->getErrors()));
     }
 
-    #[DataProvider('provideCompoundWidgets')]    public function testMonthErrorsBubbleUp($widget)
+    /**
+     * @dataProvider provideCompoundWidgets
+     */
+    #[DataProvider('provideCompoundWidgets')]
+    public function testMonthErrorsBubbleUp($widget)
     {
         $error = new FormError('Invalid!');
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -914,7 +934,11 @@ class DateTypeTest extends BaseTypeTest
         $this->assertSame(array($error), iterator_to_array($form->getErrors()));
     }
 
-    #[DataProvider('provideCompoundWidgets')]    public function testDayErrorsBubbleUp($widget)
+    /**
+     * @dataProvider provideCompoundWidgets
+     */
+    #[DataProvider('provideCompoundWidgets')]
+    public function testDayErrorsBubbleUp($widget)
     {
         $error = new FormError('Invalid!');
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -1012,7 +1036,11 @@ class DateTypeTest extends BaseTypeTest
         $this->assertSame($expectedData, $form->getData());
     }
 
-    #[DataProvider('provideEmptyData')]    public function testSubmitNullUsesDateEmptyData($widget, $emptyData, $expectedData)
+    /**
+     * @dataProvider provideEmptyData
+     */
+    #[DataProvider('provideEmptyData')]
+    public function testSubmitNullUsesDateEmptyData($widget, $emptyData, $expectedData)
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'widget' => $widget,

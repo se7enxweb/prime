@@ -17,14 +17,16 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Session\Storage\Proxy\SessionHandlerProxy;
 
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
 /**
  * Tests for SessionHandlerProxy class.
  *
  * @author Drak <drak@zikula.org>
  *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState(false)]
 class SessionHandlerProxyTest extends TestCase
 {
     /**

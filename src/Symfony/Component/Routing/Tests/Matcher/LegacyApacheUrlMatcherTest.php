@@ -20,9 +20,10 @@ use Symfony\Component\Routing\Matcher\ApacheUrlMatcher;
 use Symfony\Component\Routing\RequestContext;
 use Symfony\Component\Routing\RouteCollection;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyApacheUrlMatcherTest extends TestCase
 {
     protected $server;
@@ -37,7 +38,11 @@ class LegacyApacheUrlMatcherTest extends TestCase
         $_SERVER = $this->server;
     }
 
-    #[DataProvider('getMatchData')]    public function testMatch($name, $pathinfo, $server, $expect)
+    /**
+     * @dataProvider getMatchData
+     */
+    #[DataProvider('getMatchData')]
+    public function testMatch($name, $pathinfo, $server, $expect)
     {
         $collection = new RouteCollection();
         $context = new RequestContext();

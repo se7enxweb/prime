@@ -19,7 +19,11 @@ use Symfony\Component\HttpFoundation\IpUtils;
 
 class IpUtilsTest extends TestCase
 {
-    #[DataProvider('getIpv4Data')]    public function testIpv4($matches, $remoteAddr, $cidr)
+    /**
+     * @dataProvider getIpv4Data
+     */
+    #[DataProvider('getIpv4Data')]
+    public function testIpv4($matches, $remoteAddr, $cidr)
     {
         $this->assertSame($matches, IpUtils::checkIp($remoteAddr, $cidr));
     }
@@ -42,7 +46,11 @@ class IpUtilsTest extends TestCase
         );
     }
 
-    #[DataProvider('getIpv6Data')]    public function testIpv6($matches, $remoteAddr, $cidr)
+    /**
+     * @dataProvider getIpv6Data
+     */
+    #[DataProvider('getIpv6Data')]
+    public function testIpv6($matches, $remoteAddr, $cidr)
     {
         if (!\defined('AF_INET6')) {
             $this->markTestSkipped('Only works when PHP is compiled without the option "disable-ipv6".');
@@ -69,7 +77,11 @@ class IpUtilsTest extends TestCase
         );
     }
 
-    #[RequiresPhpExtension('sockets')]    public function testAnIpv6WithOptionDisabledIpv6()
+    /**
+     * @requires extension sockets
+     */
+    #[RequiresPhpExtension('sockets')]
+    public function testAnIpv6WithOptionDisabledIpv6()
     {
         $this->expectException(\RuntimeException::class);
 
@@ -80,7 +92,11 @@ class IpUtilsTest extends TestCase
         IpUtils::checkIp('2a01:198:603:0:396e:4789:8e99:890f', '2a01:198:603:0::/65');
     }
 
-    #[DataProvider('invalidIpAddressData')]    public function testInvalidIpAddressesDoNotMatch($requestIp, $proxyIp)
+    /**
+     * @dataProvider invalidIpAddressData
+     */
+    #[DataProvider('invalidIpAddressData')]
+    public function testInvalidIpAddressesDoNotMatch($requestIp, $proxyIp)
     {
         $this->assertFalse(IpUtils::checkIp4($requestIp, $proxyIp));
     }

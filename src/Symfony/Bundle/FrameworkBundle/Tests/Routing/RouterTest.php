@@ -190,7 +190,11 @@ class RouterTest extends TestCase
         $router->getRouteCollection()->get('foo');
     }
 
-    #[DataProvider('getNonStringValues')]    public function testDefaultValuesAsNonStrings($value)
+    /**
+     * @dataProvider getNonStringValues
+     */
+    #[DataProvider('getNonStringValues')]
+    public function testDefaultValuesAsNonStrings($value)
     {
         $routes = new RouteCollection();
         $routes->add('foo', new Route('foo', array('foo' => $value), array('foo' => '\d+')));

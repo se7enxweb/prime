@@ -106,11 +106,12 @@ class TraceableEventDispatcherTest extends TestCase
         $this->assertCount(0, $dispatcher->getListeners('foo'));
     }
 
-    #[DataProvider('isWrappedDataProvider')]
     /**
      *
      * @param bool $isWrapped
+     * @dataProvider isWrappedDataProvider
      */
+    #[DataProvider('isWrappedDataProvider')]
     public function testGetCalledListeners($isWrapped)
     {
         $dispatcher = new EventDispatcher();

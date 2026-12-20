@@ -20,13 +20,16 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Cookie;
 
-#[Group('time-sensitive')]
 /**
  * CookieTest.
  *
  * @author John Kary <john@johnkary.net>
  * @author Hugo Hamon <hugo.hamon@sensio.com>
  * */
+/**
+ * @group time-sensitive
+ */
+#[Group('time-sensitive')]
 class CookieTest extends TestCase
 {
     public static function invalidNames()
@@ -44,7 +47,11 @@ class CookieTest extends TestCase
         );
     }
 
-    #[DataProvider('invalidNames')]    public function testInstantiationThrowsExceptionIfCookieNameContainsInvalidCharacters($name)
+    /**
+     * @dataProvider invalidNames
+     */
+    #[DataProvider('invalidNames')]
+    public function testInstantiationThrowsExceptionIfCookieNameContainsInvalidCharacters($name)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -104,9 +111,10 @@ class CookieTest extends TestCase
         $this->assertEquals($expire->format('U'), $cookie->getExpiresTime(), '->getExpiresTime() returns the expire date');
     }
 
-    #[RequiresPhp('5.5')]
     /**
+     * @requires PHP 5.5
      */
+    #[RequiresPhp('5.5')]
     public function testConstructorWithDateTimeImmutable()
     {
         $expire = new \DateTimeImmutable();

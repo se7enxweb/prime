@@ -11,7 +11,11 @@ use Symfony\Bridge\Monolog\Logger;
 
 class LoggerTest extends TestCase
 {
-    #[Group('legacy')]    public function testEmerg()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testEmerg()
     {
         $handler = new TestHandler();
         $logger = new Logger('test');
@@ -20,7 +24,11 @@ class LoggerTest extends TestCase
         $this->assertTrue($logger->emerg('test'));
         $this->assertTrue($handler->hasEmergency('test'));
     }
-    #[Group('legacy')]    public function testCrit()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCrit()
     {
         $handler = new TestHandler();
         $logger = new Logger('test');
@@ -29,7 +37,11 @@ class LoggerTest extends TestCase
         $this->assertTrue($logger->crit('test'));
         $this->assertTrue($handler->hasCritical('test'));
     }
-    #[Group('legacy')]    public function testErr()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testErr()
     {
         $handler = new TestHandler();
         $logger = new Logger('test');
@@ -38,7 +50,11 @@ class LoggerTest extends TestCase
         $this->assertTrue($logger->err('test'));
         $this->assertTrue($handler->hasError('test'));
     }
-    #[Group('legacy')]    public function testWarn()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testWarn()
     {
         $handler = new TestHandler();
         $logger = new Logger('test');

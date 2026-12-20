@@ -45,7 +45,11 @@ class ApcClassLoaderTest extends TestCase
         $this->assertEquals($loader->findFile('\Apc\Namespaced\FooBar'), apcu_fetch('test.prefix.\Apc\Namespaced\FooBar'), '__construct() takes a prefix as its first argument');
     }
 
-    #[DataProvider('getLoadClassTests')]    public function testLoadClass($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadClassTests
+     */
+    #[DataProvider('getLoadClassTests')]
+    public function testLoadClass($className, $testClassName, $message)
     {
         $loader = new ClassLoader();
         $loader->addPrefix('Apc\Namespaced', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -64,7 +68,11 @@ class ApcClassLoaderTest extends TestCase
         );
     }
 
-    #[DataProvider('getLoadClassFromFallbackTests')]    public function testLoadClassFromFallback($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadClassFromFallbackTests
+     */
+    #[DataProvider('getLoadClassFromFallbackTests')]
+    public function testLoadClassFromFallback($className, $testClassName, $message)
     {
         $loader = new ClassLoader();
         $loader->addPrefix('Apc\Namespaced', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -87,7 +95,11 @@ class ApcClassLoaderTest extends TestCase
        );
     }
 
-    #[DataProvider('getLoadClassNamespaceCollisionTests')]    public function testLoadClassNamespaceCollision($namespaces, $className, $message)
+    /**
+     * @dataProvider getLoadClassNamespaceCollisionTests
+     */
+    #[DataProvider('getLoadClassNamespaceCollisionTests')]
+    public function testLoadClassNamespaceCollision($namespaces, $className, $message)
     {
         $loader = new ClassLoader();
         $loader->addPrefixes($namespaces);
@@ -136,7 +148,11 @@ class ApcClassLoaderTest extends TestCase
         );
     }
 
-    #[DataProvider('getLoadClassPrefixCollisionTests')]    public function testLoadClassPrefixCollision($prefixes, $className, $message)
+    /**
+     * @dataProvider getLoadClassPrefixCollisionTests
+     */
+    #[DataProvider('getLoadClassPrefixCollisionTests')]
+    public function testLoadClassPrefixCollision($prefixes, $className, $message)
     {
         $loader = new ClassLoader();
         $loader->addPrefixes($prefixes);

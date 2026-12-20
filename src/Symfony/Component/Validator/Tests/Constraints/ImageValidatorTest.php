@@ -18,9 +18,10 @@ use Symfony\Component\Validator\Constraints\Image;
 use Symfony\Component\Validator\Constraints\ImageValidator;
 use Symfony\Component\Validator\Validation;
 
-#[RequiresPhpExtension('fileinfo')]
 /**
+ * @requires extension fileinfo
  */
+#[RequiresPhpExtension('fileinfo')]
 class ImageValidatorTest extends AbstractConstraintValidatorTest
 {
     protected $context;

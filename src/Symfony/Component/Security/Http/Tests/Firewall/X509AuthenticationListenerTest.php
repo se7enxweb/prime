@@ -19,7 +19,11 @@ use Symfony\Component\Security\Http\Firewall\X509AuthenticationListener;
 
 class X509AuthenticationListenerTest extends TestCase
 {
-    #[DataProvider('dataProviderGetPreAuthenticatedData')]    public function testGetPreAuthenticatedData($user, $credentials)
+    /**
+     * @dataProvider dataProviderGetPreAuthenticatedData
+     */
+    #[DataProvider('dataProviderGetPreAuthenticatedData')]
+    public function testGetPreAuthenticatedData($user, $credentials)
     {
         $serverVars = array();
         if ('' !== $user) {
@@ -38,6 +42,9 @@ class X509AuthenticationListenerTest extends TestCase
         $listener = new X509AuthenticationListener($tokenStorage, $authenticationManager, 'TheProviderKey');
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
         $this->assertSame($result, array($user, $credentials));
@@ -51,7 +58,11 @@ class X509AuthenticationListenerTest extends TestCase
         );
     }
 
-    #[DataProvider('dataProviderGetPreAuthenticatedDataNoUser')]    public function testGetPreAuthenticatedDataNoUser($emailAddress)
+    /**
+     * @dataProvider dataProviderGetPreAuthenticatedDataNoUser
+     */
+    #[DataProvider('dataProviderGetPreAuthenticatedDataNoUser')]
+    public function testGetPreAuthenticatedDataNoUser($emailAddress)
     {
         $credentials = 'CN=Sample certificate DN/emailAddress='.$emailAddress;
         $request = new Request(array(), array(), array(), array(), array(), array('SSL_CLIENT_S_DN' => $credentials));
@@ -63,6 +74,9 @@ class X509AuthenticationListenerTest extends TestCase
         $listener = new X509AuthenticationListener($tokenStorage, $authenticationManager, 'TheProviderKey');
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
         $this->assertSame($result, array($emailAddress, $credentials));
@@ -91,6 +105,9 @@ class X509AuthenticationListenerTest extends TestCase
         $listener = new X509AuthenticationListener($tokenStorage, $authenticationManager, 'TheProviderKey');
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
     }
@@ -110,6 +127,9 @@ class X509AuthenticationListenerTest extends TestCase
         $listener = new X509AuthenticationListener($tokenStorage, $authenticationManager, 'TheProviderKey', 'TheUserKey', 'TheCredentialsKey');
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
         $this->assertSame($result, $userCredentials);

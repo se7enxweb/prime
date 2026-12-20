@@ -123,7 +123,11 @@ $this->assertSame($resolvedType, $this->registry->getType('Symfony\Component\For
         $this->registry->getType('stdClass');
     }
 
-    #[Group('legacy')]    public function testLegacyGetTypeFromExtension()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetTypeFromExtension()
     {
         $type = new LegacyFooType();
         $resolvedType = new ResolvedFormType($type);
@@ -161,7 +165,11 @@ $this->assertSame($resolvedType, $this->registry->getType(\get_class($type)));
 $this->assertSame($resolvedType, $this->registry->getType(\get_class($type)));
     }
 
-    #[Group('legacy')]    public function testLegacyGetTypeWithTypeExtensions()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetTypeWithTypeExtensions()
     {
         $type = new LegacyFooType();
         $ext1 = new LegacyFooTypeBarExtension();
@@ -204,7 +212,11 @@ $this->assertSame($resolvedType, $this->registry->getType('foo'));
 $this->assertSame($resolvedType, $this->registry->getType(\get_class($type)));
     }
 
-    #[Group('legacy')]    public function testLegacyGetTypeConnectsParent()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetTypeConnectsParent()
     {
         $parentType = new LegacyFooType();
         $type = new LegacyFooSubType();
@@ -228,7 +240,11 @@ $this->assertSame($resolvedType, $this->registry->getType(\get_class($type)));
 $this->assertSame($resolvedType, $this->registry->getType('foo_sub_type'));
     }
 
-    #[Group('legacy')]    public function testGetTypeConnectsParentIfGetParentReturnsInstance()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetTypeConnectsParentIfGetParentReturnsInstance()
     {
         $type = new LegacyFooSubTypeWithParentInstance();
         $parentResolvedType = new ResolvedFormType($type->getParent());
@@ -290,7 +306,11 @@ $this->assertTrue($this->registry->hasType('Symfony\Component\Form\Tests\Fixture
         $this->assertFalse($this->registry->hasType('stdClass'));
     }
 
-    #[Group('legacy')]    public function testLegacyHasTypeAfterLoadingFromExtension()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyHasTypeAfterLoadingFromExtension()
     {
         $type = new LegacyFooType();
         $resolvedType = new ResolvedFormType($type);

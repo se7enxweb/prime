@@ -18,7 +18,11 @@ use Symfony\Component\Translation\Interval;
 
 class IntervalTest extends TestCase
 {
-    #[DataProvider('getTests')]    public function testTest($expected, $number, $interval)
+    /**
+     * @dataProvider getTests
+     */
+    #[DataProvider('getTests')]
+    public function testTest($expected, $number, $interval)
     {
         $this->assertEquals($expected, Interval::test($number, $interval));
     }

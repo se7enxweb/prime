@@ -49,7 +49,11 @@ class FileTest extends TestCase
         $this->assertEquals('gif', $file->guessExtension());
     }
 
-    #[RequiresPhpExtension('fileinfo')]    public function testGuessExtensionWithReset()
+    /**
+     * @requires extension fileinfo
+     */
+    #[RequiresPhpExtension('fileinfo')]
+    public function testGuessExtensionWithReset()
     {
         $file = new File(__DIR__.'/Fixtures/other-file.example');
         $guesser = $this->createMockGuesser($file->getPathname(), 'image/gif');
@@ -120,7 +124,11 @@ class FileTest extends TestCase
         );
     }
 
-    #[DataProvider('getFilenameFixtures')]    public function testMoveWithNonLatinName($filename, $sanitizedFilename)
+    /**
+     * @dataProvider getFilenameFixtures
+     */
+    #[DataProvider('getFilenameFixtures')]
+    public function testMoveWithNonLatinName($filename, $sanitizedFilename)
     {
         $path = __DIR__.'/Fixtures/'.$sanitizedFilename;
         $targetDir = __DIR__.'/Fixtures/directory/';

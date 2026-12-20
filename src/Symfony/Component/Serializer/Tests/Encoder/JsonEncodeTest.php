@@ -33,7 +33,11 @@ class JsonEncodeTest extends TestCase
         $this->assertFalse($this->encode->supportsEncoding('foobar'));
     }
 
-    #[DataProvider('encodeProvider')]    public function testEncode($toEncode, $expected, $context)
+    /**
+     * @dataProvider encodeProvider
+     */
+    #[DataProvider('encodeProvider')]
+    public function testEncode($toEncode, $expected, $context)
     {
         $this->assertEquals(
             $expected,
@@ -49,7 +53,11 @@ class JsonEncodeTest extends TestCase
         );
     }
 
-    #[RequiresFunction('json_last_error_msg')]    public function testEncodeWithError()
+    /**
+     * @requires function json_last_error_msg
+     */
+    #[RequiresFunction('json_last_error_msg')]
+    public function testEncodeWithError()
     {
         $this->expectException(\Symfony\Component\Serializer\Exception\UnexpectedValueException::class);
 

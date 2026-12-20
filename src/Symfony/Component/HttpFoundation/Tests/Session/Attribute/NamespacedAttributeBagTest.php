@@ -76,12 +76,20 @@ class NamespacedAttributeBagTest extends TestCase
         $this->assertEquals('test', $attributeBag->getStorageKey());
     }
 
-    #[DataProvider('attributesProvider')]    public function testHas($key, $value, $exists)
+    /**
+     * @dataProvider attributesProvider
+     */
+    #[DataProvider('attributesProvider')]
+    public function testHas($key, $value, $exists)
     {
         $this->assertEquals($exists, $this->bag->has($key));
     }
 
-    #[DataProvider('attributesProvider')]    public function testHasNoSideEffect($key, $value, $expected)
+    /**
+     * @dataProvider attributesProvider
+     */
+    #[DataProvider('attributesProvider')]
+    public function testHasNoSideEffect($key, $value, $expected)
     {
         $expected = json_encode($this->bag->all());
         $this->bag->has($key);
@@ -89,7 +97,11 @@ class NamespacedAttributeBagTest extends TestCase
         $this->assertEquals($expected, json_encode($this->bag->all()));
     }
 
-    #[DataProvider('attributesProvider')]    public function testGet($key, $value, $expected)
+    /**
+     * @dataProvider attributesProvider
+     */
+    #[DataProvider('attributesProvider')]
+    public function testGet($key, $value, $expected)
     {
         $this->assertEquals($value, $this->bag->get($key));
     }
@@ -100,7 +112,11 @@ class NamespacedAttributeBagTest extends TestCase
         $this->assertEquals('default', $this->bag->get('user2.login', 'default'));
     }
 
-    #[DataProvider('attributesProvider')]    public function testGetNoSideEffect($key, $value, $expected)
+    /**
+     * @dataProvider attributesProvider
+     */
+    #[DataProvider('attributesProvider')]
+    public function testGetNoSideEffect($key, $value, $expected)
     {
         $expected = json_encode($this->bag->all());
         $this->bag->get($key);
@@ -108,7 +124,11 @@ class NamespacedAttributeBagTest extends TestCase
         $this->assertEquals($expected, json_encode($this->bag->all()));
     }
 
-    #[DataProvider('attributesProvider')]    public function testSet($key, $value, $expected)
+    /**
+     * @dataProvider attributesProvider
+     */
+    #[DataProvider('attributesProvider')]
+    public function testSet($key, $value, $expected)
     {
         $this->bag->set($key, $value);
         $this->assertEquals($value, $this->bag->get($key));

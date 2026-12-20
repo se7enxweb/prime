@@ -39,7 +39,11 @@ abstract class PropertyAccessorArrayAccessTest extends TestCase
         );
     }
 
-    #[DataProvider('getValidPropertyPaths')]    public function testGetValue($collection, $path, $value)
+    /**
+     * @dataProvider getValidPropertyPaths
+     */
+    #[DataProvider('getValidPropertyPaths')]
+    public function testGetValue($collection, $path, $value)
     {
         $this->assertSame($value, $this->propertyAccessor->getValue($collection, $path));
     }
@@ -59,19 +63,31 @@ abstract class PropertyAccessorArrayAccessTest extends TestCase
         $this->propertyAccessor->getValue($object, '[lastName]');
     }
 
-    #[DataProvider('getValidPropertyPaths')]    public function testSetValue($collection, $path)
+    /**
+     * @dataProvider getValidPropertyPaths
+     */
+    #[DataProvider('getValidPropertyPaths')]
+    public function testSetValue($collection, $path)
     {
         $this->propertyAccessor->setValue($collection, $path, 'Updated');
 
         $this->assertSame('Updated', $this->propertyAccessor->getValue($collection, $path));
     }
 
-    #[DataProvider('getValidPropertyPaths')]    public function testIsReadable($collection, $path)
+    /**
+     * @dataProvider getValidPropertyPaths
+     */
+    #[DataProvider('getValidPropertyPaths')]
+    public function testIsReadable($collection, $path)
     {
         $this->assertTrue($this->propertyAccessor->isReadable($collection, $path));
     }
 
-    #[DataProvider('getValidPropertyPaths')]    public function testIsWritable($collection, $path)
+    /**
+     * @dataProvider getValidPropertyPaths
+     */
+    #[DataProvider('getValidPropertyPaths')]
+    public function testIsWritable($collection, $path)
     {
         $this->assertTrue($this->propertyAccessor->isWritable($collection, $path));
     }

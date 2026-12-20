@@ -15,6 +15,9 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Session\Storage\Handler\MongoDbSessionHandler;
 
+/**
+ * @group time-sensitive
+ */
 #[Group('time-sensitive')]
 class MongoDbSessionHandlerTest extends TestCase
 {
@@ -311,6 +314,9 @@ $this->assertTrue($this->storage->gc(1));
     public function testGetConnection()
     {
         $method = new \ReflectionMethod($this->storage, 'getMongo');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         if (phpversion('mongodb')) {
             $mongoClass = 'MongoDB\Client';

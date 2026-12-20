@@ -22,6 +22,9 @@ use Symfony\Component\Validator\Constraints\Url;
 use Symfony\Component\Validator\Constraints\UrlValidator;
 use Symfony\Component\Validator\Validation;
 
+/**
+ * @group dns-sensitive
+ */
 #[Group('dns-sensitive')]
 class UrlValidatorTest extends AbstractConstraintValidatorTest
 {
@@ -65,7 +68,11 @@ class UrlValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Url());
     }
 
-    #[DataProvider('getValidUrls')]    public function testValidUrls($url)
+    /**
+     * @dataProvider getValidUrls
+     */
+    #[DataProvider('getValidUrls')]
+    public function testValidUrls($url)
     {
         $this->validator->validate($url, new Url());
 
@@ -137,7 +144,11 @@ class UrlValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidUrls')]    public function testInvalidUrls($url)
+    /**
+     * @dataProvider getInvalidUrls
+     */
+    #[DataProvider('getInvalidUrls')]
+    public function testInvalidUrls($url)
     {
         $constraint = new Url(array(
             'message' => 'myMessage',
@@ -178,7 +189,11 @@ class UrlValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getValidCustomUrls')]    public function testCustomProtocolIsValid($url)
+    /**
+     * @dataProvider getValidCustomUrls
+     */
+    #[DataProvider('getValidCustomUrls')]
+    public function testCustomProtocolIsValid($url)
     {
         $constraint = new Url(array(
             'protocols' => array('ftp', 'file', 'git'),
@@ -198,10 +213,12 @@ class UrlValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
+    /**
+     * @dataProvider getCheckDns
+     * @requires function Symfony\Bridge\PhpUnit\DnsMock::withMockedHosts
+     */
     #[DataProvider('getCheckDns')]
     #[RequiresFunction('Symfony\Bridge\PhpUnit\DnsMock::withMockedHosts')]
-    /**
-     */
     public function testCheckDns($violation)
     {
         DnsMock::withMockedHosts(array('example.com' => array(array('type' => $violation ? '' : 'A'))));

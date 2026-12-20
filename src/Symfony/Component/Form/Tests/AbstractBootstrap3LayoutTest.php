@@ -1878,7 +1878,11 @@ abstract class AbstractBootstrap3LayoutTest extends AbstractLayoutTest
         );
     }
 
-    #[Group('legacy')]    public function testLegacyReadOnly()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyReadOnly()
     {
         $form = $this->factory->createNamed('name', 'Symfony\Component\Form\Extension\Core\Type\TextType', null, array(
             'read_only' => true,

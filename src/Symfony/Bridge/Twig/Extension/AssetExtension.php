@@ -102,11 +102,17 @@ class AssetExtension extends AbstractExtension
             $package = $this->packages->getPackage($packageName);
 
             $v = new \ReflectionProperty('Symfony\Component\Asset\Package', 'versionStrategy');
+            if (\PHP_VERSION_ID < 80100) {
+                $v->setAccessible(true);
+            }
 
             $currentVersionStrategy = $v->getValue($package);
 
             if (property_exists($currentVersionStrategy, 'format')) {
                 $f = new \ReflectionProperty($currentVersionStrategy, 'format');
+                if (\PHP_VERSION_ID < 80100) {
+                    $f->setAccessible(true);
+                }
 
                 $format = $f->getValue($currentVersionStrategy);
 

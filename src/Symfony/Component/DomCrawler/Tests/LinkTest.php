@@ -67,7 +67,11 @@ class LinkTest extends TestCase
         $this->assertEquals('POST', $link->getMethod(), '->getMethod() returns the method of the link');
     }
 
-    #[DataProvider('getGetUriTests')]    public function testGetUri($url, $currentUri, $expected)
+    /**
+     * @dataProvider getGetUriTests
+     */
+    #[DataProvider('getGetUriTests')]
+    public function testGetUri($url, $currentUri, $expected)
     {
         $dom = new \DOMDocument();
         $dom->loadHTML(sprintf('<html><a href="%s">foo</a></html>', $url));
@@ -76,7 +80,11 @@ class LinkTest extends TestCase
         $this->assertEquals($expected, $link->getUri());
     }
 
-    #[DataProvider('getGetUriTests')]    public function testGetUriOnArea($url, $currentUri, $expected)
+    /**
+     * @dataProvider getGetUriTests
+     */
+    #[DataProvider('getGetUriTests')]
+    public function testGetUriOnArea($url, $currentUri, $expected)
     {
         $dom = new \DOMDocument();
         $dom->loadHTML(sprintf('<html><map><area href="%s" /></map></html>', $url));
@@ -85,7 +93,11 @@ class LinkTest extends TestCase
         $this->assertEquals($expected, $link->getUri());
     }
 
-    #[DataProvider('getGetUriTests')]    public function testGetUriOnLink($url, $currentUri, $expected)
+    /**
+     * @dataProvider getGetUriTests
+     */
+    #[DataProvider('getGetUriTests')]
+    public function testGetUriOnLink($url, $currentUri, $expected)
     {
         $dom = new \DOMDocument();
         $dom->loadHTML(sprintf('<html><head><link href="%s" /></head></html>', $url));

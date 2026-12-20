@@ -227,7 +227,11 @@ class ParameterBagTest extends TestCase
         $this->assertEquals(array('bar' => array('ding' => 'I\'m a bar %%foo %%bar', 'zero' => null)), $bag->get('foo'), '->escapeValue() escapes % by doubling it');
     }
 
-    #[DataProvider('stringsWithSpacesProvider')]    public function testResolveStringWithSpacesReturnsString($expected, $test, $description)
+    /**
+     * @dataProvider stringsWithSpacesProvider
+     */
+    #[DataProvider('stringsWithSpacesProvider')]
+    public function testResolveStringWithSpacesReturnsString($expected, $test, $description)
     {
         $bag = new ParameterBag(array('foo' => 'bar'));
 

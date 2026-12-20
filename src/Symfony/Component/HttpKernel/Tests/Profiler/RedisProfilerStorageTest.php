@@ -16,9 +16,10 @@ use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\HttpKernel\Profiler\RedisProfilerStorage;
 use Symfony\Component\HttpKernel\Tests\Profiler\Mock\RedisMock;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class RedisProfilerStorageTest extends AbstractProfilerStorageTest
 {
     protected static $storage;

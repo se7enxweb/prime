@@ -23,7 +23,11 @@ class FileTypeTest extends BaseTypeTest
 {
     const TESTED_TYPE = 'Symfony\Component\Form\Extension\Core\Type\FileType';
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('file');
 
@@ -44,7 +48,11 @@ class FileTypeTest extends BaseTypeTest
         $this->assertSame($data, $form->getData());
     }
 
-    #[DataProvider('requestHandlerProvider')]    public function testSubmit(RequestHandlerInterface $requestHandler)
+    /**
+     * @dataProvider requestHandlerProvider
+     */
+    #[DataProvider('requestHandlerProvider')]
+    public function testSubmit(RequestHandlerInterface $requestHandler)
     {
         $form = $this->factory->createBuilder(static::TESTED_TYPE)->setRequestHandler($requestHandler)->getForm();
         $data = $this->createUploadedFileMock($requestHandler, __DIR__.'/../../../Fixtures/foo', 'foo.jpg');
@@ -54,7 +62,11 @@ class FileTypeTest extends BaseTypeTest
         $this->assertSame($data, $form->getData());
     }
 
-    #[DataProvider('requestHandlerProvider')]    public function testSetDataMultiple(RequestHandlerInterface $requestHandler)
+    /**
+     * @dataProvider requestHandlerProvider
+     */
+    #[DataProvider('requestHandlerProvider')]
+    public function testSetDataMultiple(RequestHandlerInterface $requestHandler)
     {
         $form = $this->factory->createBuilder(static::TESTED_TYPE, null, array(
             'multiple' => true,
@@ -69,7 +81,11 @@ class FileTypeTest extends BaseTypeTest
         $this->assertSame($data, $form->getData());
     }
 
-    #[DataProvider('requestHandlerProvider')]    public function testSubmitMultiple(RequestHandlerInterface $requestHandler)
+    /**
+     * @dataProvider requestHandlerProvider
+     */
+    #[DataProvider('requestHandlerProvider')]
+    public function testSubmitMultiple(RequestHandlerInterface $requestHandler)
     {
         $form = $this->factory->createBuilder(static::TESTED_TYPE, null, array(
             'multiple' => true,
@@ -88,7 +104,11 @@ class FileTypeTest extends BaseTypeTest
         $this->assertArrayHasKey('multiple', $view->vars['attr']);
     }
 
-    #[DataProvider('requestHandlerProvider')]    public function testDontPassValueToView(RequestHandlerInterface $requestHandler)
+    /**
+     * @dataProvider requestHandlerProvider
+     */
+    #[DataProvider('requestHandlerProvider')]
+    public function testDontPassValueToView(RequestHandlerInterface $requestHandler)
     {
         $form = $this->factory->createBuilder(static::TESTED_TYPE)->setRequestHandler($requestHandler)->getForm();
         $form->submit(array(
@@ -124,7 +144,11 @@ class FileTypeTest extends BaseTypeTest
         $this->assertSame(array(), $form->getViewData());
     }
 
-    #[DataProvider('requestHandlerProvider')]    public function testSubmittedFilePathsAreDropped(RequestHandlerInterface $requestHandler)
+    /**
+     * @dataProvider requestHandlerProvider
+     */
+    #[DataProvider('requestHandlerProvider')]
+    public function testSubmittedFilePathsAreDropped(RequestHandlerInterface $requestHandler)
     {
         $form = $this->factory->createBuilder(static::TESTED_TYPE)->setRequestHandler($requestHandler)->getForm();
         $form->submit('file:///etc/passwd');
@@ -134,7 +158,11 @@ class FileTypeTest extends BaseTypeTest
         $this->assertSame('', $form->getViewData());
     }
 
-    #[DataProvider('requestHandlerProvider')]    public function testMultipleSubmittedFilePathsAreDropped(RequestHandlerInterface $requestHandler)
+    /**
+     * @dataProvider requestHandlerProvider
+     */
+    #[DataProvider('requestHandlerProvider')]
+    public function testMultipleSubmittedFilePathsAreDropped(RequestHandlerInterface $requestHandler)
     {
         $form = $this->factory
             ->createBuilder(static::TESTED_TYPE, null, array(
@@ -151,7 +179,11 @@ class FileTypeTest extends BaseTypeTest
         $this->assertCount(1, $form->getData());
     }
 
-    #[DataProvider('requestHandlerProvider')]    public function testSubmitNonArrayValueWhenMultiple(RequestHandlerInterface $requestHandler)
+    /**
+     * @dataProvider requestHandlerProvider
+     */
+    #[DataProvider('requestHandlerProvider')]
+    public function testSubmitNonArrayValueWhenMultiple(RequestHandlerInterface $requestHandler)
     {
         $form = $this->factory
             ->createBuilder(static::TESTED_TYPE, null, array(

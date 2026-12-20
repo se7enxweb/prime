@@ -222,7 +222,13 @@ $this->assertTrue($this->builder->has('foo'));
         $children = $reflClass->getProperty('children');
         $unresolvedChildren = $reflClass->getProperty('unresolvedChildren');
 
+        if (\PHP_VERSION_ID < 80100) {
+            $children->setAccessible(true);
+        }
 
+        if (\PHP_VERSION_ID < 80100) {
+            $unresolvedChildren->setAccessible(true);
+        }
         $this->assertEmpty($children->getValue($config));
         $this->assertEmpty($unresolvedChildren->getValue($config));
     }

@@ -19,7 +19,11 @@ use Symfony\Component\Routing\RouteCompiler;
 
 class RouteCompilerTest extends TestCase
 {
-    #[DataProvider('provideCompileData')]    public function testCompile($name, $arguments, $prefix, $regex, $variables, $tokens)
+    /**
+     * @dataProvider provideCompileData
+     */
+    #[DataProvider('provideCompileData')]
+    public function testCompile($name, $arguments, $prefix, $regex, $variables, $tokens)
     {
         $r = new \ReflectionClass('Symfony\\Component\\Routing\\Route');
         $route = $r->newInstanceArgs($arguments);
@@ -177,7 +181,11 @@ class RouteCompilerTest extends TestCase
         $compiled = $route->compile();
     }
 
-    #[DataProvider('getVariableNamesStartingWithADigit')]    public function testRouteWithVariableNameStartingWithADigit($name)
+    /**
+     * @dataProvider getVariableNamesStartingWithADigit
+     */
+    #[DataProvider('getVariableNamesStartingWithADigit')]
+    public function testRouteWithVariableNameStartingWithADigit($name)
     {
         $this->expectException(\DomainException::class);
 
@@ -194,7 +202,11 @@ class RouteCompilerTest extends TestCase
         );
     }
 
-    #[DataProvider('provideCompileWithHostData')]    public function testCompileWithHost($name, $arguments, $prefix, $regex, $variables, $pathVariables, $tokens, $hostRegex, $hostVariables, $hostTokens)
+    /**
+     * @dataProvider provideCompileWithHostData
+     */
+    #[DataProvider('provideCompileWithHostData')]
+    public function testCompileWithHost($name, $arguments, $prefix, $regex, $variables, $pathVariables, $tokens, $hostRegex, $hostVariables, $hostTokens)
     {
         $r = new \ReflectionClass('Symfony\\Component\\Routing\\Route');
         $route = $r->newInstanceArgs($arguments);

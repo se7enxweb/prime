@@ -189,22 +189,40 @@ $this->listener->validateForm(new FormEvent($form, null));
         $validator = $this->getMockBuilder('Symfony\Component\Validator\Validator\ValidatorInterface')->getMock();
 
         $listener = new ValidationListener($validator, $this->violationMapper);
-        $this->assertSame($validator, (new \ReflectionProperty($listener, 'validator'))->getValue($listener));
+        $this->assertSame($validator, self::readProperty($listener, 'validator'));
     }
 
-    #[Group('legacy')]    public function testValidatorInterfaceUntilSymfony24()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testValidatorInterfaceUntilSymfony24()
     {
         // Mock of ValidatorInterface until apiVersion 2.4
         $validator = $this->getMockBuilder('Symfony\Component\Validator\ValidatorInterface')->getMock();
 
         $listener = new ValidationListener($validator, $this->violationMapper);
-        $this->assertSame($validator, (new \ReflectionProperty($listener, 'validator'))->getValue($listener));
+        $this->assertSame($validator, self::readProperty($listener, 'validator'));
     }
 
-    #[Group('legacy')]    public function testInvalidValidatorInterface()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testInvalidValidatorInterface()
     {
         $this->expectException(\InvalidArgumentException::class);
 
         new ValidationListener(null, $this->violationMapper);
+    }
+
+    private static function readProperty($object, $name)
+    {
+        $property = new \ReflectionProperty($object, $name);
+        if (\PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
+
+        return $property->getValue($object);
     }
 }

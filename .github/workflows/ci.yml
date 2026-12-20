@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: ['2.9', '2.9-*']
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }} (PHPUnit ${{ matrix.phpunit }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # The package replaces symfony/* at self.version; on a feature branch or
+      # a pull request the root version would be dev-<branch>, which satisfies
+      # no ~2.x constraint of the dependencies (security-acl, monolog-bundle).
+      COMPOSER_ROOT_VERSION: 2.9.x-dev
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        include:
+          # PHPUnit is installed as a PHAR, not through Composer: the bundled
+          # se7enxweb/php-parser 0.9 fork replaces nikic/php-parser, which the
+          # PHPUnit Composer package needs in version 4 or 5.
+          # PHPUnit 11 needs PHP 8.2+; older PHP runs PHPUnit 9.6 (phpunit.9.xml.dist).
+          - { php: '7.4', phpunit: '9.6', config: 'phpunit.9.xml.dist' }
+          - { php: '8.0', phpunit: '9.6', config: 'phpunit.9.xml.dist' }
+          - { php: '8.1', phpunit: '9.6', config: 'phpunit.9.xml.dist' }
+          - { php: '8.2', phpunit: '11.5', config: 'phpunit.xml.dist' }
+          - { php: '8.3', phpunit: '11.5', config: 'phpunit.xml.dist' }
+          - { php: '8.4', phpunit: '11.5', config: 'phpunit.xml.dist' }
+          - { php: '8.5', phpunit: '11.5', config: 'phpunit.xml.dist' }
+          - { php: '8.6', phpunit: '11.5', config: 'phpunit.xml.dist' }
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ctype, dom, fileinfo, iconv, intl, json, mbstring, pdo, pdo_sqlite, simplexml, tokenizer, xml
+          ini-values: memory_limit=-1, error_reporting=-1, display_errors=On, zend.assertions=1
+          coverage: none
+          tools: composer:v2, phpunit:${{ matrix.phpunit }}
+
+      - name: Show PHP environment
+        run: |
+          php -v
+          php -r 'echo "libxml ", LIBXML_DOTTED_VERSION, ", ICU ", defined("INTL_ICU_VERSION") ? INTL_ICU_VERSION : "none", PHP_EOL;'
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish --no-check-lock
+
+      - name: Lint (php -l)
+        run: |
+          # Test fixtures are left out: some are expected dumper output compared as
+          # text (services1-1.php declares a class whose name it also imports), some
+          # are loaded only on the PHP versions they are written for. The fixtures
+          # that run are exercised by the test suite below.
+          find src -name '*.php' -print | grep -vE '/Tests/(.*/)?Fixtures/' | tr '\n' '\0' \
+            | xargs -0 -n 50 -P 4 sh -c 'for f do out=$(php -l "$f" 2>&1) || { echo "$out"; exit 1; }; done' sh
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Security audit (blocking)
+        run: composer audit --no-interaction
+
+      - name: Run test suite
+        run: |
+          phpunit --version
+          phpunit -c ${{ matrix.config }} --no-coverage
+
+      - name: Run terminal tests (group tty, under a pseudo-terminal)
+        shell: 'script -q -e -c "bash --noprofile --norc -eo pipefail {0}"'
+        run: phpunit -c ${{ matrix.config }} --no-coverage --group tty
+
+      # Compares Response reason phrases with the live IANA registry, which
+      # changes over time (RFC 9110 renamed 413 and 422); reported, not blocking.
+      - name: Run network tests (group network, informational)
+        continue-on-error: true
+        run: phpunit -c ${{ matrix.config }} --no-coverage --group network

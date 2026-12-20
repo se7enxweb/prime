@@ -21,7 +21,11 @@ use Twig\Source;
 
 class RoutingExtensionTest extends TestCase
 {
-    #[DataProvider('getEscapingTemplates')]    public function testEscaping($template, $mustBeEscaped)
+    /**
+     * @dataProvider getEscapingTemplates
+     */
+    #[DataProvider('getEscapingTemplates')]
+    public function testEscaping($template, $mustBeEscaped)
     {
         $twig = new Environment($this->getMockBuilder('Twig\Loader\LoaderInterface')->getMock(), array('debug' => true, 'cache' => false, 'autoescape' => 'html', 'optimizations' => 0));
         $twig->addExtension(new RoutingExtension($this->getMockBuilder('Symfony\Component\Routing\Generator\UrlGeneratorInterface')->getMock()));

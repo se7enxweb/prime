@@ -17,11 +17,12 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Form\ChoiceList\ArrayKeyChoiceList;
 
-#[Group('legacy')]
 /**
  * @author Bernhard Schussek <bschussek@gmail.com>
  *
+ * @group legacy
  */
+#[Group('legacy')]
 class ArrayKeyChoiceListTest extends AbstractChoiceListTest
 {
     private $object;
@@ -97,7 +98,11 @@ class ArrayKeyChoiceListTest extends AbstractChoiceListTest
         $this->assertSame(array('1'), $this->list->getValuesForChoices(array(true)));
     }
 
-    #[DataProvider('provideConvertibleChoices')]    public function testConvertChoicesIfNecessary(array $choices, array $converted)
+    /**
+     * @dataProvider provideConvertibleChoices
+     */
+    #[DataProvider('provideConvertibleChoices')]
+    public function testConvertChoicesIfNecessary(array $choices, array $converted)
     {
         $list = new ArrayKeyChoiceList($choices);
 
@@ -123,7 +128,11 @@ class ArrayKeyChoiceListTest extends AbstractChoiceListTest
         );
     }
 
-    #[DataProvider('provideInvalidChoices')]    public function testGetValuesForChoicesFailsIfInvalidChoices(array $choices)
+    /**
+     * @dataProvider provideInvalidChoices
+     */
+    #[DataProvider('provideInvalidChoices')]
+    public function testGetValuesForChoicesFailsIfInvalidChoices(array $choices)
     {
         $this->expectException(\Symfony\Component\Form\Exception\InvalidArgumentException::class);
 
@@ -138,7 +147,11 @@ class ArrayKeyChoiceListTest extends AbstractChoiceListTest
         );
     }
 
-    #[DataProvider('provideConvertibleValues')]    public function testConvertValuesToStrings($value, $converted)
+    /**
+     * @dataProvider provideConvertibleValues
+     */
+    #[DataProvider('provideConvertibleValues')]
+    public function testConvertValuesToStrings($value, $converted)
     {
         $callback = function () use ($value) {
             return $value;

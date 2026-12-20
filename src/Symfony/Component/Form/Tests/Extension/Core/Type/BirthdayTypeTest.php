@@ -20,7 +20,11 @@ class BirthdayTypeTest extends DateTypeTest
 {
     const TESTED_TYPE = 'Symfony\Component\Form\Extension\Core\Type\BirthdayType';
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('birthday');
 

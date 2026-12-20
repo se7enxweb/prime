@@ -90,7 +90,8 @@ class OrderedHashMapIterator implements \Iterator
     /**
      * {@inheritdoc}
      */
-    public function current(): mixed
+    #[\ReturnTypeWillChange]
+    public function current()
     {
         return $this->current;
     }
@@ -114,7 +115,8 @@ class OrderedHashMapIterator implements \Iterator
     /**
      * {@inheritdoc}
      */
-    public function key(): mixed
+    #[\ReturnTypeWillChange]
+    public function key()
     {
         if (null === $this->key) {
             return null;

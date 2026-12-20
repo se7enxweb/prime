@@ -53,6 +53,9 @@ class ArrayNodeTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider ignoreAndRemoveMatrixProvider
+     */
     #[DataProvider('ignoreAndRemoveMatrixProvider')]
     public function testIgnoreAndRemoveBehaviors($ignore, $remove, $expected, $message = '')
     {
@@ -66,11 +69,18 @@ class ArrayNodeTest extends TestCase
         $this->assertSame($expected, $result, $message);
     }
 
-    #[DataProvider('getPreNormalizationTests')]    public function testPreNormalize($denormalized, $normalized)
+    /**
+     * @dataProvider getPreNormalizationTests
+     */
+    #[DataProvider('getPreNormalizationTests')]
+    public function testPreNormalize($denormalized, $normalized)
     {
         $node = new ArrayNode('foo');
 
         $r = new \ReflectionMethod($node, 'preNormalize');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         $this->assertSame($normalized, $r->invoke($node, $denormalized));
     }
@@ -97,7 +107,11 @@ class ArrayNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getZeroNamedNodeExamplesData')]    public function testNodeNameCanBeZero($denormalized, $normalized)
+    /**
+     * @dataProvider getZeroNamedNodeExamplesData
+     */
+    #[DataProvider('getZeroNamedNodeExamplesData')]
+    public function testNodeNameCanBeZero($denormalized, $normalized)
     {
         $zeroNode = new ArrayNode(0);
         $zeroNode->addChild(new ScalarNode('name'));
@@ -109,6 +123,9 @@ class ArrayNodeTest extends TestCase
         $rootNode->addChild($fiveNode);
         $rootNode->addChild(new ScalarNode('string_key'));
         $r = new \ReflectionMethod($rootNode, 'normalizeValue');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         $this->assertSame($normalized, $r->invoke($rootNode, $denormalized));
     }
@@ -141,7 +158,11 @@ class ArrayNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getPreNormalizedNormalizedOrderedData')]    public function testChildrenOrderIsMaintainedOnNormalizeValue($prenormalized, $normalized)
+    /**
+     * @dataProvider getPreNormalizedNormalizedOrderedData
+     */
+    #[DataProvider('getPreNormalizedNormalizedOrderedData')]
+    public function testChildrenOrderIsMaintainedOnNormalizeValue($prenormalized, $normalized)
     {
         $scalar1 = new ScalarNode('1');
         $scalar2 = new ScalarNode('2');
@@ -152,6 +173,9 @@ class ArrayNodeTest extends TestCase
         $node->addChild($scalar2);
 
         $r = new \ReflectionMethod($node, 'normalizeValue');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         $this->assertSame($normalized, $r->invoke($node, $prenormalized));
     }

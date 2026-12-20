@@ -73,6 +73,9 @@ class DoctrineExtensionTest extends TestCase
 
         $reflection = new \ReflectionClass(\get_class($this->extension));
         $method = $reflection->getMethod('fixManagersAutoMappings');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $method->invoke($this->extension, $emConfigs, $bundles);
     }
@@ -143,7 +146,11 @@ class DoctrineExtensionTest extends TestCase
             ),
         );
     }
-    #[DataProvider('getAutomappingData')]    public function testFixManagersAutoMappings(array $originalEm1, array $originalEm2, array $expectedEm1, array $expectedEm2)
+    /**
+     * @dataProvider getAutomappingData
+     */
+    #[DataProvider('getAutomappingData')]
+    public function testFixManagersAutoMappings(array $originalEm1, array $originalEm2, array $expectedEm1, array $expectedEm2)
     {
         $emConfigs = array(
             'em1' => $originalEm1,
@@ -157,6 +164,9 @@ class DoctrineExtensionTest extends TestCase
 
         $reflection = new \ReflectionClass(\get_class($this->extension));
         $method = $reflection->getMethod('fixManagersAutoMappings');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $newEmConfigs = $method->invoke($this->extension, $emConfigs, $bundles);
 
@@ -181,12 +191,13 @@ class DoctrineExtensionTest extends TestCase
             array('doctrine.orm.cache.memcached.class', array('type' => 'memcached'), array('setMemcached')),
         );
     }
-    #[DataProvider('providerBasicDrivers')]
     /**
      * @param string $class
      * @param array  $config
      *
+     * @dataProvider providerBasicDrivers
      */
+    #[DataProvider('providerBasicDrivers')]
     public function testLoadBasicCacheDriver($class, array $config, array $expectedCalls = array())
     {
         $container = $this->createContainer();
@@ -258,6 +269,9 @@ class DoctrineExtensionTest extends TestCase
     {
         $method = new \ReflectionMethod($this->extension, 'loadObjectManagerCacheDriver');
 
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $method->invokeArgs($this->extension, array($objectManager, $container, $cacheName));
     }

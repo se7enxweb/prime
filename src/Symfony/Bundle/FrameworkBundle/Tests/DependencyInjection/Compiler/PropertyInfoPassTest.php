@@ -43,6 +43,9 @@ class PropertyInfoPassTest extends TestCase
             'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\PropertyInfoPass',
             'findAndSortTaggedServices'
         );
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $actual = $method->invoke($propertyInfoPass, 'tag', $container);
 
@@ -63,6 +66,9 @@ class PropertyInfoPassTest extends TestCase
             'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\PropertyInfoPass',
             'findAndSortTaggedServices'
         );
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $actual = $method->invoke($propertyInfoPass, 'tag', $container);
 

@@ -48,7 +48,11 @@ class VoterTest extends TestCase
         );
     }
 
-    #[DataProvider('getTests')]    public function testVote(array $attributes, $expectedVote, $object, $message)
+    /**
+     * @dataProvider getTests
+     */
+    #[DataProvider('getTests')]
+    public function testVote(array $attributes, $expectedVote, $object, $message)
     {
         $voter = new VoterTest_Voter();
 

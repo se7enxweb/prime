@@ -55,14 +55,22 @@ $form = $this->createForm(array('constraints' => $valid = new Valid()));
 $this->assertSame(array($valid), $form->getConfig()->getOption('constraints'));
     }
 
-    #[Group('legacy')]    public function testCascadeValidationCanBeSetToTrue()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCascadeValidationCanBeSetToTrue()
     {
         $form = $this->createForm(array('cascade_validation' => true));
 
         $this->assertTrue($form->getConfig()->getOption('cascade_validation'));
     }
 
-    #[Group('legacy')]    public function testCascadeValidationCanBeSetToFalse()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCascadeValidationCanBeSetToFalse()
     {
         $form = $this->createForm(array('cascade_validation' => false));
 
@@ -75,7 +83,7 @@ $this->assertSame(array($valid), $form->getConfig()->getOption('constraints'));
         $validator = $this->getMockBuilder('Symfony\Component\Validator\Validator\ValidatorInterface')->getMock();
 
         $formTypeValidatorExtension = new FormTypeValidatorExtension($validator);
-        $this->assertSame($validator, (new \ReflectionProperty($formTypeValidatorExtension, 'validator'))->getValue($formTypeValidatorExtension));
+        $this->assertSame($validator, self::readProperty($formTypeValidatorExtension, 'validator'));
     }
 
     public function testValidatorInterfaceUntilSymfony24()
@@ -84,7 +92,7 @@ $this->assertSame(array($valid), $form->getConfig()->getOption('constraints'));
         $validator = $this->getMockBuilder('Symfony\Component\Validator\ValidatorInterface')->getMock();
 
         $formTypeValidatorExtension = new FormTypeValidatorExtension($validator);
-        $this->assertSame($validator, (new \ReflectionProperty($formTypeValidatorExtension, 'validator'))->getValue($formTypeValidatorExtension));
+        $this->assertSame($validator, self::readProperty($formTypeValidatorExtension, 'validator'));
     }
 
     /**
@@ -118,5 +126,15 @@ $this->assertSame(array($valid), $form->getConfig()->getOption('constraints'));
     protected function createForm(array $options = array())
     {
         return $this->factory->create(FormTypeTest::TESTED_TYPE, null, $options);
+    }
+
+    private static function readProperty($object, $name)
+    {
+        $property = new \ReflectionProperty($object, $name);
+        if (\PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
+
+        return $property->getValue($object);
     }
 }

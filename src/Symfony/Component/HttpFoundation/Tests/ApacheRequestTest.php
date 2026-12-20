@@ -18,7 +18,11 @@ use Symfony\Component\HttpFoundation\ApacheRequest;
 
 class ApacheRequestTest extends TestCase
 {
-    #[DataProvider('provideServerVars')]    public function testUriMethods($server, $expectedRequestUri, $expectedBaseUrl, $expectedPathInfo)
+    /**
+     * @dataProvider provideServerVars
+     */
+    #[DataProvider('provideServerVars')]
+    public function testUriMethods($server, $expectedRequestUri, $expectedBaseUrl, $expectedPathInfo)
     {
         $request = new ApacheRequest();
         $request->server->replace($server);

@@ -25,15 +25,19 @@ require_once __DIR__.'/Fixtures/ClassesWithParents/A.php';
 
 class ClassCollectionLoaderTest extends TestCase
 {
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testTraitDependencies()
     {
         require_once __DIR__.'/Fixtures/deps/traits.php';
 
         $r = new \ReflectionClass('Symfony\Component\ClassLoader\ClassCollectionLoader');
         $m = $r->getMethod('getOrderedClasses');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $ordered = $m->invoke(null, array('CTFoo'));
 
@@ -50,7 +54,11 @@ class ClassCollectionLoaderTest extends TestCase
         );
     }
 
-    #[DataProvider('getDifferentOrders')]    public function testClassReordering(array $classes)
+    /**
+     * @dataProvider getDifferentOrders
+     */
+    #[DataProvider('getDifferentOrders')]
+    public function testClassReordering(array $classes)
     {
         $expected = array(
             'ClassesWithParents\\GInterface',
@@ -61,6 +69,9 @@ class ClassCollectionLoaderTest extends TestCase
 
         $r = new \ReflectionClass('Symfony\Component\ClassLoader\ClassCollectionLoader');
         $m = $r->getMethod('getOrderedClasses');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $ordered = $m->invoke(null, $classes);
 
@@ -92,10 +103,12 @@ class ClassCollectionLoaderTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider getDifferentOrdersForTraits
+     * @requires PHP 5.4
+     */
     #[DataProvider('getDifferentOrdersForTraits')]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testClassWithTraitsReordering(array $classes)
     {
         require_once __DIR__.'/Fixtures/ClassesWithParents/ATrait.php';
@@ -118,6 +131,9 @@ class ClassCollectionLoaderTest extends TestCase
 
         $r = new \ReflectionClass('Symfony\Component\ClassLoader\ClassCollectionLoader');
         $m = $r->getMethod('getOrderedClasses');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $ordered = $m->invoke(null, $classes);
 
@@ -137,9 +153,10 @@ class ClassCollectionLoaderTest extends TestCase
         );
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testFixClassWithTraitsOrdering()
     {
         require_once __DIR__.'/Fixtures/ClassesWithParents/CTrait.php';
@@ -159,13 +176,20 @@ class ClassCollectionLoaderTest extends TestCase
 
         $r = new \ReflectionClass('Symfony\Component\ClassLoader\ClassCollectionLoader');
         $m = $r->getMethod('getOrderedClasses');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $ordered = $m->invoke(null, $classes);
 
         $this->assertEquals($expected, array_map(function ($class) { return $class->getName(); }, $ordered));
     }
 
-    #[DataProvider('getFixNamespaceDeclarationsData')]    public function testFixNamespaceDeclarations($source, $expected)
+    /**
+     * @dataProvider getFixNamespaceDeclarationsData
+     */
+    #[DataProvider('getFixNamespaceDeclarationsData')]
+    public function testFixNamespaceDeclarations($source, $expected)
     {
         $this->assertEquals('<?php '.$expected, ClassCollectionLoader::fixNamespaceDeclarations('<?php '.$source));
     }
@@ -182,7 +206,11 @@ class ClassCollectionLoaderTest extends TestCase
         );
     }
 
-    #[DataProvider('getFixNamespaceDeclarationsDataWithoutTokenizer')]    public function testFixNamespaceDeclarationsWithoutTokenizer($source, $expected)
+    /**
+     * @dataProvider getFixNamespaceDeclarationsDataWithoutTokenizer
+     */
+    #[DataProvider('getFixNamespaceDeclarationsDataWithoutTokenizer')]
+    public function testFixNamespaceDeclarationsWithoutTokenizer($source, $expected)
     {
         ClassCollectionLoader::enableTokenizer(false);
         $this->assertEquals('<?php '.$expected, ClassCollectionLoader::fixNamespaceDeclarations('<?php '.$source));

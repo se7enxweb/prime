@@ -23,12 +23,17 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\DependencyInjection\ContainerAwareHttpKernel;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class ContainerAwareHttpKernelTest extends TestCase
 {
-    #[DataProvider('getProviderTypes')]    public function testHandle($type)
+    /**
+     * @dataProvider getProviderTypes
+     */
+    #[DataProvider('getProviderTypes')]
+    public function testHandle($type)
     {
         $request = new Request();
         $expected = new Response();
@@ -63,7 +68,11 @@ class ContainerAwareHttpKernelTest extends TestCase
         $this->assertSame($expected, $actual, '->handle() returns the response');
     }
 
-    #[DataProvider('getProviderTypes')]    public function testVerifyRequestStackPushPopDuringHandle($type)
+    /**
+     * @dataProvider getProviderTypes
+     */
+    #[DataProvider('getProviderTypes')]
+    public function testVerifyRequestStackPushPopDuringHandle($type)
     {
         $request = new Request();
         $expected = new Response();
@@ -83,7 +92,11 @@ class ContainerAwareHttpKernelTest extends TestCase
         $kernel->handle($request, $type);
     }
 
-    #[DataProvider('getProviderTypes')]    public function testHandleRestoresThePreviousRequestOnException($type)
+    /**
+     * @dataProvider getProviderTypes
+     */
+    #[DataProvider('getProviderTypes')]
+    public function testHandleRestoresThePreviousRequestOnException($type)
     {
         $request = new Request();
         $expected = new \Exception();

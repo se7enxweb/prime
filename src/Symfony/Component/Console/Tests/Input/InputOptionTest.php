@@ -76,7 +76,11 @@ class InputOptionTest extends TestCase
         $this->assertTrue($option->isValueOptional(), '__construct() can take "InputOption::VALUE_OPTIONAL" as its mode');
     }
 
-    #[DataProvider('provideInvalidModes')]    public function testInvalidModes($mode)
+    /**
+     * @dataProvider provideInvalidModes
+     */
+    #[DataProvider('provideInvalidModes')]
+    public function testInvalidModes($mode)
     {
 $this->expectException('InvalidArgumentException');
             $this->expectExceptionMessage(sprintf('Option mode "%s" is not valid.', $mode));

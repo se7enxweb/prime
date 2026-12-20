@@ -58,7 +58,11 @@ class ReplaceAliasByActualDefinitionPassTest extends TestCase
         $this->assertSame('b_alias', (string) $resolvedFactory[0]);
     }
 
-    #[Group('legacy')]    public function testPrivateAliasesInFactory()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testPrivateAliasesInFactory()
     {
         $container = new ContainerBuilder();
 

@@ -840,11 +840,12 @@ abstract class AbstractValidatorTest extends TestCase
         $this->assertNull($violations[0]->getCode());
     }
 
-    #[Group('legacy')]
     /**
      * Cannot be UnsupportedMetadataException for BC with Symfony < 2.5.
      *
+     * @group legacy
      */
+    #[Group('legacy')]
     public function testLegacyValidatePropertyFailsIfPropertiesNotSupported()
     {
         $this->expectException(\Symfony\Component\Validator\Exception\ValidatorException::class);
@@ -972,11 +973,12 @@ abstract class AbstractValidatorTest extends TestCase
         $this->assertNull($violations[0]->getCode());
     }
 
-    #[Group('legacy')]
     /**
      * Cannot be UnsupportedMetadataException for BC with Symfony < 2.5.
      *
+     * @group legacy
      */
+    #[Group('legacy')]
     public function testLegacyValidatePropertyValueFailsIfPropertiesNotSupported()
     {
         $this->expectException(\Symfony\Component\Validator\Exception\ValidatorException::class);

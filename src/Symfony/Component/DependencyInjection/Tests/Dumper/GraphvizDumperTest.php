@@ -26,7 +26,11 @@ class GraphvizDumperTest extends TestCase
         self::$fixturesPath = __DIR__.'/../Fixtures/';
     }
 
-    #[Group('legacy')]    public function testLegacyDump()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyDump()
     {
         $container = include self::$fixturesPath.'/containers/legacy-container9.php';
         $dumper = new GraphvizDumper($container);
@@ -81,7 +85,11 @@ class GraphvizDumperTest extends TestCase
         $this->assertEquals(str_replace('%path%', __DIR__, file_get_contents(self::$fixturesPath.'/graphviz/services17.dot')), $dumper->dump(), '->dump() dumps services');
     }
 
-    #[Group('legacy')]    public function testDumpWithScopes()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testDumpWithScopes()
     {
         $container = include self::$fixturesPath.'/containers/legacy-container18.php';
         $dumper = new GraphvizDumper($container);

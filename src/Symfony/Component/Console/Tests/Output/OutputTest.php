@@ -83,7 +83,11 @@ class OutputTest extends TestCase
         $this->assertEquals("foo\nbar\n", $output->output, '->writeln() can take an array of messages to output');
     }
 
-    #[DataProvider('provideWriteArguments')]    public function testWriteRawMessage($message, $type, $expectedOutput)
+    /**
+     * @dataProvider provideWriteArguments
+     */
+    #[DataProvider('provideWriteArguments')]
+    public function testWriteRawMessage($message, $type, $expectedOutput)
     {
         $output = new TestOutput();
         $output->writeln($message, $type);
@@ -129,7 +133,11 @@ class OutputTest extends TestCase
         $this->assertEquals("<bar>foo</bar>\n", $output->output, '->writeln() do nothing when a style does not exist');
     }
 
-    #[DataProvider('verbosityProvider')]    public function testWriteWithVerbosityOption($verbosity, $expected, $msg)
+    /**
+     * @dataProvider verbosityProvider
+     */
+    #[DataProvider('verbosityProvider')]
+    public function testWriteWithVerbosityOption($verbosity, $expected, $msg)
     {
         $output = new TestOutput();
 

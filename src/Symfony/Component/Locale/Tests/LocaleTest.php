@@ -17,13 +17,14 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Intl\Util\IntlTestHelper;
 use Symfony\Component\Locale\Locale;
 
-#[Group('legacy')]
 /**
  * Test case for the {@link Locale} class.
  *
  * @author Bernhard Schussek <bschussek@gmail.com>
  *
+ * @group legacy
  */
+#[Group('legacy')]
 class LocaleTest extends TestCase
 {
     protected function setUp(): void

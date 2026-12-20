@@ -31,7 +31,11 @@ class TemplateNameParserTest extends TestCase
         $this->parser = null;
     }
 
-    #[DataProvider('getLogicalNameToTemplateProvider')]    public function testParse($name, $ref)
+    /**
+     * @dataProvider getLogicalNameToTemplateProvider
+     */
+    #[DataProvider('getLogicalNameToTemplateProvider')]
+    public function testParse($name, $ref)
     {
         $template = $this->parser->parse($name);
 

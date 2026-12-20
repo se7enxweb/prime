@@ -19,10 +19,17 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
+/**
+ * @group time-sensitive
+ */
 #[Group('time-sensitive')]
 class ResponseHeaderBagTest extends TestCase
 {
-    #[DataProvider('provideAllPreserveCase')]    public function testAllPreserveCase($headers, $expected)
+    /**
+     * @dataProvider provideAllPreserveCase
+     */
+    #[DataProvider('provideAllPreserveCase')]
+    public function testAllPreserveCase($headers, $expected)
     {
         $bag = new ResponseHeaderBag($headers);
 
@@ -248,7 +255,11 @@ class ResponseHeaderBagTest extends TestCase
         $headers->makeDisposition('invalid', 'foo.html');
     }
 
-    #[DataProvider('provideMakeDisposition')]    public function testMakeDisposition($disposition, $filename, $filenameFallback, $expected)
+    /**
+     * @dataProvider provideMakeDisposition
+     */
+    #[DataProvider('provideMakeDisposition')]
+    public function testMakeDisposition($disposition, $filename, $filenameFallback, $expected)
     {
         $headers = new ResponseHeaderBag();
 
@@ -281,7 +292,11 @@ class ResponseHeaderBagTest extends TestCase
         );
     }
 
-    #[DataProvider('provideMakeDispositionFail')]    public function testMakeDispositionFail($disposition, $filename)
+    /**
+     * @dataProvider provideMakeDispositionFail
+     */
+    #[DataProvider('provideMakeDispositionFail')]
+    public function testMakeDispositionFail($disposition, $filename)
     {
         $this->expectException(\InvalidArgumentException::class);
 

@@ -17,9 +17,10 @@ use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Ldap\LdapClient;
 
-#[RequiresPhpExtension('ldap')]
 /**
+ * @requires extension ldap
  */
+#[RequiresPhpExtension('ldap')]
 class LdapClientTest extends TestCase
 {
     public function testLdapEscape()

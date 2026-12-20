@@ -75,6 +75,9 @@ abstract class FrameworkExtensionTest extends TestCase
 
         $this->assertTrue($container->hasDefinition('security.csrf.token_manager'));
     }
+    /**
+     * @group legacy
+     */
     #[Group('legacy')]
     public function testSecureRandomIsAvailableIfCsrfIsDisabled()
     {
@@ -236,7 +239,11 @@ abstract class FrameworkExtensionTest extends TestCase
         $this->assertEquals(array('FrameworkBundle:Form', 'theme1', 'theme2'), $container->getParameter('templating.helper.form.resources'), '->registerTemplatingConfiguration() registers the theme and adds the base theme');
         $this->assertEquals('global_hinclude_template', $container->getParameter('fragment.renderer.hinclude.global_template'), '->registerTemplatingConfiguration() registers the global hinclude.js template');
     }
-    #[Group('legacy')]    public function testLegacyTemplatingAssets()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyTemplatingAssets()
     {
         $this->checkAssetsPackages($this->createContainerFromFile('legacy_templating_assets'), true);
     }
@@ -324,10 +331,12 @@ abstract class FrameworkExtensionTest extends TestCase
         $this->assertSame('setMetadataCache', $calls[5][0]);
         $this->assertEquals(array(new Reference('validator.mapping.cache.doctrine.apc')), $calls[5][1]);
     }
+    /**
+     * @group legacy
+     * @requires extension apc
+     */
     #[Group('legacy')]
     #[RequiresPhpExtension('apc')]
-    /**
-     */
     public function testLegacyFullyConfiguredValidationService()
     {
         $container = $this->createContainerFromFile('full');
@@ -468,14 +477,22 @@ abstract class FrameworkExtensionTest extends TestCase
 
         $this->assertFalse($container->getParameter('form.type_extension.csrf.enabled'));
     }
-    #[Group('legacy')]    public function testLegacyFormCsrfFieldNameCanBeSetUnderCsrfSettings()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyFormCsrfFieldNameCanBeSetUnderCsrfSettings()
     {
         $container = $this->createContainerFromFile('form_csrf_sets_field_name');
 
         $this->assertTrue($container->getParameter('form.type_extension.csrf.enabled'));
         $this->assertEquals('_custom', $container->getParameter('form.type_extension.csrf.field_name'));
     }
-    #[Group('legacy')]    public function testLegacyFormCsrfFieldNameUnderFormSettingsTakesPrecedence()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyFormCsrfFieldNameUnderFormSettingsTakesPrecedence()
     {
         $container = $this->createContainerFromFile('form_csrf_under_form_sets_field_name');
 

@@ -24,9 +24,29 @@ class ConcreteProxy extends AbstractProxy
 {
 }
 
-class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \SessionHandlerInterface
+class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \SessionHandlerInterface, \SessionIdInterface, \SessionUpdateTimestampHandlerInterface
 {
-    public function open(string $savePath, string $sessionName): bool
+    // PHP 8.6 warns when a SessionHandlerInterface class lacks create_sid() and
+    // validateId(), which PHP 9 will require; the double implements them.
+    #[\ReturnTypeWillChange]
+    public function create_sid()
+    {
+        return 'id';
+    }
+
+    #[\ReturnTypeWillChange]
+    public function validateId($id)
+    {
+        return true;
+    }
+
+    #[\ReturnTypeWillChange]
+    public function updateTimestamp($id, $data)
+    {
+        return true;
+    }
+
+    public function open($savePath, $sessionName): bool
     {
         return false;
     }
@@ -36,22 +56,24 @@ class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \Ses
         return false;
     }
 
-    public function read(string $id): string|false
+    #[\ReturnTypeWillChange]
+    public function read($id)
     {
         return false;
     }
 
-    public function write(string $id, string $data): bool
+    public function write($id, $data): bool
     {
         return false;
     }
 
-    public function destroy(string $id): bool
+    public function destroy($id): bool
     {
         return false;
     }
 
-    public function gc(int $maxLifetime): int|false
+    #[\ReturnTypeWillChange]
+    public function gc($maxLifetime)
     {
         return 0;
     }
@@ -105,11 +127,14 @@ class AbstractProxyTest extends TestCase
         $this->assertFalse($this->proxy->isActive());
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.4
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testIsActivePhp54()
     {
         $this->assertFalse($this->proxy->isActive());
@@ -129,11 +154,14 @@ class AbstractProxyTest extends TestCase
         $this->assertFalse($this->proxy->isActive());
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.4
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testSetActivePhp54()
     {
         $this->expectException(\LogicException::class);
@@ -141,10 +169,12 @@ class AbstractProxyTest extends TestCase
         $this->proxy->setActive(true);
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
-    /**
-     */
     public function testName()
     {
         $this->assertEquals(session_name(), $this->proxy->getName());
@@ -167,11 +197,14 @@ class AbstractProxyTest extends TestCase
         $this->proxy->setName('foo');
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.4
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testNameExceptionPhp54()
     {
         $this->expectException(\LogicException::class);
@@ -180,10 +213,12 @@ class AbstractProxyTest extends TestCase
         $this->proxy->setName('foo');
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
-    /**
-     */
     public function testId()
     {
         $this->assertEquals(session_id(), $this->proxy->getId());
@@ -206,11 +241,14 @@ class AbstractProxyTest extends TestCase
         $this->proxy->setId('foo');
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.4
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testIdExceptionPhp54()
     {
         $this->expectException(\LogicException::class);

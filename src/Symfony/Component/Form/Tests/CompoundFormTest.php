@@ -600,7 +600,11 @@ $test->assertSame(array('name' => $child), iterator_to_array($iterator));
         );
     }
 
-    #[DataProvider('requestMethodProvider')]    public function testSubmitPostOrPutRequest($method)
+    /**
+     * @dataProvider requestMethodProvider
+     */
+    #[DataProvider('requestMethodProvider')]
+    public function testSubmitPostOrPutRequest($method)
     {
         $path = tempnam(sys_get_temp_dir(), 'sf2');
         touch($path);
@@ -645,7 +649,11 @@ $test->assertSame(array('name' => $child), iterator_to_array($iterator));
         unlink($path);
     }
 
-    #[DataProvider('requestMethodProvider')]    public function testSubmitPostOrPutRequestWithEmptyRootFormName($method)
+    /**
+     * @dataProvider requestMethodProvider
+     */
+    #[DataProvider('requestMethodProvider')]
+    public function testSubmitPostOrPutRequestWithEmptyRootFormName($method)
     {
         $path = tempnam(sys_get_temp_dir(), 'sf2');
         touch($path);
@@ -689,7 +697,11 @@ $test->assertSame(array('name' => $child), iterator_to_array($iterator));
         unlink($path);
     }
 
-    #[DataProvider('requestMethodProvider')]    public function testSubmitPostOrPutRequestWithSingleChildForm($method)
+    /**
+     * @dataProvider requestMethodProvider
+     */
+    #[DataProvider('requestMethodProvider')]
+    public function testSubmitPostOrPutRequestWithSingleChildForm($method)
     {
         $path = tempnam(sys_get_temp_dir(), 'sf2');
         touch($path);
@@ -722,7 +734,11 @@ $test->assertSame(array('name' => $child), iterator_to_array($iterator));
         unlink($path);
     }
 
-    #[DataProvider('requestMethodProvider')]    public function testSubmitPostOrPutRequestWithSingleChildFormUploadedFile($method)
+    /**
+     * @dataProvider requestMethodProvider
+     */
+    #[DataProvider('requestMethodProvider')]
+    public function testSubmitPostOrPutRequestWithSingleChildFormUploadedFile($method)
     {
         $path = tempnam(sys_get_temp_dir(), 'sf2');
         touch($path);
@@ -803,7 +819,11 @@ $test->assertSame(array('name' => $child), iterator_to_array($iterator));
         $this->assertEquals(array('extra' => 'data'), $form->getExtraData());
     }
 
-    #[Group('legacy')]    public function testGetErrorsAsStringDeep()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetErrorsAsStringDeep()
     {
         $parent = $this->getBuilder()
             ->setCompound(true)
@@ -822,7 +842,11 @@ $test->assertSame(array('name' => $child), iterator_to_array($iterator));
         );
     }
 
-    #[Group('legacy')]    public function testGetErrorsAsStringDeepWithIndentation()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetErrorsAsStringDeepWithIndentation()
     {
         $parent = $this->getBuilder()
             ->setCompound(true)

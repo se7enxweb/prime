@@ -17,7 +17,11 @@ use Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator;
 
 class RecursiveDirectoryIteratorTest extends IteratorTestCase
 {
-    #[Group('network')]    public function testRewindOnFtp()
+    /**
+     * @group network
+     */
+    #[Group('network')]
+    public function testRewindOnFtp()
     {
         try {
             $i = new RecursiveDirectoryIterator('ftp://speedtest.tele2.net/', \RecursiveDirectoryIterator::SKIP_DOTS);
@@ -30,7 +34,11 @@ class RecursiveDirectoryIteratorTest extends IteratorTestCase
         $this->assertTrue(true);
     }
 
-    #[Group('network')]    public function testSeekOnFtp()
+    /**
+     * @group network
+     */
+    #[Group('network')]
+    public function testSeekOnFtp()
     {
         try {
             $i = new RecursiveDirectoryIterator('ftp://speedtest.tele2.net/', \RecursiveDirectoryIterator::SKIP_DOTS);

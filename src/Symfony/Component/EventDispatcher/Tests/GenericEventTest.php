@@ -61,14 +61,14 @@ class GenericEventTest extends TestCase
     public function testSetArguments()
     {
         $result = $this->event->setArguments(array('foo' => 'bar'));
-        $this->assertSame(array('foo' => 'bar'), (new \ReflectionProperty($this->event, 'arguments'))->getValue($this->event));
+        $this->assertSame(array('foo' => 'bar'), self::readProperty($this->event, 'arguments'));
         $this->assertSame($this->event, $result);
     }
 
     public function testSetArgument()
     {
         $result = $this->event->setArgument('foo2', 'bar2');
-        $this->assertSame(array('name' => 'Event', 'foo2' => 'bar2'), (new \ReflectionProperty($this->event, 'arguments'))->getValue($this->event));
+        $this->assertSame(array('name' => 'Event', 'foo2' => 'bar2'), self::readProperty($this->event, 'arguments'));
         $this->assertEquals($this->event, $result);
     }
 
@@ -100,13 +100,13 @@ class GenericEventTest extends TestCase
     public function testOffsetSet()
     {
         $this->event['foo2'] = 'bar2';
-        $this->assertSame(array('name' => 'Event', 'foo2' => 'bar2'), (new \ReflectionProperty($this->event, 'arguments'))->getValue($this->event));
+        $this->assertSame(array('name' => 'Event', 'foo2' => 'bar2'), self::readProperty($this->event, 'arguments'));
     }
 
     public function testOffsetUnset()
     {
         unset($this->event['name']);
-        $this->assertSame(array(), (new \ReflectionProperty($this->event, 'arguments'))->getValue($this->event));
+        $this->assertSame(array(), self::readProperty($this->event, 'arguments'));
     }
 
     public function testOffsetIsset()
@@ -133,5 +133,15 @@ class GenericEventTest extends TestCase
             $data[$key] = $value;
         }
         $this->assertEquals(array('name' => 'Event'), $data);
+    }
+
+    private static function readProperty($object, $name)
+    {
+        $property = new \ReflectionProperty($object, $name);
+        if (\PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
+
+        return $property->getValue($object);
     }
 }

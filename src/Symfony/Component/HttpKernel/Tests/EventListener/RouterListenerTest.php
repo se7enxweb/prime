@@ -29,7 +29,11 @@ class RouterListenerTest extends TestCase
         $this->requestStack = $this->getMockBuilder('Symfony\Component\HttpFoundation\RequestStack')->disableOriginalConstructor()->getMock();
     }
 
-    #[DataProvider('getPortData')]    public function testPort($defaultHttpPort, $defaultHttpsPort, $uri, $expectedHttpPort, $expectedHttpsPort)
+    /**
+     * @dataProvider getPortData
+     */
+    #[DataProvider('getPortData')]
+    public function testPort($defaultHttpPort, $defaultHttpsPort, $uri, $expectedHttpPort, $expectedHttpsPort)
     {
         $urlMatcher = $this->getMockBuilder('Symfony\Component\Routing\Matcher\UrlMatcherInterface')
             ->disableOriginalConstructor()
@@ -126,7 +130,11 @@ $listener = new RouterListener($requestMatcher, $this->requestStack, new Request
         $this->assertEquals('GET', $context->getMethod());
     }
 
-    #[DataProvider('getLoggingParameterData')]    public function testLoggingParameter($parameter, $log)
+    /**
+     * @dataProvider getLoggingParameterData
+     */
+    #[DataProvider('getLoggingParameterData')]
+    public function testLoggingParameter($parameter, $log)
     {
         $requestMatcher = $this->getMockBuilder('Symfony\Component\Routing\Matcher\RequestMatcherInterface')->getMock();
         $requestMatcher->expects($this->once())

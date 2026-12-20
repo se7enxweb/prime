@@ -81,7 +81,11 @@ class DoctrineExtractorTest extends TestCase
             $this->extractor->getProperties('Symfony\Bridge\Doctrine\Tests\PropertyInfo\Fixtures\DoctrineWithEmbedded')
         );
     }
-    #[DataProvider('typesProvider')]    public function testExtract($property, ?array $type = null)
+    /**
+     * @dataProvider typesProvider
+     */
+    #[DataProvider('typesProvider')]
+    public function testExtract($property, ?array $type = null)
     {
         $this->assertEquals($type, $this->extractor->getTypes('Symfony\Bridge\Doctrine\Tests\PropertyInfo\Fixtures\DoctrineDummy', $property, array()));
     }

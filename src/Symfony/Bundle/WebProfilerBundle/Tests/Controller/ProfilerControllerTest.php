@@ -19,6 +19,9 @@ use Symfony\Component\HttpKernel\Profiler\Profile;
 
 class ProfilerControllerTest extends TestCase
 {
+    /**
+     * @dataProvider getEmptyTokenCases
+     */
     #[DataProvider('getEmptyTokenCases')]
     public function testEmptyToken($token)
     {

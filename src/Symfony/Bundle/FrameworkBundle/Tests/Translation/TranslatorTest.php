@@ -134,7 +134,12 @@ class TranslatorTest extends TestCase
 $translator = new Translator($container, new MessageSelector());
 
 $this->assertSame('en', $translator->getLocale());
-    }    #[DataProvider('getDebugModeAndCacheDirCombinations')]
+    }
+
+    /**
+     * @dataProvider getDebugModeAndCacheDirCombinations
+     */
+    #[DataProvider('getDebugModeAndCacheDirCombinations')]
     public function testResourceFilesOptionLoadsBeforeOtherAddedResources($debug, $enableCache)
     {
 $someCatalogue = $this->getCatalogue('some_locale', array());

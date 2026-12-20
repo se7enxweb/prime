@@ -27,7 +27,11 @@ class LoaderTest extends TestCase
         $this->assertSame($logger, $loader->getLogger(), '->setLogger() sets the logger instance');
     }
 
-    #[Group('legacy')]    public function testLegacyGetSetDebugger()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetSetDebugger()
     {
         $loader = new ProjectTemplateLoader4();
         $debugger = $this->getMockBuilder('Symfony\Component\Templating\DebuggerInterface')->getMock();

@@ -27,11 +27,19 @@ class MemoryDataCollectorTest extends TestCase
         $this->assertIsInt($collector->getMemory());
         $this->assertIsInt($collector->getMemoryLimit());
         $this->assertSame('memory', $collector->getName());
-    }    #[DataProvider('getBytesConversionTestData')]
+    }
+
+    /**
+     * @dataProvider getBytesConversionTestData
+     */
+    #[DataProvider('getBytesConversionTestData')]
     public function testBytesConversion($limit, $bytes)
     {
         $collector = new MemoryDataCollector();
         $method = new \ReflectionMethod($collector, 'convertToBytes');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $this->assertEquals($bytes, $method->invoke($collector, $limit));
     }
 

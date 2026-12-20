@@ -36,6 +36,9 @@ class RemoteUserAuthenticationListenerTest extends TestCase
         );
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
         $this->assertSame($result, array('TheUser', null));
@@ -60,6 +63,9 @@ class RemoteUserAuthenticationListenerTest extends TestCase
         );
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
     }
@@ -83,6 +89,9 @@ class RemoteUserAuthenticationListenerTest extends TestCase
         );
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
         $this->assertSame($result, $userCredentials);

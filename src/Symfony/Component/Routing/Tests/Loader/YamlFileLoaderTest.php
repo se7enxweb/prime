@@ -43,7 +43,11 @@ class YamlFileLoaderTest extends TestCase
         $this->assertEquals(array(new FileResource(realpath(__DIR__.'/../Fixtures/empty.yml'))), $collection->getResources());
     }
 
-    #[DataProvider('getPathsToInvalidFiles')]    public function testLoadThrowsExceptionWithInvalidFile($filePath)
+    /**
+     * @dataProvider getPathsToInvalidFiles
+     */
+    #[DataProvider('getPathsToInvalidFiles')]
+    public function testLoadThrowsExceptionWithInvalidFile($filePath)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -91,7 +95,11 @@ class YamlFileLoaderTest extends TestCase
         $this->assertEquals('context.getMethod() == "GET"', $route->getCondition());
     }
 
-    #[Group('legacy')]    public function testLegacyRouteDefinitionLoading()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyRouteDefinitionLoading()
     {
         $loader = new YamlFileLoader(new FileLocator(array(__DIR__.'/../Fixtures')));
         $routeCollection = $loader->load('legacy_validpattern.yml');

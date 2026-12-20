@@ -166,7 +166,8 @@ class FormErrorIterator implements \RecursiveIterator, \SeekableIterator, \Array
      *
      * @throws OutOfBoundsException If the given position does not exist
      */
-    public function offsetGet($position): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($position)
     {
         if (!isset($this->errors[$position])) {
             throw new OutOfBoundsException('The offset '.$position.' does not exist.');

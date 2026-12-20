@@ -483,7 +483,11 @@ class OptionsResolver2Dot6Test extends TestCase
         $this->resolver->resolve();
     }
 
-    #[DataProvider('provideInvalidTypes')]    public function testResolveFailsIfInvalidType($actualType, $allowedType, $exceptionMessage)
+    /**
+     * @dataProvider provideInvalidTypes
+     */
+    #[DataProvider('provideInvalidTypes')]
+    public function testResolveFailsIfInvalidType($actualType, $allowedType, $exceptionMessage)
     {
         $this->resolver->setDefined('option');
         $this->resolver->setAllowedTypes('option', $allowedType);

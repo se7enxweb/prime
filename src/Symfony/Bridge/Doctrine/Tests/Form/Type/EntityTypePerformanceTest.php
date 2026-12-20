@@ -80,12 +80,13 @@ class EntityTypePerformanceTest extends FormPerformanceTestCase
 
         $this->em->flush();
     }
-    #[Group('benchmark')]
     /**
      * This test case is realistic in collection forms where each
      * row contains the same entity field.
      *
+     * @group benchmark
      */
+    #[Group('benchmark')]
     public function testCollapsedEntityField()
     {
         $this->expectNotToPerformAssertions();
@@ -101,7 +102,11 @@ class EntityTypePerformanceTest extends FormPerformanceTestCase
             $form->createView();
         }
     }
-    #[Group('benchmark')]    public function testCollapsedEntityFieldWithChoices()
+    /**
+     * @group benchmark
+     */
+    #[Group('benchmark')]
+    public function testCollapsedEntityFieldWithChoices()
     {
         $this->expectNotToPerformAssertions();
 
@@ -118,7 +123,11 @@ class EntityTypePerformanceTest extends FormPerformanceTestCase
             $form->createView();
         }
     }
-    #[Group('benchmark')]    public function testCollapsedEntityFieldWithPreferredChoices()
+    /**
+     * @group benchmark
+     */
+    #[Group('benchmark')]
+    public function testCollapsedEntityFieldWithPreferredChoices()
     {
         $this->expectNotToPerformAssertions();
 

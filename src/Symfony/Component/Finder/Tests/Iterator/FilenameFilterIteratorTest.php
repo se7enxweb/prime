@@ -17,7 +17,11 @@ use Symfony\Component\Finder\Iterator\FilenameFilterIterator;
 
 class FilenameFilterIteratorTest extends IteratorTestCase
 {
-    #[DataProvider('getAcceptData')]    public function testAccept($matchPatterns, $noMatchPatterns, $expected)
+    /**
+     * @dataProvider getAcceptData
+     */
+    #[DataProvider('getAcceptData')]
+    public function testAccept($matchPatterns, $noMatchPatterns, $expected)
     {
         $inner = new InnerNameIterator(array('test.php', 'test.py', 'foo.php'));
 

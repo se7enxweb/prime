@@ -25,11 +25,19 @@ class CodeExtensionTest extends TestCase
         $expected = sprintf('<a href="txmt://open?url=file://%s&amp;line=25" title="Click to open this file" class="file_link">%s at line 25</a>', __FILE__, __FILE__);
         $this->assertEquals($expected, $this->getExtension()->formatFile(__FILE__, 25));
     }
-    #[DataProvider('getClassNameProvider')]    public function testGettingClassAbbreviation($class, $abbr)
+    /**
+     * @dataProvider getClassNameProvider
+     */
+    #[DataProvider('getClassNameProvider')]
+    public function testGettingClassAbbreviation($class, $abbr)
     {
         $this->assertEquals($this->getExtension()->abbrClass($class), $abbr);
     }
-    #[DataProvider('getMethodNameProvider')]    public function testGettingMethodAbbreviation($method, $abbr)
+    /**
+     * @dataProvider getMethodNameProvider
+     */
+    #[DataProvider('getMethodNameProvider')]
+    public function testGettingMethodAbbreviation($method, $abbr)
     {
         $this->assertEquals($this->getExtension()->abbrMethod($method), $abbr);
     }

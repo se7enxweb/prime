@@ -39,9 +39,10 @@ class MicroKernelTraitTest extends TestCase
         }
         parent::tearDown();
     }
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function test()
     {
         $kernel = new ConcreteMicroKernel('test', true);

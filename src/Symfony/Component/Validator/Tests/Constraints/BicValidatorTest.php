@@ -37,7 +37,11 @@ class BicValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getValidBics')]    public function testValidBics($bic)
+    /**
+     * @dataProvider getValidBics
+     */
+    #[DataProvider('getValidBics')]
+    public function testValidBics($bic)
     {
         $this->validator->validate($bic, new Bic());
 
@@ -57,7 +61,11 @@ class BicValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidBics')]    public function testInvalidBics($bic, $code)
+    /**
+     * @dataProvider getInvalidBics
+     */
+    #[DataProvider('getInvalidBics')]
+    public function testInvalidBics($bic, $code)
     {
         $constraint = new Bic(array(
             'message' => 'myMessage',

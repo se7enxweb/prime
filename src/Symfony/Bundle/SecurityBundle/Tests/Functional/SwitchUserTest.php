@@ -15,7 +15,11 @@ namespace Symfony\Bundle\SecurityBundle\Tests\Functional;
 use PHPUnit\Framework\Attributes\DataProvider;
 class SwitchUserTest extends WebTestCase
 {
-    #[DataProvider('getTestParameters')]    public function testSwitchUser($originalUser, $targetUser, $expectedUser, $expectedStatus)
+    /**
+     * @dataProvider getTestParameters
+     */
+    #[DataProvider('getTestParameters')]
+    public function testSwitchUser($originalUser, $targetUser, $expectedUser, $expectedStatus)
     {
         $client = $this->createAuthenticatedClient($originalUser);
 

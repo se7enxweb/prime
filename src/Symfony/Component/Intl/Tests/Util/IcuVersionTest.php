@@ -43,7 +43,11 @@ class IcuVersionTest extends TestCase
         );
     }
 
-    #[DataProvider('normalizeProvider')]    public function testNormalize($precision, $version, $result)
+    /**
+     * @dataProvider normalizeProvider
+     */
+    #[DataProvider('normalizeProvider')]
+    public function testNormalize($precision, $version, $result)
     {
         $this->assertSame($result, IcuVersion::normalize($version, $precision));
     }
@@ -101,7 +105,11 @@ class IcuVersionTest extends TestCase
         );
     }
 
-    #[DataProvider('compareProvider')]    public function testCompare($precision, $version1, $operator, $version2, $result)
+    /**
+     * @dataProvider compareProvider
+     */
+    #[DataProvider('compareProvider')]
+    public function testCompare($precision, $version1, $operator, $version2, $result)
     {
         $this->assertSame($result, IcuVersion::compare($version1, $version2, $operator, $precision));
     }

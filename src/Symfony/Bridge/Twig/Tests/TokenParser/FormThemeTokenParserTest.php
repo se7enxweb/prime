@@ -26,7 +26,11 @@ use Twig\Source;
 
 class FormThemeTokenParserTest extends TestCase
 {
-    #[DataProvider('getTestsForFormTheme')]    public function testCompile($source, $expected)
+    /**
+     * @dataProvider getTestsForFormTheme
+     */
+    #[DataProvider('getTestsForFormTheme')]
+    public function testCompile($source, $expected)
     {
         $env = new Environment($this->getMockBuilder('Twig\Loader\LoaderInterface')->getMock(), array('cache' => false, 'autoescape' => false, 'optimizations' => 0));
         $env->addTokenParser(new FormThemeTokenParser());

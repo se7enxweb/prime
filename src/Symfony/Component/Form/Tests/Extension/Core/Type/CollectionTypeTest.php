@@ -19,7 +19,11 @@ class CollectionTypeTest extends BaseTypeTest
 {
     const TESTED_TYPE = 'Symfony\Component\Form\Extension\Core\Type\CollectionType';
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('collection', array(
             'entry_type' => TextTypeTest::TESTED_TYPE,
@@ -274,7 +278,11 @@ class CollectionTypeTest extends BaseTypeTest
         $this->assertSame('__test__', $form->getConfig()->getAttribute('prototype')->getName());
     }
 
-    #[Group('legacy')]    public function testLegacyEntryOptions()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyEntryOptions()
     {
         $form = $this->factory->create(static::TESTED_TYPE, array(), array(
             'type' => NumberTypeTest::TESTED_TYPE,
@@ -316,7 +324,11 @@ class CollectionTypeTest extends BaseTypeTest
         $this->assertFalse($form->createView()->vars['prototype']->vars['label']);
     }
 
-    #[Group('legacy')]    public function testLegacyPrototypeData()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyPrototypeData()
     {
         $form = $this->factory->create(static::TESTED_TYPE, array(), array(
             'allow_add' => true,

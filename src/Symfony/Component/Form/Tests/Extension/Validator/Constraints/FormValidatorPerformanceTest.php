@@ -29,11 +29,12 @@ class FormValidatorPerformanceTest extends FormPerformanceTestCase
         );
     }
 
-    #[Group('benchmark')]
     /**
      * findClickedButton() used to have an exponential number of calls.
      *
+     * @group benchmark
      */
+    #[Group('benchmark')]
     public function testValidationPerformance()
     {
         $this->setMaxRunningTime(1);

@@ -22,7 +22,11 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class NotFoundActivationStrategyTest extends TestCase
 {
-    #[DataProvider('isActivatedProvider')]    public function testIsActivated($url, $record, $expected)
+    /**
+     * @dataProvider isActivatedProvider
+     */
+    #[DataProvider('isActivatedProvider')]
+    public function testIsActivated($url, $record, $expected)
     {
         $requestStack = new RequestStack();
         $requestStack->push(Request::create($url));

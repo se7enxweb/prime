@@ -24,7 +24,11 @@ use Symfony\Component\Intl\Util\IntlTestHelper;
  */
 abstract class AbstractNumberFormatterTest extends TestCase
 {
-    #[DataProvider('formatCurrencyWithDecimalStyleProvider')]    public function testFormatCurrencyWithDecimalStyle($value, $currency, $expected)
+    /**
+     * @dataProvider formatCurrencyWithDecimalStyleProvider
+     */
+    #[DataProvider('formatCurrencyWithDecimalStyleProvider')]
+    public function testFormatCurrencyWithDecimalStyle($value, $currency, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $actual = $formatter->formatCurrency($value, $currency);
@@ -52,7 +56,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatCurrencyWithCurrencyStyleProvider')]    public function testFormatCurrencyWithCurrencyStyle($value, $currency, $expected)
+    /**
+     * @dataProvider formatCurrencyWithCurrencyStyleProvider
+     */
+    #[DataProvider('formatCurrencyWithCurrencyStyleProvider')]
+    public function testFormatCurrencyWithCurrencyStyle($value, $currency, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::CURRENCY);
         $this->assertEquals($this->normalizeIntlString($expected), $this->normalizeIntlString($formatter->formatCurrency($value, $currency)));
@@ -75,7 +83,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatCurrencyWithCurrencyStyleCostaRicanColonsRoundingProvider')]    public function testFormatCurrencyWithCurrencyStyleCostaRicanColonsRounding($value, $currency, $symbol, $expected)
+    /**
+     * @dataProvider formatCurrencyWithCurrencyStyleCostaRicanColonsRoundingProvider
+     */
+    #[DataProvider('formatCurrencyWithCurrencyStyleCostaRicanColonsRoundingProvider')]
+    public function testFormatCurrencyWithCurrencyStyleCostaRicanColonsRounding($value, $currency, $symbol, $expected)
     {
         IntlTestHelper::requireIntl($this, '58.1');
 
@@ -92,7 +104,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatCurrencyWithCurrencyStyleBrazilianRealRoundingProvider')]    public function testFormatCurrencyWithCurrencyStyleBrazilianRealRounding($value, $currency, $symbol, $expected)
+    /**
+     * @dataProvider formatCurrencyWithCurrencyStyleBrazilianRealRoundingProvider
+     */
+    #[DataProvider('formatCurrencyWithCurrencyStyleBrazilianRealRoundingProvider')]
+    public function testFormatCurrencyWithCurrencyStyleBrazilianRealRounding($value, $currency, $symbol, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::CURRENCY);
         $this->assertEquals(sprintf($expected, $symbol), $formatter->formatCurrency($value, $currency));
@@ -116,7 +132,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatCurrencyWithCurrencyStyleSwissRoundingProvider')]    public function testFormatCurrencyWithCurrencyStyleSwissRounding($value, $currency, $symbol, $expected)
+    /**
+     * @dataProvider formatCurrencyWithCurrencyStyleSwissRoundingProvider
+     */
+    #[DataProvider('formatCurrencyWithCurrencyStyleSwissRoundingProvider')]
+    public function testFormatCurrencyWithCurrencyStyleSwissRounding($value, $currency, $symbol, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::CURRENCY);
         $this->assertEquals($this->normalizeIntlString(sprintf($expected, $symbol)), $this->normalizeIntlString($formatter->formatCurrency($value, $currency)));
@@ -166,7 +186,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         $this->assertEquals('¤1.00', $formatter->format(1));
     }
 
-    #[DataProvider('formatTypeInt32Provider')]    public function testFormatTypeInt32($formatter, $value, $expected, $message = '')
+    /**
+     * @dataProvider formatTypeInt32Provider
+     */
+    #[DataProvider('formatTypeInt32Provider')]
+    public function testFormatTypeInt32($formatter, $value, $expected, $message = '')
     {
         $formattedValue = $formatter->format($value, NumberFormatter::TYPE_INT32);
         $this->assertEquals($expected, $formattedValue, $message);
@@ -186,7 +210,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatTypeInt32WithCurrencyStyleProvider')]    public function testFormatTypeInt32WithCurrencyStyle($formatter, $value, $expected, $message = '')
+    /**
+     * @dataProvider formatTypeInt32WithCurrencyStyleProvider
+     */
+    #[DataProvider('formatTypeInt32WithCurrencyStyleProvider')]
+    public function testFormatTypeInt32WithCurrencyStyle($formatter, $value, $expected, $message = '')
     {
         $formattedValue = $formatter->format($value, NumberFormatter::TYPE_INT32);
         $this->assertEquals($expected, $formattedValue, $message);
@@ -206,11 +234,12 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatTypeInt64Provider')]
     /**
      * The parse() method works differently with integer out of the 32 bit range. format() works fine.
      *
+     * @dataProvider formatTypeInt64Provider
      */
+    #[DataProvider('formatTypeInt64Provider')]
     public function testFormatTypeInt64($formatter, $value, $expected)
     {
         $formattedValue = $formatter->format($value, NumberFormatter::TYPE_INT64);
@@ -229,7 +258,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatTypeInt64WithCurrencyStyleProvider')]    public function testFormatTypeInt64WithCurrencyStyle($formatter, $value, $expected)
+    /**
+     * @dataProvider formatTypeInt64WithCurrencyStyleProvider
+     */
+    #[DataProvider('formatTypeInt64WithCurrencyStyleProvider')]
+    public function testFormatTypeInt64WithCurrencyStyle($formatter, $value, $expected)
     {
         $formattedValue = $formatter->format($value, NumberFormatter::TYPE_INT64);
         $this->assertEquals($expected, $formattedValue);
@@ -247,7 +280,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatTypeDoubleProvider')]    public function testFormatTypeDouble($formatter, $value, $expected)
+    /**
+     * @dataProvider formatTypeDoubleProvider
+     */
+    #[DataProvider('formatTypeDoubleProvider')]
+    public function testFormatTypeDouble($formatter, $value, $expected)
     {
         $formattedValue = $formatter->format($value, NumberFormatter::TYPE_DOUBLE);
         $this->assertEquals($expected, $formattedValue);
@@ -263,7 +300,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatTypeDoubleWithCurrencyStyleProvider')]    public function testFormatTypeDoubleWithCurrencyStyle($formatter, $value, $expected)
+    /**
+     * @dataProvider formatTypeDoubleWithCurrencyStyleProvider
+     */
+    #[DataProvider('formatTypeDoubleWithCurrencyStyleProvider')]
+    public function testFormatTypeDoubleWithCurrencyStyle($formatter, $value, $expected)
     {
         $formattedValue = $formatter->format($value, NumberFormatter::TYPE_DOUBLE);
         $this->assertEquals($expected, $formattedValue);
@@ -279,17 +320,26 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatTypeCurrencyProvider')]    public function testFormatTypeCurrency($formatter, $value)
+    /**
+     * @dataProvider formatTypeCurrencyProvider
+     */
+    #[DataProvider('formatTypeCurrencyProvider')]
+    public function testFormatTypeCurrency($formatter, $value)
     {
-        $this->expectException(\ValueError::class);
-
-        $formatter->format($value, NumberFormatter::TYPE_CURRENCY);
+        $this->assertTypeRejected($formatter, function () use ($formatter, $value) {
+            return $formatter->format($value, NumberFormatter::TYPE_CURRENCY);
+        });
     }
 
-    #[DataProvider('formatTypeCurrencyProvider')]    public function testFormatTypeCurrencyReturn($formatter, $value)
+    /**
+     * @dataProvider formatTypeCurrencyProvider
+     */
+    #[DataProvider('formatTypeCurrencyProvider')]
+    public function testFormatTypeCurrencyReturn($formatter, $value)
     {
-        $this->expectException(\ValueError::class);
-        $formatter->format($value, NumberFormatter::TYPE_CURRENCY);
+        $this->assertTypeRejected($formatter, function () use ($formatter, $value) {
+            return $formatter->format($value, NumberFormatter::TYPE_CURRENCY);
+        });
     }
 
     public static function formatTypeCurrencyProvider()
@@ -303,7 +353,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatFractionDigitsProvider')]    public function testFormatFractionDigits($value, $expected, $fractionDigits = null, $expectedFractionDigits = 1)
+    /**
+     * @dataProvider formatFractionDigitsProvider
+     */
+    #[DataProvider('formatFractionDigitsProvider')]
+    public function testFormatFractionDigits($value, $expected, $fractionDigits = null, $expectedFractionDigits = 1)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
 
@@ -337,7 +391,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatGroupingUsedProvider')]    public function testFormatGroupingUsed($value, $expected, $groupingUsed = null, $expectedGroupingUsed = 1)
+    /**
+     * @dataProvider formatGroupingUsedProvider
+     */
+    #[DataProvider('formatGroupingUsedProvider')]
+    public function testFormatGroupingUsed($value, $expected, $groupingUsed = null, $expectedGroupingUsed = 1)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
 
@@ -371,7 +429,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatRoundingModeRoundHalfUpProvider')]    public function testFormatRoundingModeHalfUp($value, $expected)
+    /**
+     * @dataProvider formatRoundingModeRoundHalfUpProvider
+     */
+    #[DataProvider('formatRoundingModeRoundHalfUpProvider')]
+    public function testFormatRoundingModeHalfUp($value, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 2);
@@ -393,7 +455,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatRoundingModeRoundHalfDownProvider')]    public function testFormatRoundingModeHalfDown($value, $expected)
+    /**
+     * @dataProvider formatRoundingModeRoundHalfDownProvider
+     */
+    #[DataProvider('formatRoundingModeRoundHalfDownProvider')]
+    public function testFormatRoundingModeHalfDown($value, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 2);
@@ -414,7 +480,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatRoundingModeRoundHalfEvenProvider')]    public function testFormatRoundingModeHalfEven($value, $expected)
+    /**
+     * @dataProvider formatRoundingModeRoundHalfEvenProvider
+     */
+    #[DataProvider('formatRoundingModeRoundHalfEvenProvider')]
+    public function testFormatRoundingModeHalfEven($value, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 2);
@@ -435,7 +505,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatRoundingModeRoundCeilingProvider')]    public function testFormatRoundingModeCeiling($value, $expected)
+    /**
+     * @dataProvider formatRoundingModeRoundCeilingProvider
+     */
+    #[DataProvider('formatRoundingModeRoundCeilingProvider')]
+    public function testFormatRoundingModeCeiling($value, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 2);
@@ -457,7 +531,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatRoundingModeRoundFloorProvider')]    public function testFormatRoundingModeFloor($value, $expected)
+    /**
+     * @dataProvider formatRoundingModeRoundFloorProvider
+     */
+    #[DataProvider('formatRoundingModeRoundFloorProvider')]
+    public function testFormatRoundingModeFloor($value, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 2);
@@ -479,7 +557,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatRoundingModeRoundDownProvider')]    public function testFormatRoundingModeDown($value, $expected)
+    /**
+     * @dataProvider formatRoundingModeRoundDownProvider
+     */
+    #[DataProvider('formatRoundingModeRoundDownProvider')]
+    public function testFormatRoundingModeDown($value, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 2);
@@ -501,7 +583,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatRoundingModeRoundUpProvider')]    public function testFormatRoundingModeUp($value, $expected)
+    /**
+     * @dataProvider formatRoundingModeRoundUpProvider
+     */
+    #[DataProvider('formatRoundingModeRoundUpProvider')]
+    public function testFormatRoundingModeUp($value, $expected)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 2);
@@ -535,6 +621,9 @@ abstract class AbstractNumberFormatterTest extends TestCase
         $currencyFormatter = static::getNumberFormatter('en', NumberFormatter::CURRENCY);
 
         $r = new \ReflectionProperty('Symfony\Component\Intl\NumberFormatter\NumberFormatter', 'enSymbols');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
         $expected = $r->getValue(null);
 
         for ($i = 0; $i <= 17; ++$i) {
@@ -549,6 +638,9 @@ abstract class AbstractNumberFormatterTest extends TestCase
         $currencyFormatter = static::getNumberFormatter('en', NumberFormatter::CURRENCY);
 
         $r = new \ReflectionProperty('Symfony\Component\Intl\NumberFormatter\NumberFormatter', 'enTextAttributes');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
         $expected = $r->getValue(null);
 
         for ($i = 0; $i <= 5; ++$i) {
@@ -557,7 +649,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         }
     }
 
-    #[DataProvider('parseProvider')]    public function testParse($value, $expected, $message, $expectedPosition, $groupingUsed = true)
+    /**
+     * @dataProvider parseProvider
+     */
+    #[DataProvider('parseProvider')]
+    public function testParse($value, $expected, $message, $expectedPosition, $groupingUsed = true)
     {
         $position = 0;
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
@@ -603,13 +699,17 @@ abstract class AbstractNumberFormatterTest extends TestCase
 
     public function testParseTypeDefault()
     {
-        $this->expectException(\ValueError::class);
-
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
-        $formatter->parse('1', NumberFormatter::TYPE_DEFAULT);
+        $this->assertTypeRejected($formatter, function () use ($formatter) {
+            return $formatter->parse('1', NumberFormatter::TYPE_DEFAULT);
+        });
     }
 
-    #[DataProvider('parseTypeInt32Provider')]    public function testParseTypeInt32($value, $expected, $message = '')
+    /**
+     * @dataProvider parseTypeInt32Provider
+     */
+    #[DataProvider('parseTypeInt32Provider')]
+    public function testParseTypeInt32($value, $expected, $message = '')
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $parsedValue = $formatter->parse($value, NumberFormatter::TYPE_INT32);
@@ -718,7 +818,11 @@ abstract class AbstractNumberFormatterTest extends TestCase
         }
     }
 
-    #[DataProvider('parseTypeDoubleProvider')]    public function testParseTypeDouble($value, $expectedValue)
+    /**
+     * @dataProvider parseTypeDoubleProvider
+     */
+    #[DataProvider('parseTypeDoubleProvider')]
+    public function testParseTypeDouble($value, $expectedValue)
     {
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
         $parsedValue = $formatter->parse($value, NumberFormatter::TYPE_DOUBLE);
@@ -737,10 +841,39 @@ abstract class AbstractNumberFormatterTest extends TestCase
 
     public function testParseTypeCurrency()
     {
-        $this->expectException(\ValueError::class);
-
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
-        $formatter->parse('1', NumberFormatter::TYPE_CURRENCY);
+        $this->assertTypeRejected($formatter, function () use ($formatter) {
+            return $formatter->parse('1', NumberFormatter::TYPE_CURRENCY);
+        });
+    }
+
+    /**
+     * An invalid type is a ValueError in the Intl stub and in the intl
+     * extension since PHP 8; before PHP 8 the extension warns and returns false.
+     */
+    private function assertTypeRejected($formatter, \Closure $call)
+    {
+        if (\PHP_VERSION_ID < 80000 && !$formatter instanceof \Symfony\Component\Intl\NumberFormatter\NumberFormatter) {
+            $warning = null;
+            set_error_handler(function ($type, $message) use (&$warning) {
+                $warning = $message;
+
+                return true;
+            });
+            try {
+                $result = $call();
+            } finally {
+                restore_error_handler();
+            }
+
+            $this->assertFalse($result);
+            $this->assertNotNull($warning, 'A warning is raised.');
+
+            return;
+        }
+
+        $this->expectException(\ValueError::class);
+        $call();
     }
 
     public function testParseWithNotNullPositionValue()

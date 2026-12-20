@@ -19,7 +19,11 @@ use Symfony\Component\Security\Http\EntryPoint\RetryAuthenticationEntryPoint;
 
 class RetryAuthenticationEntryPointTest extends TestCase
 {
-    #[DataProvider('dataForStart')]    public function testStart($httpPort, $httpsPort, $request, $expectedUrl)
+    /**
+     * @dataProvider dataForStart
+     */
+    #[DataProvider('dataForStart')]
+    public function testStart($httpPort, $httpsPort, $request, $expectedUrl)
     {
         $entryPoint = new RetryAuthenticationEntryPoint($httpPort, $httpsPort);
         $response = $entryPoint->start($request);

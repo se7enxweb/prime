@@ -27,6 +27,8 @@ require_once __DIR__.'/../Fixtures/includes/classes.php';
 
 class PhpDumperTest extends TestCase
 {
+    use \Symfony\Bridge\PhpUnit\ExpectUserDeprecationMessageTrait;
+
     protected static $fixturesPath;
 
     public static function setUpBeforeClass(): void
@@ -90,7 +92,11 @@ class PhpDumperTest extends TestCase
         $this->assertStringEqualsFile(self::$fixturesPath.'/php/services12.php', $dumper->dump(array('file' => __FILE__)), '->dump() dumps __DIR__ relative strings');
     }
 
-    #[DataProvider('provideInvalidParameters')]    public function testExportParameters($parameters)
+    /**
+     * @dataProvider provideInvalidParameters
+     */
+    #[DataProvider('provideInvalidParameters')]
+    public function testExportParameters($parameters)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -139,7 +145,11 @@ class PhpDumperTest extends TestCase
         }
     }
 
-    #[Group('legacy')]    public function testLegacySynchronizedServices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySynchronizedServices()
     {
         $container = include self::$fixturesPath.'/containers/container20.php';
         $dumper = new PhpDumper($container);
@@ -167,7 +177,11 @@ class PhpDumperTest extends TestCase
         $dumper->dump();
     }
 
-    #[DataProvider('provideInvalidFactories')]    public function testInvalidFactories($factory)
+    /**
+     * @dataProvider provideInvalidFactories
+     */
+    #[DataProvider('provideInvalidFactories')]
+    public function testInvalidFactories($factory)
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\RuntimeException::class);
         $this->expectExceptionMessage('Cannot dump definition');
@@ -372,14 +386,15 @@ class PhpDumperTest extends TestCase
         $this->assertInstanceOf('stdClass', $container->get('foo'));
     }
 
-    #[Group('legacy')]
     /**
      * This test checks the trigger of a deprecation note and should not be removed in major releases.
      *
+     * @group legacy
      */
+    #[Group('legacy')]
     public function testPrivateServiceTriggersDeprecation()
     {
-        $this->expectUserDeprecationMessage('The "foo" service is deprecated. You should stop using it, as it will soon be removed.');
+        $this->expectUserDeprecationMessageCompat('The "foo" service is deprecated. You should stop using it, as it will soon be removed.');
 
         $container = new ContainerBuilder();
         $container->register('foo', 'stdClass')

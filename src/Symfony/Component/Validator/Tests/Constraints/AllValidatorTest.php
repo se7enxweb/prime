@@ -47,7 +47,11 @@ class AllValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate('foo.barbar', new All(new Range(array('min' => 4))));
     }
 
-    #[DataProvider('getValidArguments')]    public function testWalkSingleConstraint($array)
+    /**
+     * @dataProvider getValidArguments
+     */
+    #[DataProvider('getValidArguments')]
+    public function testWalkSingleConstraint($array)
     {
         $constraint = new Range(array('min' => 4));
 
@@ -62,7 +66,11 @@ class AllValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getValidArguments')]    public function testWalkMultipleConstraints($array)
+    /**
+     * @dataProvider getValidArguments
+     */
+    #[DataProvider('getValidArguments')]
+    public function testWalkMultipleConstraints($array)
     {
         $constraint1 = new Range(array('min' => 4));
         $constraint2 = new NotNull();

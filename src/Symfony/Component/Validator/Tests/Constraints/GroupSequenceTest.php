@@ -35,21 +35,33 @@ class GroupSequenceTest extends TestCase
         $this->assertSame(array('Group 1', 'Group 2'), $sequence->groups);
     }
 
-    #[Group('legacy')]    public function testLegacyIterate()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyIterate()
     {
         $sequence = new GroupSequence(array('Group 1', 'Group 2'));
 
         $this->assertSame(array('Group 1', 'Group 2'), iterator_to_array($sequence));
     }
 
-    #[Group('legacy')]    public function testLegacyCount()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCount()
     {
         $sequence = new GroupSequence(array('Group 1', 'Group 2'));
 
         $this->assertCount(2, $sequence);
     }
 
-    #[Group('legacy')]    public function testLegacyArrayAccess()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyArrayAccess()
     {
         $sequence = new GroupSequence(array('Group 1', 'Group 2'));
 
@@ -67,7 +79,11 @@ class GroupSequenceTest extends TestCase
         $this->assertSame('Group 1', $sequence[0]);
     }
 
-    #[Group('legacy')]    public function testLegacyGetExpectsExistingKey()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetExpectsExistingKey()
     {
         $this->expectException(\Symfony\Component\Validator\Exception\OutOfBoundsException::class);
 
@@ -76,7 +92,11 @@ class GroupSequenceTest extends TestCase
         $sequence[2];
     }
 
-    #[Group('legacy')]    public function testLegacyUnsetIgnoresNonExistingKeys()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyUnsetIgnoresNonExistingKeys()
     {
         $sequence = new GroupSequence(array('Group 1', 'Group 2'));
 

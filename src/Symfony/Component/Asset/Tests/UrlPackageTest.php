@@ -20,7 +20,11 @@ use Symfony\Component\Asset\VersionStrategy\StaticVersionStrategy;
 
 class UrlPackageTest extends TestCase
 {
-    #[DataProvider('getConfigs')]    public function testGetUrl($baseUrls, $format, $path, $expected)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testGetUrl($baseUrls, $format, $path, $expected)
     {
         $package = new UrlPackage($baseUrls, new StaticVersionStrategy('v1', $format));
         $this->assertEquals($expected, $package->getUrl($path));
@@ -50,7 +54,11 @@ class UrlPackageTest extends TestCase
         );
     }
 
-    #[DataProvider('getContextConfigs')]    public function testGetUrlWithContext($secure, $baseUrls, $format, $path, $expected)
+    /**
+     * @dataProvider getContextConfigs
+     */
+    #[DataProvider('getContextConfigs')]
+    public function testGetUrlWithContext($secure, $baseUrls, $format, $path, $expected)
     {
         $package = new UrlPackage($baseUrls, new StaticVersionStrategy('v1', $format), $this->getContext($secure));
 

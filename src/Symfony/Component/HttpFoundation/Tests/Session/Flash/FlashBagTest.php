@@ -157,7 +157,11 @@ class FlashBagTest extends TestCase
         );
     }
 
-    #[Group('legacy')]    public function testLegacyGetIterator()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetIterator()
     {
         $flashes = array('hello' => 'world', 'beep' => 'boop', 'notice' => 'nope');
         foreach ($flashes as $key => $val) {

@@ -27,7 +27,7 @@ class HttpKernelExtensionTest extends TestCase
     {
         $this->expectException(\Twig\Error\RuntimeError::class);
 
-        $renderer = $this->getFragmentHandler(fn() => throw new \Exception('foo'));
+        $renderer = $this->getFragmentHandler(function () { throw new \Exception('foo'); });
 
         $this->renderTemplate($renderer);
     }

@@ -53,7 +53,11 @@ class SecurityDataCollectorTest extends TestCase
         $this->assertEmpty($collector->getUser());
     }
 
-    #[Group('legacy')]    public function testLegacyCollectWhenAuthenticationTokenIsNull()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCollectWhenAuthenticationTokenIsNull()
     {
         $tokenStorage = $this->getMockBuilder('Symfony\Component\Security\Core\SecurityContextInterface')->getMock();
         $collector = new SecurityDataCollector($tokenStorage, $this->getRoleHierarchy());
@@ -66,7 +70,12 @@ class SecurityDataCollectorTest extends TestCase
         $this->assertCount(0, $collector->getRoles());
         $this->assertCount(0, $collector->getInheritedRoles());
         $this->assertEmpty($collector->getUser());
-    }    #[DataProvider('provideRoles')]
+    }
+
+    /**
+     * @dataProvider provideRoles
+     */
+    #[DataProvider('provideRoles')]
     public function testCollectAuthenticationTokenAndRoles(array $roles, array $normalizedRoles, array $inheritedRoles)
     {
         $tokenStorage = new TokenStorage();

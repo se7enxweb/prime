@@ -67,6 +67,9 @@ class PropertyMetadata extends MemberMetadata
         }
 
         $member = new \ReflectionProperty($objectOrClassName, $this->getName());
+        if (\PHP_VERSION_ID < 80100) {
+            $member->setAccessible(true);
+        }
 
         return $member;
     }

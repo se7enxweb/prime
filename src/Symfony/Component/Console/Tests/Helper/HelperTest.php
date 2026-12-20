@@ -44,12 +44,13 @@ class HelperTest extends TestCase
         );
     }
 
-    #[DataProvider('formatTimeProvider')]
     /**
      *
      * @param int    $secs
      * @param string $expectedFormat
+     * @dataProvider formatTimeProvider
      */
+    #[DataProvider('formatTimeProvider')]
     public function testFormatTime($secs, $expectedFormat)
     {
         $this->assertEquals($expectedFormat, Helper::formatTime($secs));

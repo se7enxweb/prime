@@ -57,8 +57,10 @@ abstract class AbstractMigrateCommand extends Command
      * Adds the --dir option to the command definition.
      *
      * Returns $this so callers can continue the fluent configure() chain.
+     *
+     * @return $this
      */
-    protected function addDirOption(): static
+    protected function addDirOption()
     {
         $this->addOption(
             self::OPT_DIR,

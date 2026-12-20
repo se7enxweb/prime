@@ -18,7 +18,11 @@ use Symfony\Component\Process\ProcessUtils;
 
 class ProcessUtilsTest extends TestCase
 {
-    #[DataProvider('dataArguments')]    public function testEscapeArgument($result, $argument)
+    /**
+     * @dataProvider dataArguments
+     */
+    #[DataProvider('dataArguments')]
+    public function testEscapeArgument($result, $argument)
     {
         $this->assertSame($result, ProcessUtils::escapeArgument($argument));
     }

@@ -47,7 +47,11 @@ class ButtonTest extends TestCase
         $button->setParent($this->getFormBuilder('form')->getForm());
     }
 
-    #[DataProvider('getDisabledStates')]    public function testDisabledIfParentIsDisabled($parentDisabled, $buttonDisabled, $result)
+    /**
+     * @dataProvider getDisabledStates
+     */
+    #[DataProvider('getDisabledStates')]
+    public function testDisabledIfParentIsDisabled($parentDisabled, $buttonDisabled, $result)
     {
         $form = $this->getFormBuilder('form')
             ->setDisabled($parentDisabled)

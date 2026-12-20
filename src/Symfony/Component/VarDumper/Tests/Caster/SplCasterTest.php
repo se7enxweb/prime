@@ -61,7 +61,12 @@ SplFileInfo {
 EOTXT
             ),
         );
-    }    #[DataProvider('getCastFileInfoTests')]
+    }
+
+    /**
+     * @dataProvider getCastFileInfoTests
+     */
+    #[DataProvider('getCastFileInfoTests')]
     public function testCastFileInfo($file, $dump)
     {
         $this->assertDumpMatchesFormat($dump, new \SplFileInfo($file));
@@ -116,7 +121,11 @@ EOTXT;
         $this->assertDumpMatchesFormat($dump, $var);
     }
 
-    #[DataProvider('provideCastSplDoublyLinkedList')]    public function testCastSplDoublyLinkedList($modeValue, $modeDump)
+    /**
+     * @dataProvider provideCastSplDoublyLinkedList
+     */
+    #[DataProvider('provideCastSplDoublyLinkedList')]
+    public function testCastSplDoublyLinkedList($modeValue, $modeDump)
     {
         $var = new \SplDoublyLinkedList();
         $var->setIteratorMode($modeValue);

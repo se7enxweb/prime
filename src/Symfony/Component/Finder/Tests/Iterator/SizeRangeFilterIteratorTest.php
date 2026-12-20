@@ -18,7 +18,11 @@ use Symfony\Component\Finder\Iterator\SizeRangeFilterIterator;
 
 class SizeRangeFilterIteratorTest extends RealIteratorTestCase
 {
-    #[DataProvider('getAcceptData')]    public function testAccept($size, $expected)
+    /**
+     * @dataProvider getAcceptData
+     */
+    #[DataProvider('getAcceptData')]
+    public function testAccept($size, $expected)
     {
         $inner = new InnerSizeIterator(self::$files);
 

@@ -43,7 +43,11 @@ class LuhnValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getValidNumbers')]    public function testValidNumbers($number)
+    /**
+     * @dataProvider getValidNumbers
+     */
+    #[DataProvider('getValidNumbers')]
+    public function testValidNumbers($number)
     {
         $this->validator->validate($number, new Luhn());
 
@@ -74,7 +78,11 @@ class LuhnValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidNumbers')]    public function testInvalidNumbers($number, $code)
+    /**
+     * @dataProvider getInvalidNumbers
+     */
+    #[DataProvider('getInvalidNumbers')]
+    public function testInvalidNumbers($number, $code)
     {
         $constraint = new Luhn(array(
             'message' => 'myMessage',
@@ -99,7 +107,11 @@ class LuhnValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidTypes')]    public function testInvalidTypes($number)
+    /**
+     * @dataProvider getInvalidTypes
+     */
+    #[DataProvider('getInvalidTypes')]
+    public function testInvalidTypes($number)
     {
         $this->expectException(\Symfony\Component\Validator\Exception\UnexpectedTypeException::class);
 

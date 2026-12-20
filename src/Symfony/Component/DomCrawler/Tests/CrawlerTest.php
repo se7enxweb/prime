@@ -86,7 +86,11 @@ class CrawlerTest extends TestCase
         $this->assertEquals('http://symfony.com/contact', $crawler->filterXPath('//a')->link()->getUri(), '->addHtmlContent() adds nodes from an HTML string');
     }
 
-    #[RequiresPhpExtension('mbstring')]    public function testAddHtmlContentCharset()
+    /**
+     * @requires extension mbstring
+     */
+    #[RequiresPhpExtension('mbstring')]
+    public function testAddHtmlContentCharset()
     {
         $crawler = new Crawler();
         $crawler->addHtmlContent('<html><div class="foo">Tiếng Việt</html>', 'UTF-8');
@@ -111,7 +115,11 @@ class CrawlerTest extends TestCase
         $this->assertEquals('Žťčýů', $crawler->filterXPath('//p')->text());
     }
 
-    #[RequiresPhpExtension('mbstring')]    public function testAddHtmlContentCharsetGbk()
+    /**
+     * @requires extension mbstring
+     */
+    #[RequiresPhpExtension('mbstring')]
+    public function testAddHtmlContentCharsetGbk()
     {
         $crawler = new Crawler();
         //gbk encode of <html><p>中文</p></html>
@@ -138,8 +146,14 @@ EOF
         , 'UTF-8');
 
         $errors = libxml_get_errors();
-        $this->assertCount(1, $errors);
-        $this->assertEquals("Tag nav invalid\n", $errors[0]->message);
+        if (\LIBXML_VERSION >= 21400) {
+            // libxml2 2.14 parses HTML with an HTML5 tokenizer and accepts
+            // unknown tags such as <nav> without reporting an error.
+            $this->assertCount(0, $errors);
+        } else {
+            $this->assertCount(1, $errors);
+            $this->assertEquals("Tag nav invalid\n", $errors[0]->message);
+        }
 
         libxml_clear_errors();
         libxml_use_internal_errors($internalErrors);
@@ -215,7 +229,11 @@ EOF
         $this->assertEquals('中文', $crawler->filterXPath('//span')->text(), '->addContent() guess wrong charset');
     }
 
-    #[RequiresPhpExtension('iconv')]    public function testAddContentNonUtf8()
+    /**
+     * @requires extension iconv
+     */
+    #[RequiresPhpExtension('iconv')]
+    public function testAddContentNonUtf8()
     {
         $crawler = new Crawler();
         $crawler->addContent(iconv('UTF-8', 'SJIS', '<html><head><meta charset="Shift_JIS"></head><body>日本語</body></html>'));
@@ -486,7 +504,12 @@ EOF
         $this->assertCount(0, $crawler->filterXPath('.'), '->filterXPath() returns an empty result if the XPath references the fake root node');
         $this->assertCount(0, $crawler->filterXPath('self::*'), '->filterXPath() returns an empty result if the XPath references the fake root node');
         $this->assertCount(0, $crawler->filterXPath('self::_root'), '->filterXPath() returns an empty result if the XPath references the fake root node');
-    }    #[Group('legacy')]
+    }
+
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
     public function testLegacyFilterXPathWithFakeRoot()
     {
         $crawler = $this->createTestCrawler();
@@ -970,7 +993,11 @@ HTML;
         }
     }
 
-    #[DataProvider('getBaseTagData')]    public function testBaseTag($baseValue, $linkValue, $expectedUri, $currentUri = null, $description = '')
+    /**
+     * @dataProvider getBaseTagData
+     */
+    #[DataProvider('getBaseTagData')]
+    public function testBaseTag($baseValue, $linkValue, $expectedUri, $currentUri = null, $description = '')
     {
         $crawler = new Crawler('<html><base href="'.$baseValue.'"><a href="'.$linkValue.'"></a></html>', $currentUri);
         $this->assertEquals($expectedUri, $crawler->filterXPath('//a')->link()->getUri(), $description);
@@ -987,7 +1014,11 @@ HTML;
         );
     }
 
-    #[DataProvider('getBaseTagWithFormData')]    public function testBaseTagWithForm($baseValue, $actionValue, $expectedUri, $currentUri = null, $description = '')
+    /**
+     * @dataProvider getBaseTagWithFormData
+     */
+    #[DataProvider('getBaseTagWithFormData')]
+    public function testBaseTagWithForm($baseValue, $actionValue, $expectedUri, $currentUri = null, $description = '')
     {
         $crawler = new Crawler('<html><base href="'.$baseValue.'"><form method="post" action="'.$actionValue.'"><button type="submit" name="submit"/></form></html>', $currentUri);
         $this->assertEquals($expectedUri, $crawler->filterXPath('//button')->form()->getUri(), $description);

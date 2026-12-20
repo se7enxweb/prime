@@ -18,11 +18,18 @@ use Symfony\Component\Config\FileLocator;
 
 class FileLocatorTest extends TestCase
 {
-    #[DataProvider('getIsAbsolutePathTests')]    public function testIsAbsolutePath($path)
+    /**
+     * @dataProvider getIsAbsolutePathTests
+     */
+    #[DataProvider('getIsAbsolutePathTests')]
+    public function testIsAbsolutePath($path)
     {
         $loader = new FileLocator(array());
         $r = new \ReflectionObject($loader);
         $m = $r->getMethod('isAbsolutePath');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $this->assertTrue($m->invoke($loader, $path), '->isAbsolutePath() returns true for an absolute path');
     }

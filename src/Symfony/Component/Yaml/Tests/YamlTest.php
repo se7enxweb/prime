@@ -26,7 +26,11 @@ class YamlTest extends TestCase
         $this->assertEquals($data, $parsed);
     }
 
-    #[Group('legacy')]    public function testLegacyParseFromFile()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyParseFromFile()
     {
         $filename = __DIR__.'/Fixtures/index.yml';
         $contents = file_get_contents($filename);

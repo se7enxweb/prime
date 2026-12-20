@@ -18,9 +18,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class AbstractVoterTest extends TestCase
 {
     /**
@@ -57,7 +58,11 @@ class AbstractVoterTest extends TestCase
         );
     }
 
-    #[DataProvider('getTests')]    public function testVote(array $attributes, $expectedVote, $object, $message)
+    /**
+     * @dataProvider getTests
+     */
+    #[DataProvider('getTests')]
+    public function testVote(array $attributes, $expectedVote, $object, $message)
     {
         $voter = new Fixtures\MyVoter();
 
@@ -115,13 +120,14 @@ class AbstractVoterTest extends TestCase
         );
     }
 
-    #[DataProvider('getSupportsAttributeData')]
     /**
      *
      * @param bool   $expected
      * @param string $attribute
      * @param string $message
+     * @dataProvider getSupportsAttributeData
      */
+    #[DataProvider('getSupportsAttributeData')]
     public function testSupportsAttribute($expected, $attribute, $message)
     {
         $voter = new Fixtures\MyVoter();

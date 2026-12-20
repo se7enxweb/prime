@@ -65,6 +65,9 @@ class ExceptionListener implements EventSubscriberInterface
             }
 
             $prev = new \ReflectionProperty('Exception', 'previous');
+            if (\PHP_VERSION_ID < 80100) {
+                $prev->setAccessible(true);
+            }
             $prev->setValue($wrapper, $exception);
 
             throw $e;

@@ -20,12 +20,14 @@ use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Csrf\TokenStorage\NativeSessionTokenStorage;
 
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
 /**
  * @author Bernhard Schussek <bschussek@gmail.com>
  *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState(false)]
 class NativeSessionTokenStorageTest extends TestCase
 {
     const SESSION_NAMESPACE = 'foobar';
@@ -49,9 +51,10 @@ class NativeSessionTokenStorageTest extends TestCase
         $this->assertSame(array(self::SESSION_NAMESPACE => array('token_id' => 'TOKEN')), $_SESSION);
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testStoreTokenInClosedSessionWithExistingSessionId()
     {
         session_id('foobar');
@@ -73,7 +76,11 @@ class NativeSessionTokenStorageTest extends TestCase
         $this->assertSame(array(self::SESSION_NAMESPACE => array('token_id' => 'TOKEN')), $_SESSION);
     }
 
-    #[Depends('testStoreTokenInClosedSession')]    public function testCheckToken()
+    /**
+     * @depends testStoreTokenInClosedSession
+     */
+    #[Depends('testStoreTokenInClosedSession')]
+    public function testCheckToken()
     {
         $this->assertFalse($this->storage->hasToken('token_id'));
 
@@ -82,7 +89,11 @@ class NativeSessionTokenStorageTest extends TestCase
         $this->assertTrue($this->storage->hasToken('token_id'));
     }
 
-    #[Depends('testStoreTokenInClosedSession')]    public function testGetExistingToken()
+    /**
+     * @depends testStoreTokenInClosedSession
+     */
+    #[Depends('testStoreTokenInClosedSession')]
+    public function testGetExistingToken()
     {
         $this->storage->setToken('token_id', 'TOKEN');
 
@@ -98,13 +109,21 @@ class NativeSessionTokenStorageTest extends TestCase
         $this->storage->getToken('token_id');
     }
 
-    #[Depends('testCheckToken')]    public function testRemoveNonExistingToken()
+    /**
+     * @depends testCheckToken
+     */
+    #[Depends('testCheckToken')]
+    public function testRemoveNonExistingToken()
     {
         $this->assertNull($this->storage->removeToken('token_id'));
         $this->assertFalse($this->storage->hasToken('token_id'));
     }
 
-    #[Depends('testCheckToken')]    public function testRemoveExistingToken()
+    /**
+     * @depends testCheckToken
+     */
+    #[Depends('testCheckToken')]
+    public function testRemoveExistingToken()
     {
         $this->storage->setToken('token_id', 'TOKEN');
 

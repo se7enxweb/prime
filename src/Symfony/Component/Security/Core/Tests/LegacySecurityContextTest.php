@@ -20,9 +20,10 @@ use Symfony\Component\Security\Core\Security;
 use Symfony\Component\Security\Core\SecurityContext;
 use Symfony\Component\Security\Core\SecurityContextInterface;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacySecurityContextTest extends TestCase
 {
     private $tokenStorage;
@@ -60,7 +61,11 @@ class LegacySecurityContextTest extends TestCase
         $this->securityContext->setToken($token);
     }
 
-    #[DataProvider('isGrantedDelegationProvider')]    public function testIsGrantedDelegation($attributes, $object, $return)
+    /**
+     * @dataProvider isGrantedDelegationProvider
+     */
+    #[DataProvider('isGrantedDelegationProvider')]
+    public function testIsGrantedDelegation($attributes, $object, $return)
     {
         $this->authorizationChecker
             ->expects($this->once())
@@ -93,7 +98,11 @@ class LegacySecurityContextTest extends TestCase
         $this->assertInstanceOf('Symfony\Component\Security\Core\SecurityContext', new SecurityContext($authenticationManager, $accessDecisionManager));
     }
 
-    #[DataProvider('oldConstructorSignatureFailuresProvider')]    public function testOldConstructorSignatureFailures($first, $second)
+    /**
+     * @dataProvider oldConstructorSignatureFailuresProvider
+     */
+    #[DataProvider('oldConstructorSignatureFailuresProvider')]
+    public function testOldConstructorSignatureFailures($first, $second)
     {
         $this->expectException(\BadMethodCallException::class);
 

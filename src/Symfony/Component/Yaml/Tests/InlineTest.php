@@ -19,19 +19,33 @@ use Symfony\Component\Yaml\Inline;
 
 class InlineTest extends TestCase
 {
-    #[DataProvider('getTestsForParse')]    public function testParse($yaml, $value)
+    use \Symfony\Bridge\PhpUnit\ExpectUserDeprecationMessageTrait;
+
+    /**
+     * @dataProvider getTestsForParse
+     */
+    #[DataProvider('getTestsForParse')]
+    public function testParse($yaml, $value)
     {
         $this->assertSame($value, Inline::parse($yaml), sprintf('::parse() converts an inline YAML to a PHP structure (%s)', $yaml));
     }
 
-    #[DataProvider('getTestsForParseWithMapObjects')]    public function testParseWithMapObjects($yaml, $value)
+    /**
+     * @dataProvider getTestsForParseWithMapObjects
+     */
+    #[DataProvider('getTestsForParseWithMapObjects')]
+    public function testParseWithMapObjects($yaml, $value)
     {
         $actual = Inline::parse($yaml, false, false, true);
 
         $this->assertSame(serialize($value), serialize($actual));
     }
 
-    #[DataProvider('getTestsForDump')]    public function testDump($yaml, $value)
+    /**
+     * @dataProvider getTestsForDump
+     */
+    #[DataProvider('getTestsForDump')]
+    public function testDump($yaml, $value)
     {
         $this->assertEquals($yaml, Inline::dump($value), sprintf('::dump() converts a PHP structure to an inline YAML (%s)', $yaml));
 
@@ -67,10 +81,11 @@ class InlineTest extends TestCase
         $this->assertSame($value, Inline::parse(Inline::dump($value)));
     }
 
-    #[Group('legacy')]
     /**
      * throws \Symfony\Component\Yaml\Exception\ParseException in 3.0
+     * @group legacy
      */
+    #[Group('legacy')]
     public function testParseScalarWithNonEscapedBlackslashShouldThrowException()
     {
         $this->assertSame('Foo\Var', Inline::parse('"Foo\Var"'));
@@ -141,7 +156,11 @@ class InlineTest extends TestCase
         $this->assertSame($expect, Inline::parseScalar($value));
     }
 
-    #[DataProvider('getDataForParseReferences')]    public function testParseReferences($yaml, $expected)
+    /**
+     * @dataProvider getDataForParseReferences
+     */
+    #[DataProvider('getDataForParseReferences')]
+    public function testParseReferences($yaml, $expected)
     {
         $this->assertSame($expected, Inline::parse($yaml, false, false, false, array('var' => 'var-value')));
     }
@@ -190,30 +209,46 @@ class InlineTest extends TestCase
         Inline::parse('{ foo: * #foo }');
     }
 
-    #[Group('legacy')]    public function testParseUnquotedScalarStartingWithReservedAtIndicator()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testParseUnquotedScalarStartingWithReservedAtIndicator()
     {
-        $this->expectUserDeprecationMessage('Not quoting the scalar "@foo " starting with "@" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Not quoting the scalar "@foo " starting with "@" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         Inline::parse('{ foo: @foo }');
     }
 
-    #[Group('legacy')]    public function testParseUnquotedScalarStartingWithReservedBacktickIndicator()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testParseUnquotedScalarStartingWithReservedBacktickIndicator()
     {
-        $this->expectUserDeprecationMessage('Not quoting the scalar "`foo " starting with "`" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Not quoting the scalar "`foo " starting with "`" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         Inline::parse('{ foo: `foo }');
     }
 
-    #[Group('legacy')]    public function testParseUnquotedScalarStartingWithLiteralStyleIndicator()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testParseUnquotedScalarStartingWithLiteralStyleIndicator()
     {
-        $this->expectUserDeprecationMessage('Not quoting the scalar "|foo " starting with "|" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Not quoting the scalar "|foo " starting with "|" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         Inline::parse('{ foo: |foo }');
     }
 
-    #[Group('legacy')]    public function testParseUnquotedScalarStartingWithFoldedStyleIndicator()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testParseUnquotedScalarStartingWithFoldedStyleIndicator()
     {
-        $this->expectUserDeprecationMessage('Not quoting the scalar ">foo " starting with ">" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Not quoting the scalar ">foo " starting with ">" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         Inline::parse('{ foo: >foo }');
     }
@@ -223,7 +258,11 @@ class InlineTest extends TestCase
         return array(array('|'), array('>'));
     }
 
-    #[DataProvider('getDataForIsHash')]    public function testIsHash($array, $expected)
+    /**
+     * @dataProvider getDataForIsHash
+     */
+    #[DataProvider('getDataForIsHash')]
+    public function testIsHash($array, $expected)
     {
         $this->assertSame($expected, Inline::isHash($array));
     }

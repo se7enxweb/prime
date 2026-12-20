@@ -77,7 +77,11 @@ abstract class CountValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getThreeOrLessElements')]    public function testValidValuesMax($value)
+    /**
+     * @dataProvider getThreeOrLessElements
+     */
+    #[DataProvider('getThreeOrLessElements')]
+    public function testValidValuesMax($value)
     {
         $constraint = new Count(array('max' => 3));
         $this->validator->validate($value, $constraint);
@@ -85,7 +89,11 @@ abstract class CountValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getFiveOrMoreElements')]    public function testValidValuesMin($value)
+    /**
+     * @dataProvider getFiveOrMoreElements
+     */
+    #[DataProvider('getFiveOrMoreElements')]
+    public function testValidValuesMin($value)
     {
         $constraint = new Count(array('min' => 5));
         $this->validator->validate($value, $constraint);
@@ -93,7 +101,11 @@ abstract class CountValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getFourElements')]    public function testValidValuesExact($value)
+    /**
+     * @dataProvider getFourElements
+     */
+    #[DataProvider('getFourElements')]
+    public function testValidValuesExact($value)
     {
         $constraint = new Count(4);
         $this->validator->validate($value, $constraint);
@@ -101,7 +113,11 @@ abstract class CountValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getFiveOrMoreElements')]    public function testTooManyValues($value)
+    /**
+     * @dataProvider getFiveOrMoreElements
+     */
+    #[DataProvider('getFiveOrMoreElements')]
+    public function testTooManyValues($value)
     {
         $constraint = new Count(array(
             'max' => 4,
@@ -119,7 +135,11 @@ abstract class CountValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getThreeOrLessElements')]    public function testTooFewValues($value)
+    /**
+     * @dataProvider getThreeOrLessElements
+     */
+    #[DataProvider('getThreeOrLessElements')]
+    public function testTooFewValues($value)
     {
         $constraint = new Count(array(
             'min' => 4,
@@ -137,7 +157,11 @@ abstract class CountValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getFiveOrMoreElements')]    public function testTooManyValuesExact($value)
+    /**
+     * @dataProvider getFiveOrMoreElements
+     */
+    #[DataProvider('getFiveOrMoreElements')]
+    public function testTooManyValuesExact($value)
     {
         $constraint = new Count(array(
             'min' => 4,
@@ -156,7 +180,11 @@ abstract class CountValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getThreeOrLessElements')]    public function testTooFewValuesExact($value)
+    /**
+     * @dataProvider getThreeOrLessElements
+     */
+    #[DataProvider('getThreeOrLessElements')]
+    public function testTooFewValuesExact($value)
     {
         $constraint = new Count(array(
             'min' => 4,

@@ -102,7 +102,11 @@ class FormFactoryTest extends TestCase
 $this->assertSame($this->builder, $this->factory->createNamedBuilder('name', 'type', null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateNamedBuilderWithTypeInstance()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateNamedBuilderWithTypeInstance()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -130,7 +134,11 @@ $this->assertSame($this->builder, $this->factory->createNamedBuilder('name', 'ty
 $this->assertSame($this->builder, $this->factory->createNamedBuilder('name', $type, null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateNamedBuilderWithTypeInstanceWithParentType()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateNamedBuilderWithTypeInstanceWithParentType()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -164,7 +172,11 @@ $this->assertSame($this->builder, $this->factory->createNamedBuilder('name', $ty
 $this->assertSame($this->builder, $this->factory->createNamedBuilder('name', $type, null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateNamedBuilderWithTypeInstanceWithParentTypeInstance()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateNamedBuilderWithTypeInstanceWithParentTypeInstance()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -197,7 +209,11 @@ $this->assertSame($this->builder, $this->factory->createNamedBuilder('name', $ty
 $this->assertSame($this->builder, $this->factory->createNamedBuilder('name', $type, null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateNamedBuilderWithResolvedTypeInstance()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateNamedBuilderWithResolvedTypeInstance()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -333,7 +349,11 @@ $this->assertSame($this->builder, $this->factory->createNamedBuilder('name', 'ty
 $this->assertSame('FORM', $this->factory->create('TYPE', null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateUsesTypeNameIfTypeGivenAsString()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateUsesTypeNameIfTypeGivenAsString()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -364,7 +384,11 @@ $this->assertSame('FORM', $this->factory->create('TYPE', null, $options));
 $this->assertSame('FORM', $this->factory->create('TYPE', null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateStripsNamespaceOffTypeName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateStripsNamespaceOffTypeName()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -395,7 +419,11 @@ $this->assertSame('FORM', $this->factory->create('TYPE', null, $options));
 $this->assertSame('FORM', $this->factory->create('Vendor\Name\Space\UserForm', null, $options));
     }
 
-    #[Group('legacy')]    public function testLegacyCreateStripsNamespaceOffTypeNameAccessByFQCN()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCreateStripsNamespaceOffTypeNameAccessByFQCN()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -426,7 +454,11 @@ $this->assertSame('FORM', $this->factory->create('Vendor\Name\Space\UserForm', n
 $this->assertSame('FORM', $this->factory->create('userform', null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateStripsTypeSuffixOffTypeName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateStripsTypeSuffixOffTypeName()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -457,7 +489,11 @@ $this->assertSame('FORM', $this->factory->create('userform', null, $options));
 $this->assertSame('FORM', $this->factory->create('Vendor\Name\Space\UserType', null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateDoesNotStripTypeSuffixIfResultEmpty()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateDoesNotStripTypeSuffixIfResultEmpty()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -488,7 +524,11 @@ $this->assertSame('FORM', $this->factory->create('Vendor\Name\Space\UserType', n
 $this->assertSame('FORM', $this->factory->create('Vendor\Name\Space\Type', null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateConvertsTypeToUnderscoreSyntax()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateConvertsTypeToUnderscoreSyntax()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');
@@ -519,7 +559,11 @@ $this->assertSame('FORM', $this->factory->create('Vendor\Name\Space\Type', null,
 $this->assertSame('FORM', $this->factory->create('Vendor\Name\Space\MyProfileHTMLType', null, $options));
     }
 
-    #[Group('legacy')]    public function testCreateUsesTypeNameIfTypeGivenAsObject()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateUsesTypeNameIfTypeGivenAsObject()
     {
         $options = array('a' => '1', 'b' => '2');
         $resolvedOptions = array('a' => '2', 'b' => '3');

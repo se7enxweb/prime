@@ -22,7 +22,11 @@ use Symfony\Component\VarDumper\Cloner\Stub;
  */
 class PdoCasterTest extends TestCase
 {
-    #[RequiresPhpExtension('pdo_sqlite')]    public function testCastPdo()
+    /**
+     * @requires extension pdo_sqlite
+     */
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testCastPdo()
     {
         $pdo = new \PDO('sqlite::memory:');
         $pdo->setAttribute(\PDO::ATTR_STATEMENT_CLASS, array('PDOStatement', array($pdo)));
@@ -51,6 +55,11 @@ class PdoCasterTest extends TestCase
                 'DEFAULT_FETCH_MODE' => $attr['DEFAULT_FETCH_MODE'],
             ),
         );
+        // Some pdo_sqlite builds cannot read ATTR_STRINGIFY_FETCHES (PHP 7.4
+        // and 8.1 on CI); the caster leaves out what the driver cannot report.
+        if (!\array_key_exists('STRINGIFY_FETCHES', $attr)) {
+            unset($xCast["\0~\0attributes"]['STRINGIFY_FETCHES']);
+        }
         unset($cast["\0~\0attributes"]['STATEMENT_CLASS'][1]);
 
         $this->assertSame($xCast, $cast);

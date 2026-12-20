@@ -18,7 +18,11 @@ use Symfony\Component\Finder\Iterator\DateRangeFilterIterator;
 
 class DateRangeFilterIteratorTest extends RealIteratorTestCase
 {
-    #[DataProvider('getAcceptData')]    public function testAccept($size, $expected)
+    /**
+     * @dataProvider getAcceptData
+     */
+    #[DataProvider('getAcceptData')]
+    public function testAccept($size, $expected)
     {
         $files = self::$files;
         $files[] = self::toAbsolute('doesnotexist');

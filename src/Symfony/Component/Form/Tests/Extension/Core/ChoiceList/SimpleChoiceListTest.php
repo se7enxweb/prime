@@ -18,9 +18,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Form\Extension\Core\ChoiceList\SimpleChoiceList;
 use Symfony\Component\Form\Extension\Core\View\ChoiceView;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class SimpleChoiceListTest extends AbstractChoiceListTest
 {
     public function testInitArray()
@@ -48,7 +49,11 @@ class SimpleChoiceListTest extends AbstractChoiceListTest
         ), $this->list->getRemainingViews());
     }
 
-    #[DataProvider('dirtyValuesProvider')]    public function testGetValuesForChoicesDealsWithDirtyValues($choice, $value)
+    /**
+     * @dataProvider dirtyValuesProvider
+     */
+    #[DataProvider('dirtyValuesProvider')]
+    public function testGetValuesForChoicesDealsWithDirtyValues($choice, $value)
     {
         $choices = array(
             '0' => 'Zero',

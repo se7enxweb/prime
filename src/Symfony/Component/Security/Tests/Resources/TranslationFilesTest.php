@@ -17,7 +17,11 @@ use PHPUnit\Framework\TestCase;
 
 class TranslationFilesTest extends TestCase
 {
-    #[DataProvider('provideTranslationFiles')]    public function testTranslationFileIsValid($filePath)
+    /**
+     * @dataProvider provideTranslationFiles
+     */
+    #[DataProvider('provideTranslationFiles')]
+    public function testTranslationFileIsValid($filePath)
     {
         $doc = new \DOMDocument();
             $this->assertTrue($doc->load($filePath), sprintf('"%s" is not a valid XML file.', $filePath));

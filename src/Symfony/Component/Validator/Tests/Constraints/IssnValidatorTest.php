@@ -123,7 +123,11 @@ class IssnValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), $constraint);
     }
 
-    #[DataProvider('getValidLowerCasedIssn')]    public function testCaseSensitiveIssns($issn)
+    /**
+     * @dataProvider getValidLowerCasedIssn
+     */
+    #[DataProvider('getValidLowerCasedIssn')]
+    public function testCaseSensitiveIssns($issn)
     {
         $constraint = new Issn(array(
             'caseSensitive' => true,
@@ -138,7 +142,11 @@ class IssnValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getValidNonHyphenatedIssn')]    public function testRequireHyphenIssns($issn)
+    /**
+     * @dataProvider getValidNonHyphenatedIssn
+     */
+    #[DataProvider('getValidNonHyphenatedIssn')]
+    public function testRequireHyphenIssns($issn)
     {
         $constraint = new Issn(array(
             'requireHyphen' => true,
@@ -153,7 +161,11 @@ class IssnValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getValidIssn')]    public function testValidIssn($issn)
+    /**
+     * @dataProvider getValidIssn
+     */
+    #[DataProvider('getValidIssn')]
+    public function testValidIssn($issn)
     {
         $constraint = new Issn();
 
@@ -162,7 +174,11 @@ class IssnValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getInvalidIssn')]    public function testInvalidIssn($issn, $code)
+    /**
+     * @dataProvider getInvalidIssn
+     */
+    #[DataProvider('getInvalidIssn')]
+    public function testInvalidIssn($issn, $code)
     {
         $constraint = new Issn(array(
             'message' => 'myMessage',

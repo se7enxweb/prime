@@ -182,7 +182,11 @@ class BundleEntryReaderTest extends TestCase
         );
     }
 
-    #[DataProvider('provideMergeableValues')]    public function testMergeDataWithFallbackData($childData, $parentData, $result)
+    /**
+     * @dataProvider provideMergeableValues
+     */
+    #[DataProvider('provideMergeableValues')]
+    public function testMergeDataWithFallbackData($childData, $parentData, $result)
     {
         if (null === $childData || \is_array($childData)) {
             $map = array('en' => $childData, 'root' => $parentData);
@@ -201,7 +205,11 @@ class BundleEntryReaderTest extends TestCase
         $this->assertSame($result, $this->reader->readEntry(self::RES_DIR, 'en', array(), true));
     }
 
-    #[DataProvider('provideMergeableValues')]    public function testDontMergeDataIfFallbackDisabled($childData, $parentData, $result)
+    /**
+     * @dataProvider provideMergeableValues
+     */
+    #[DataProvider('provideMergeableValues')]
+    public function testDontMergeDataIfFallbackDisabled($childData, $parentData, $result)
     {
         $this->readerImpl->expects($this->once())
             ->method('read')
@@ -211,7 +219,11 @@ class BundleEntryReaderTest extends TestCase
         $this->assertSame($childData, $this->reader->readEntry(self::RES_DIR, 'en_GB', array(), false));
     }
 
-    #[DataProvider('provideMergeableValues')]    public function testMergeExistingEntryWithExistingFallbackEntry($childData, $parentData, $result)
+    /**
+     * @dataProvider provideMergeableValues
+     */
+    #[DataProvider('provideMergeableValues')]
+    public function testMergeExistingEntryWithExistingFallbackEntry($childData, $parentData, $result)
     {
         if (null === $childData || \is_array($childData)) {
             $map = array('en' => array('Foo' => array('Bar' => $childData)), 'root' => array('Foo' => array('Bar' => $parentData)));
@@ -230,7 +242,11 @@ class BundleEntryReaderTest extends TestCase
         $this->assertSame($result, $this->reader->readEntry(self::RES_DIR, 'en', array('Foo', 'Bar'), true));
     }
 
-    #[DataProvider('provideMergeableValues')]    public function testMergeNonExistingEntryWithExistingFallbackEntry($childData, $parentData, $result)
+    /**
+     * @dataProvider provideMergeableValues
+     */
+    #[DataProvider('provideMergeableValues')]
+    public function testMergeNonExistingEntryWithExistingFallbackEntry($childData, $parentData, $result)
     {
         $map = array('en_GB' => array('Foo' => 'Baz'), 'en' => array('Foo' => array('Bar' => $parentData)));
         $this->readerImpl->expects($this->any())
@@ -242,7 +258,11 @@ class BundleEntryReaderTest extends TestCase
         $this->assertSame($parentData, $this->reader->readEntry(self::RES_DIR, 'en_GB', array('Foo', 'Bar'), true));
     }
 
-    #[DataProvider('provideMergeableValues')]    public function testMergeExistingEntryWithNonExistingFallbackEntry($childData, $parentData, $result)
+    /**
+     * @dataProvider provideMergeableValues
+     */
+    #[DataProvider('provideMergeableValues')]
+    public function testMergeExistingEntryWithNonExistingFallbackEntry($childData, $parentData, $result)
     {
         if (null === $childData || \is_array($childData)) {
             $map = array('en_GB' => array('Foo' => array('Bar' => $childData)), 'en' => array('Foo' => 'Bar'));
@@ -277,7 +297,11 @@ class BundleEntryReaderTest extends TestCase
         $this->reader->readEntry(self::RES_DIR, 'en_GB', array('Foo', 'Bar'), true);
     }
 
-    #[DataProvider('provideMergeableValues')]    public function testMergeTraversables($childData, $parentData, $result)
+    /**
+     * @dataProvider provideMergeableValues
+     */
+    #[DataProvider('provideMergeableValues')]
+    public function testMergeTraversables($childData, $parentData, $result)
     {
         $parentData = \is_array($parentData) ? new \ArrayObject($parentData) : $parentData;
         $childData = \is_array($childData) ? new \ArrayObject($childData) : $childData;
@@ -299,7 +323,11 @@ class BundleEntryReaderTest extends TestCase
         $this->assertSame($result, $this->reader->readEntry(self::RES_DIR, 'en_GB', array('Foo', 'Bar'), true));
     }
 
-    #[DataProvider('provideMergeableValues')]    public function testFollowLocaleAliases($childData, $parentData, $result)
+    /**
+     * @dataProvider provideMergeableValues
+     */
+    #[DataProvider('provideMergeableValues')]
+    public function testFollowLocaleAliases($childData, $parentData, $result)
     {
         $this->reader->setLocaleAliases(array('mo' => 'ro_MD'));
 

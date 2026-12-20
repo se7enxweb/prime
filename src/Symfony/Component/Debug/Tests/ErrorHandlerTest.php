@@ -106,7 +106,7 @@ class ErrorHandlerTest extends TestCase
             restore_error_handler();
             restore_exception_handler();
 
-            $this->assertEquals(E_WARNING, $exception->getSeverity());
+            $this->assertEquals(\PHP_VERSION_ID >= 80000 ? E_WARNING : E_NOTICE, $exception->getSeverity());
             $this->assertEquals(__FILE__, $exception->getFile());
             $this->assertMatchesRegularExpression('/^(Notice|Warning): Undefined variable[: $]+(foo|bar)/', $exception->getMessage());
             if (\PHP_VERSION_ID < 70200) {
@@ -287,8 +287,8 @@ class ErrorHandlerTest extends TestCase
             ;
 
             $handler = ErrorHandler::register();
-            $handler->setDefaultLogger($logger, E_WARNING);
-            $handler->screamAt(E_WARNING);
+            $handler->setDefaultLogger($logger, \PHP_VERSION_ID >= 80000 ? E_WARNING : E_NOTICE);
+            $handler->screamAt(\PHP_VERSION_ID >= 80000 ? E_WARNING : E_NOTICE);
             unset($undefVar);
             @$undefVar++;
 
@@ -304,8 +304,8 @@ class ErrorHandlerTest extends TestCase
 
     public function testHandleUserError()
     {
-        if (\PHP_VERSION_ID >= 80000) {
-            $this->markTestSkipped('PHP 8 no longer passes local variable context to error handlers');
+        if (\PHP_VERSION_ID >= 70400) {
+            $this->markTestSkipped('PHP 7.4+ lets __toString() throw, so the user_error() workaround this covers does not apply');
         }
         try {
             $handler = ErrorHandler::register();
@@ -355,9 +355,10 @@ class ErrorHandlerTest extends TestCase
         @$handler->handleError(E_USER_DEPRECATED, 'Foo deprecation', __FILE__, __LINE__, array());
     }
 
-    #[Group('no-hhvm')]
     /**
+     * @group no-hhvm
      */
+    #[Group('no-hhvm')]
     public function testHandleException()
     {
         try {
@@ -490,9 +491,10 @@ class ErrorHandlerTest extends TestCase
         $handler->setLoggers(array(E_DEPRECATED => array($mockLogger, LogLevel::WARNING)));
     }
 
-    #[Group('no-hhvm')]
     /**
+     * @group no-hhvm
      */
+    #[Group('no-hhvm')]
     public function testHandleFatalError()
     {
         try {
@@ -534,9 +536,10 @@ class ErrorHandlerTest extends TestCase
         }
     }
 
-    #[RequiresPhp('7')]
     /**
+     * @requires PHP 7
      */
+    #[RequiresPhp('7')]
     public function testHandleErrorException()
     {
         $exception = new \Error("Class 'Foo' not found");
@@ -552,17 +555,17 @@ class ErrorHandlerTest extends TestCase
         $this->assertStringStartsWith("Attempted to load class \"Foo\" from the global namespace.\nDid you forget a \"use\" statement", $args[0]->getMessage());
     }
 
-    #[Group('no-hhvm')]
     /**
+     * @group no-hhvm
      */
+    #[Group('no-hhvm')]
     public function testHandleFatalErrorOnHHVM()
     {
-        if (\PHP_VERSION_ID >= 80500) {
-            $this->markTestSkipped('Skipped on PHP 8.5+: this HHVM emulation test can hang while probing exception handlers.');
-        }
-
         try {
             $handler = ErrorHandler::register();
+            // The handler logs the error_reporting() level in force; the
+            // runner does not always leave it at -1.
+            $level = error_reporting();
 
             $logger = $this->getMockBuilder('Psr\Log\LoggerInterface')->getMock();
             $logger
@@ -575,7 +578,7 @@ class ErrorHandlerTest extends TestCase
                         'type' => 1,
                         'file' => 'bar',
                         'line' => 123,
-                        'level' => -1,
+                        'level' => $level,
                         'stack' => array(456),
                     ))
                 )
@@ -605,7 +608,11 @@ class ErrorHandlerTest extends TestCase
         }
     }
 
-    #[Group('legacy')]    public function testLegacyInterface()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyInterface()
     {
         error_reporting(E_ALL);
         try {
@@ -630,7 +637,7 @@ class ErrorHandlerTest extends TestCase
                 ->willReturnCallback($logArgCheck)
             ;
 
-            $handler = ErrorHandler::register(E_WARNING);
+            $handler = ErrorHandler::register(\PHP_VERSION_ID >= 80000 ? E_WARNING : E_NOTICE);
             @$handler->setLogger($logger, 'scream');
             unset($undefVar);
             @$undefVar++;
@@ -645,9 +652,10 @@ class ErrorHandlerTest extends TestCase
         }
     }
 
-    #[Group('no-hhvm')]
     /**
+     * @group no-hhvm
      */
+    #[Group('no-hhvm')]
     public function testCustomExceptionHandler()
     {
         $this->expectException(\Exception::class);

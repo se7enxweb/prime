@@ -16,12 +16,15 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Stopwatch\StopwatchEvent;
 
-#[Group('time-sensitive')]
 /**
  * StopwatchEventTest.
  *
  * @author Fabien Potencier <fabien@symfony.com>
  * */
+/**
+ * @group time-sensitive
+ */
+#[Group('time-sensitive')]
 class StopwatchEventTest extends TestCase
 {
     const DELTA = 37;

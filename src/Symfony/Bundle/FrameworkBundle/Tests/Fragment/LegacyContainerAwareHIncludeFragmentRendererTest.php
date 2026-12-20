@@ -17,9 +17,10 @@ use Symfony\Bundle\FrameworkBundle\Fragment\ContainerAwareHIncludeFragmentRender
 use Symfony\Bundle\FrameworkBundle\Tests\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyContainerAwareHIncludeFragmentRendererTest extends TestCase
 {
     public function testRender()

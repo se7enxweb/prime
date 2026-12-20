@@ -81,12 +81,20 @@ class AttributeBagTest extends TestCase
         $this->assertEquals('foo', $this->bag->getName());
     }
 
-    #[DataProvider('attributesProvider')]    public function testHas($key, $value, $exists)
+    /**
+     * @dataProvider attributesProvider
+     */
+    #[DataProvider('attributesProvider')]
+    public function testHas($key, $value, $exists)
     {
         $this->assertEquals($exists, $this->bag->has($key));
     }
 
-    #[DataProvider('attributesProvider')]    public function testGet($key, $value, $expected)
+    /**
+     * @dataProvider attributesProvider
+     */
+    #[DataProvider('attributesProvider')]
+    public function testGet($key, $value, $expected)
     {
         $this->assertEquals($value, $this->bag->get($key));
     }
@@ -97,7 +105,11 @@ class AttributeBagTest extends TestCase
         $this->assertEquals('default', $this->bag->get('user2.login', 'default'));
     }
 
-    #[DataProvider('attributesProvider')]    public function testSet($key, $value, $expected)
+    /**
+     * @dataProvider attributesProvider
+     */
+    #[DataProvider('attributesProvider')]
+    public function testSet($key, $value, $expected)
     {
         $this->bag->set($key, $value);
         $this->assertEquals($value, $this->bag->get($key));

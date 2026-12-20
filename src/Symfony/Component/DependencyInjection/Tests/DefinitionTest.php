@@ -130,7 +130,11 @@ class DefinitionTest extends TestCase
         $this->assertFalse($def->isShared(), '->isShared() returns false if the instance must not be shared');
     }
 
-    #[Group('legacy')]    public function testPrototypeScopedDefinitionAreNotShared()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testPrototypeScopedDefinitionAreNotShared()
     {
         $def = new Definition('stdClass');
         $def->setScope(ContainerInterface::SCOPE_PROTOTYPE);
@@ -139,7 +143,11 @@ class DefinitionTest extends TestCase
         $this->assertEquals(ContainerInterface::SCOPE_PROTOTYPE, $def->getScope());
     }
 
-    #[Group('legacy')]    public function testSetGetScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSetGetScope()
     {
         $def = new Definition('stdClass');
         $this->assertEquals('container', $def->getScope());
@@ -163,7 +171,11 @@ class DefinitionTest extends TestCase
         $this->assertTrue($def->isSynthetic(), '->isSynthetic() returns true if the service is synthetic.');
     }
 
-    #[Group('legacy')]    public function testLegacySetIsSynchronized()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySetIsSynchronized()
     {
         $def = new Definition('stdClass');
         $this->assertFalse($def->isSynchronized(), '->isSynchronized() returns false by default');
@@ -196,7 +208,11 @@ class DefinitionTest extends TestCase
         $this->assertSame('The "deprecated_service" service is deprecated. You should stop using it, as it will soon be removed.', $def->getDeprecationMessage('deprecated_service'), '->getDeprecationMessage() should return a formatted message template');
     }
 
-    #[DataProvider('invalidDeprecationMessageProvider')]    public function testSetDeprecatedWithInvalidDeprecationTemplate($message)
+    /**
+     * @dataProvider invalidDeprecationMessageProvider
+     */
+    #[DataProvider('invalidDeprecationMessageProvider')]
+    public function testSetDeprecatedWithInvalidDeprecationTemplate($message)
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\InvalidArgumentException::class);
 

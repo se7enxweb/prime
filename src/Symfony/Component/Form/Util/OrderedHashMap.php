@@ -109,7 +109,8 @@ class OrderedHashMap implements \ArrayAccess, \IteratorAggregate, \Countable
     /**
      * {@inheritdoc}
      */
-    public function offsetGet($key): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($key)
     {
         if (!isset($this->elements[$key])) {
             throw new \OutOfBoundsException('The offset "'.$key.'" does not exist.');

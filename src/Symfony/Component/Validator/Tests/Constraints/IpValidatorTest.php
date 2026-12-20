@@ -63,7 +63,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         ));
     }
 
-    #[DataProvider('getValidIpsV4')]    public function testValidIpsV4($ip)
+    /**
+     * @dataProvider getValidIpsV4
+     */
+    #[DataProvider('getValidIpsV4')]
+    public function testValidIpsV4($ip)
     {
         $this->validator->validate($ip, new Ip(array(
             'version' => Ip::V4,
@@ -86,7 +90,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getValidIpsV6')]    public function testValidIpsV6($ip)
+    /**
+     * @dataProvider getValidIpsV6
+     */
+    #[DataProvider('getValidIpsV6')]
+    public function testValidIpsV6($ip)
     {
         $this->validator->validate($ip, new Ip(array(
             'version' => Ip::V6,
@@ -120,7 +128,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getValidIpsAll')]    public function testValidIpsAll($ip)
+    /**
+     * @dataProvider getValidIpsAll
+     */
+    #[DataProvider('getValidIpsAll')]
+    public function testValidIpsAll($ip)
     {
         $this->validator->validate($ip, new Ip(array(
             'version' => Ip::ALL,
@@ -134,7 +146,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         return array_merge(self::getValidIpsV4(), self::getValidIpsV6());
     }
 
-    #[DataProvider('getInvalidIpsV4')]    public function testInvalidIpsV4($ip)
+    /**
+     * @dataProvider getInvalidIpsV4
+     */
+    #[DataProvider('getInvalidIpsV4')]
+    public function testInvalidIpsV4($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::V4,
@@ -164,7 +180,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidPrivateIpsV4')]    public function testInvalidPrivateIpsV4($ip)
+    /**
+     * @dataProvider getInvalidPrivateIpsV4
+     */
+    #[DataProvider('getInvalidPrivateIpsV4')]
+    public function testInvalidPrivateIpsV4($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::V4_NO_PRIV,
@@ -188,7 +208,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidReservedIpsV4')]    public function testInvalidReservedIpsV4($ip)
+    /**
+     * @dataProvider getInvalidReservedIpsV4
+     */
+    #[DataProvider('getInvalidReservedIpsV4')]
+    public function testInvalidReservedIpsV4($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::V4_NO_RES,
@@ -212,7 +236,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidPublicIpsV4')]    public function testInvalidPublicIpsV4($ip)
+    /**
+     * @dataProvider getInvalidPublicIpsV4
+     */
+    #[DataProvider('getInvalidPublicIpsV4')]
+    public function testInvalidPublicIpsV4($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::V4_ONLY_PUBLIC,
@@ -232,7 +260,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         return array_merge(self::getInvalidPrivateIpsV4(), self::getInvalidReservedIpsV4());
     }
 
-    #[DataProvider('getInvalidIpsV6')]    public function testInvalidIpsV6($ip)
+    /**
+     * @dataProvider getInvalidIpsV6
+     */
+    #[DataProvider('getInvalidIpsV6')]
+    public function testInvalidIpsV6($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::V6,
@@ -266,7 +298,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidPrivateIpsV6')]    public function testInvalidPrivateIpsV6($ip)
+    /**
+     * @dataProvider getInvalidPrivateIpsV6
+     */
+    #[DataProvider('getInvalidPrivateIpsV6')]
+    public function testInvalidPrivateIpsV6($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::V6_NO_PRIV,
@@ -290,7 +326,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidReservedIpsV6')]    public function testInvalidReservedIpsV6($ip)
+    /**
+     * @dataProvider getInvalidReservedIpsV6
+     */
+    #[DataProvider('getInvalidReservedIpsV6')]
+    public function testInvalidReservedIpsV6($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::V6_NO_RES,
@@ -313,7 +353,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         return self::getInvalidIpsV6();
     }
 
-    #[DataProvider('getInvalidPublicIpsV6')]    public function testInvalidPublicIpsV6($ip)
+    /**
+     * @dataProvider getInvalidPublicIpsV6
+     */
+    #[DataProvider('getInvalidPublicIpsV6')]
+    public function testInvalidPublicIpsV6($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::V6_ONLY_PUBLIC,
@@ -333,7 +377,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         return array_merge(self::getInvalidPrivateIpsV6(), self::getInvalidReservedIpsV6());
     }
 
-    #[DataProvider('getInvalidIpsAll')]    public function testInvalidIpsAll($ip)
+    /**
+     * @dataProvider getInvalidIpsAll
+     */
+    #[DataProvider('getInvalidIpsAll')]
+    public function testInvalidIpsAll($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::ALL,
@@ -353,7 +401,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         return array_merge(self::getInvalidIpsV4(), self::getInvalidIpsV6());
     }
 
-    #[DataProvider('getInvalidPrivateIpsAll')]    public function testInvalidPrivateIpsAll($ip)
+    /**
+     * @dataProvider getInvalidPrivateIpsAll
+     */
+    #[DataProvider('getInvalidPrivateIpsAll')]
+    public function testInvalidPrivateIpsAll($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::ALL_NO_PRIV,
@@ -373,7 +425,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         return array_merge(self::getInvalidPrivateIpsV4(), self::getInvalidPrivateIpsV6());
     }
 
-    #[DataProvider('getInvalidReservedIpsAll')]    public function testInvalidReservedIpsAll($ip)
+    /**
+     * @dataProvider getInvalidReservedIpsAll
+     */
+    #[DataProvider('getInvalidReservedIpsAll')]
+    public function testInvalidReservedIpsAll($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::ALL_NO_RES,
@@ -393,7 +449,11 @@ class IpValidatorTest extends AbstractConstraintValidatorTest
         return array_merge(self::getInvalidReservedIpsV4(), self::getInvalidReservedIpsV6());
     }
 
-    #[DataProvider('getInvalidPublicIpsAll')]    public function testInvalidPublicIpsAll($ip)
+    /**
+     * @dataProvider getInvalidPublicIpsAll
+     */
+    #[DataProvider('getInvalidPublicIpsAll')]
+    public function testInvalidPublicIpsAll($ip)
     {
         $constraint = new Ip(array(
             'version' => Ip::ALL_ONLY_PUBLIC,

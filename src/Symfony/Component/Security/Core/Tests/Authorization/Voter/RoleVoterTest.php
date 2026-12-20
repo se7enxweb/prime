@@ -27,7 +27,11 @@ class RoleVoterTest extends TestCase
         $this->assertTrue($voter->supportsClass('Foo'));
     }
 
-    #[DataProvider('getVoteTests')]    public function testVote($roles, $attributes, $expected)
+    /**
+     * @dataProvider getVoteTests
+     */
+    #[DataProvider('getVoteTests')]
+    public function testVote($roles, $attributes, $expected)
     {
         $voter = new RoleVoter();
 

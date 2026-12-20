@@ -59,7 +59,11 @@ class TimeValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Time());
     }
 
-    #[DataProvider('getValidTimes')]    public function testValidTimes($time)
+    /**
+     * @dataProvider getValidTimes
+     */
+    #[DataProvider('getValidTimes')]
+    public function testValidTimes($time)
     {
         $this->validator->validate($time, new Time());
 
@@ -75,7 +79,11 @@ class TimeValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidTimes')]    public function testInvalidTimes($time, $code)
+    /**
+     * @dataProvider getInvalidTimes
+     */
+    #[DataProvider('getInvalidTimes')]
+    public function testInvalidTimes($time, $code)
     {
         $constraint = new Time(array(
             'message' => 'myMessage',

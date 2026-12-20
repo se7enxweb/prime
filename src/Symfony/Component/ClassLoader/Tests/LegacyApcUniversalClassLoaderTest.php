@@ -18,9 +18,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\ClassLoader\ApcUniversalClassLoader;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyApcUniversalClassLoaderTest extends TestCase
 {
     protected function setUp(): void
@@ -47,7 +48,11 @@ class LegacyApcUniversalClassLoaderTest extends TestCase
         $this->assertEquals($loader->findFile('\LegacyApc\Namespaced\FooBar'), apcu_fetch('test.prefix.\LegacyApc\Namespaced\FooBar'), '__construct() takes a prefix as its first argument');
     }
 
-    #[DataProvider('getLoadClassTests')]    public function testLoadClass($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadClassTests
+     */
+    #[DataProvider('getLoadClassTests')]
+    public function testLoadClass($className, $testClassName, $message)
     {
         $loader = new ApcUniversalClassLoader('test.prefix.');
         $loader->registerNamespace('LegacyApc\Namespaced', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -64,7 +69,11 @@ class LegacyApcUniversalClassLoaderTest extends TestCase
        );
     }
 
-    #[DataProvider('getLoadClassFromFallbackTests')]    public function testLoadClassFromFallback($className, $testClassName, $message)
+    /**
+     * @dataProvider getLoadClassFromFallbackTests
+     */
+    #[DataProvider('getLoadClassFromFallbackTests')]
+    public function testLoadClassFromFallback($className, $testClassName, $message)
     {
         $loader = new ApcUniversalClassLoader('test.prefix.fallback');
         $loader->registerNamespace('LegacyApc\Namespaced', __DIR__.\DIRECTORY_SEPARATOR.'Fixtures');
@@ -85,7 +94,11 @@ class LegacyApcUniversalClassLoaderTest extends TestCase
        );
     }
 
-    #[DataProvider('getLoadClassNamespaceCollisionTests')]    public function testLoadClassNamespaceCollision($namespaces, $className, $message)
+    /**
+     * @dataProvider getLoadClassNamespaceCollisionTests
+     */
+    #[DataProvider('getLoadClassNamespaceCollisionTests')]
+    public function testLoadClassNamespaceCollision($namespaces, $className, $message)
     {
         $loader = new ApcUniversalClassLoader('test.prefix.collision.');
         $loader->registerNamespaces($namespaces);
@@ -133,7 +146,11 @@ class LegacyApcUniversalClassLoaderTest extends TestCase
        );
     }
 
-    #[DataProvider('getLoadClassPrefixCollisionTests')]    public function testLoadClassPrefixCollision($prefixes, $className, $message)
+    /**
+     * @dataProvider getLoadClassPrefixCollisionTests
+     */
+    #[DataProvider('getLoadClassPrefixCollisionTests')]
+    public function testLoadClassPrefixCollision($prefixes, $className, $message)
     {
         $loader = new ApcUniversalClassLoader('test.prefix.collision.');
         $loader->registerPrefixes($prefixes);

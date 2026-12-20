@@ -29,7 +29,11 @@ class NotNullValidatorTest extends AbstractConstraintValidatorTest
         return new NotNullValidator();
     }
 
-    #[DataProvider('getValidValues')]    public function testValidValues($value)
+    /**
+     * @dataProvider getValidValues
+     */
+    #[DataProvider('getValidValues')]
+    public function testValidValues($value)
     {
         $this->validator->validate($value, new NotNull());
 

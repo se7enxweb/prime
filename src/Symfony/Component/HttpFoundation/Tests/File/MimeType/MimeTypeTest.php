@@ -18,9 +18,10 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\MimeType\FileBinaryMimeTypeGuesser;
 use Symfony\Component\HttpFoundation\File\MimeType\MimeTypeGuesser;
 
-#[RequiresPhpExtension('fileinfo')]
 /**
+ * @requires extension fileinfo
  */
+#[RequiresPhpExtension('fileinfo')]
 class MimeTypeTest extends TestCase
 {
     public function testGuessWithLeadingDash()

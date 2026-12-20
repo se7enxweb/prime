@@ -786,7 +786,11 @@ class ViolationMapperTest extends TestCase
         );
     }
 
-    #[DataProvider('provideDefaultTests')]    public function testDefaultErrorMapping($target, $childName, $childPath, $grandChildName, $grandChildPath, $violationPath)
+    /**
+     * @dataProvider provideDefaultTests
+     */
+    #[DataProvider('provideDefaultTests')]
+    public function testDefaultErrorMapping($target, $childName, $childPath, $grandChildName, $grandChildPath, $violationPath)
     {
         $violation = $this->getConstraintViolation($violationPath);
         $parent = $this->getForm('parent');
@@ -1238,7 +1242,11 @@ class ViolationMapperTest extends TestCase
         );
     }
 
-    #[DataProvider('provideCustomDataErrorTests')]    public function testCustomDataErrorMapping($target, $mapFrom, $mapTo, $childName, $childPath, $grandChildName, $grandChildPath, $violationPath)
+    /**
+     * @dataProvider provideCustomDataErrorTests
+     */
+    #[DataProvider('provideCustomDataErrorTests')]
+    public function testCustomDataErrorMapping($target, $mapFrom, $mapTo, $childName, $childPath, $grandChildName, $grandChildPath, $violationPath)
     {
         $violation = $this->getConstraintViolation($violationPath);
         $parent = $this->getForm('parent', null, null, array($mapFrom => $mapTo));
@@ -1435,7 +1443,11 @@ class ViolationMapperTest extends TestCase
         );
     }
 
-    #[DataProvider('provideCustomFormErrorTests')]    public function testCustomFormErrorMapping($target, $mapFrom, $mapTo, $errorName, $errorPath, $childName, $childPath, $grandChildName, $grandChildPath, $violationPath)
+    /**
+     * @dataProvider provideCustomFormErrorTests
+     */
+    #[DataProvider('provideCustomFormErrorTests')]
+    public function testCustomFormErrorMapping($target, $mapFrom, $mapTo, $errorName, $errorPath, $childName, $childPath, $grandChildName, $grandChildPath, $violationPath)
     {
         $violation = $this->getConstraintViolation($violationPath);
         $parent = $this->getForm('parent', null, null, array($mapFrom => $mapTo));
@@ -1499,7 +1511,11 @@ class ViolationMapperTest extends TestCase
         );
     }
 
-    #[DataProvider('provideErrorTestsForFormInheritingParentData')]    public function testErrorMappingForFormInheritingParentData($target, $childName, $childPath, $grandChildName, $grandChildPath, $violationPath)
+    /**
+     * @dataProvider provideErrorTestsForFormInheritingParentData
+     */
+    #[DataProvider('provideErrorTestsForFormInheritingParentData')]
+    public function testErrorMappingForFormInheritingParentData($target, $childName, $childPath, $grandChildName, $grandChildPath, $violationPath)
     {
         $violation = $this->getConstraintViolation($violationPath);
         $parent = $this->getForm('parent');

@@ -35,7 +35,11 @@ class DateComparatorTest extends TestCase
         }
     }
 
-    #[DataProvider('getTestData')]    public function testTest($test, $match, $noMatch)
+    /**
+     * @dataProvider getTestData
+     */
+    #[DataProvider('getTestData')]
+    public function testTest($test, $match, $noMatch)
     {
         $c = new DateComparator($test);
 

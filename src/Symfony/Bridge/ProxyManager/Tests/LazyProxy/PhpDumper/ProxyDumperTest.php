@@ -36,12 +36,13 @@ class ProxyDumperTest extends TestCase
     {
         $this->dumper = new ProxyDumper();
     }
-    #[DataProvider('getProxyCandidates')]
     /**
      *
      * @param Definition $definition
      * @param bool       $expected
+     * @dataProvider getProxyCandidates
      */
+    #[DataProvider('getProxyCandidates')]
     public function testIsProxyCandidate(Definition $definition, $expected)
     {
         $this->assertSame($expected, $this->dumper->isProxyCandidate($definition));

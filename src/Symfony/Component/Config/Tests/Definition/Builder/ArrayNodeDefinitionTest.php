@@ -37,7 +37,11 @@ class ArrayNodeDefinitionTest extends TestCase
         $this->assertContains($child, $this->getField($parent, 'children'));
     }
 
-    #[DataProvider('providePrototypeNodeSpecificCalls')]    public function testPrototypeNodeSpecificOption($method, $args)
+    /**
+     * @dataProvider providePrototypeNodeSpecificCalls
+     */
+    #[DataProvider('providePrototypeNodeSpecificCalls')]
+    public function testPrototypeNodeSpecificOption($method, $args)
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidDefinitionException::class);
 
@@ -98,7 +102,11 @@ class ArrayNodeDefinitionTest extends TestCase
         $this->assertEquals(array(array()), $tree->getDefaultValue());
     }
 
-    #[DataProvider('providePrototypedArrayNodeDefaults')]    public function testPrototypedArrayNodeDefault($args, $shouldThrowWhenUsingAttrAsKey, $shouldThrowWhenNotUsingAttrAsKey, $defaults)
+    /**
+     * @dataProvider providePrototypedArrayNodeDefaults
+     */
+    #[DataProvider('providePrototypedArrayNodeDefaults')]
+    public function testPrototypedArrayNodeDefault($args, $shouldThrowWhenUsingAttrAsKey, $shouldThrowWhenNotUsingAttrAsKey, $defaults)
     {
         $node = new ArrayNodeDefinition('root');
         $node
@@ -168,7 +176,11 @@ class ArrayNodeDefinitionTest extends TestCase
         $this->assertEquals(array('enabled' => false, 'foo' => 'bar'), $node->getNode()->getDefaultValue());
     }
 
-    #[DataProvider('getEnableableNodeFixtures')]    public function testTrueEnableEnabledNode($expected, $config, $message)
+    /**
+     * @dataProvider getEnableableNodeFixtures
+     */
+    #[DataProvider('getEnableableNodeFixtures')]
+    public function testTrueEnableEnabledNode($expected, $config, $message)
     {
         $processor = new Processor();
         $node = new ArrayNodeDefinition('root');
@@ -261,6 +273,9 @@ class ArrayNodeDefinitionTest extends TestCase
     protected function getField($object, $field)
     {
         $reflection = new \ReflectionProperty($object, $field);
+        if (\PHP_VERSION_ID < 80100) {
+            $reflection->setAccessible(true);
+        }
 
         return $reflection->getValue($object);
     }

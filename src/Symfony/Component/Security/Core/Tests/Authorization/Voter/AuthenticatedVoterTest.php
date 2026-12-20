@@ -26,7 +26,11 @@ class AuthenticatedVoterTest extends TestCase
         $this->assertTrue($voter->supportsClass('stdClass'));
     }
 
-    #[DataProvider('getVoteTests')]    public function testVote($authenticated, $attributes, $expected)
+    /**
+     * @dataProvider getVoteTests
+     */
+    #[DataProvider('getVoteTests')]
+    public function testVote($authenticated, $attributes, $expected)
     {
         $voter = new AuthenticatedVoter($this->getResolver());
 

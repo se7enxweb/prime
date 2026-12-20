@@ -15,7 +15,11 @@ namespace Symfony\Bundle\FrameworkBundle\Tests\Functional;
 use PHPUnit\Framework\Attributes\DataProvider;
 class FragmentTest extends WebTestCase
 {
-    #[DataProvider('getConfigs')]    public function testFragment($insulate)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFragment($insulate)
     {
         $client = $this->createClient(array('test_case' => 'Fragment', 'root_config' => 'config.yml'));
         if ($insulate) {

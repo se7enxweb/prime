@@ -76,7 +76,11 @@ $this->assertSame(array(), libxml_get_errors());
         libxml_use_internal_errors($internalErrors);
     }
 
-    #[DataProvider('getDataForConvertDomToArray')]    public function testConvertDomToArray($expected, $xml, $root = false, $checkPrefix = true)
+    /**
+     * @dataProvider getDataForConvertDomToArray
+     */
+    #[DataProvider('getDataForConvertDomToArray')]
+    public function testConvertDomToArray($expected, $xml, $root = false, $checkPrefix = true)
     {
         $dom = new \DOMDocument();
         $dom->loadXML($root ? $xml : '<root>'.$xml.'</root>');
@@ -107,7 +111,11 @@ $this->assertSame(array(), libxml_get_errors());
         );
     }
 
-    #[DataProvider('getDataForPhpize')]    public function testPhpize($expected, $value)
+    /**
+     * @dataProvider getDataForPhpize
+     */
+    #[DataProvider('getDataForPhpize')]
+    public function testPhpize($expected, $value)
     {
         $this->assertSame($expected, XmlUtils::phpize($value));
     }

@@ -67,6 +67,9 @@ $parsedExpression = $expressionLanguage->parse('1 + 1', array());
         $this->assertEquals('"foo"', $expressionLanguage->compile('identity("foo")'));
     }
 
+    /**
+     * @dataProvider shortCircuitProviderEvaluate
+     */
     #[DataProvider('shortCircuitProviderEvaluate')]
     public function testShortCircuitOperatorsEvaluate($expression, array $values, $expected)
     {
@@ -74,6 +77,9 @@ $parsedExpression = $expressionLanguage->parse('1 + 1', array());
         $this->assertEquals($expected, $expressionLanguage->evaluate($expression, $values));
     }
 
+    /**
+     * @dataProvider shortCircuitProviderCompile
+     */
     #[DataProvider('shortCircuitProviderCompile')]
     public function testShortCircuitOperatorsCompile($expression, array $names, $expected)
     {
@@ -159,6 +165,9 @@ $expressionLanguage->compile($expression, array('a', 'B' => 'b'));
 $expressionLanguage->compile($expression, array('B' => 'b', 'a'));
     }
 
+    /**
+     * @dataProvider getRegisterCallbacks
+     */
     #[DataProvider('getRegisterCallbacks')]
     public function testRegisterAfterParse($registerCallback)
     {
@@ -169,6 +178,9 @@ $expressionLanguage->compile($expression, array('B' => 'b', 'a'));
         $registerCallback($el);
     }
 
+    /**
+     * @dataProvider getRegisterCallbacks
+     */
     #[DataProvider('getRegisterCallbacks')]
     public function testRegisterAfterEval($registerCallback)
     {
@@ -190,6 +202,9 @@ $expressionLanguage->compile($expression, array('B' => 'b', 'a'));
         $el->evaluate('foo.myfunction()', array('foo' => new \stdClass()));
     }
 
+    /**
+     * @dataProvider getRegisterCallbacks
+     */
     #[DataProvider('getRegisterCallbacks')]
     public function testRegisterAfterCompile($registerCallback)
     {

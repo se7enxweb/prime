@@ -39,7 +39,11 @@ class NumberToLocalizedStringTransformerTest extends TestCase
         );
     }
 
-    #[DataProvider('provideTransformations')]    public function testTransform($from, $to, $locale)
+    /**
+     * @dataProvider provideTransformations
+     */
+    #[DataProvider('provideTransformations')]
+    public function testTransform($from, $to, $locale)
     {
         // Since we test against other locales, we need the full implementation
         IntlTestHelper::requireFullIntl($this, false);
@@ -62,7 +66,11 @@ class NumberToLocalizedStringTransformerTest extends TestCase
         );
     }
 
-    #[DataProvider('provideTransformationsWithGrouping')]    public function testTransformWithGrouping($from, $to, $locale)
+    /**
+     * @dataProvider provideTransformationsWithGrouping
+     */
+    #[DataProvider('provideTransformationsWithGrouping')]
+    public function testTransformWithGrouping($from, $to, $locale)
     {
         // Since we test against other locales, we need the full implementation
         IntlTestHelper::requireFullIntl($this, false);
@@ -176,7 +184,11 @@ class NumberToLocalizedStringTransformerTest extends TestCase
         );
     }
 
-    #[DataProvider('transformWithRoundingProvider')]    public function testTransformWithRounding($scale, $input, $output, $roundingMode)
+    /**
+     * @dataProvider transformWithRoundingProvider
+     */
+    #[DataProvider('transformWithRoundingProvider')]
+    public function testTransformWithRounding($scale, $input, $output, $roundingMode)
     {
         // Since we test against "de_AT", we need the full implementation
         IntlTestHelper::requireFullIntl($this, false);
@@ -200,7 +212,11 @@ class NumberToLocalizedStringTransformerTest extends TestCase
         $this->assertEquals('1234,547', $transformer->transform(1234.547));
     }
 
-    #[DataProvider('provideTransformations')]    public function testReverseTransform($to, $from, $locale)
+    /**
+     * @dataProvider provideTransformations
+     */
+    #[DataProvider('provideTransformations')]
+    public function testReverseTransform($to, $from, $locale)
     {
         // Since we test against other locales, we need the full implementation
         IntlTestHelper::requireFullIntl($this, false);
@@ -212,7 +228,11 @@ class NumberToLocalizedStringTransformerTest extends TestCase
         $this->assertEquals($to, $transformer->reverseTransform($from));
     }
 
-    #[DataProvider('provideTransformationsWithGrouping')]    public function testReverseTransformWithGrouping($to, $from, $locale)
+    /**
+     * @dataProvider provideTransformationsWithGrouping
+     */
+    #[DataProvider('provideTransformationsWithGrouping')]
+    public function testReverseTransformWithGrouping($to, $from, $locale)
     {
         // Since we test against other locales, we need the full implementation
         IntlTestHelper::requireFullIntl($this, '4.8.1.1');
@@ -344,7 +364,11 @@ class NumberToLocalizedStringTransformerTest extends TestCase
         );
     }
 
-    #[DataProvider('reverseTransformWithRoundingProvider')]    public function testReverseTransformWithRounding($scale, $input, $output, $roundingMode)
+    /**
+     * @dataProvider reverseTransformWithRoundingProvider
+     */
+    #[DataProvider('reverseTransformWithRoundingProvider')]
+    public function testReverseTransformWithRounding($scale, $input, $output, $roundingMode)
     {
         $transformer = new NumberToLocalizedStringTransformer($scale, null, $roundingMode);
 

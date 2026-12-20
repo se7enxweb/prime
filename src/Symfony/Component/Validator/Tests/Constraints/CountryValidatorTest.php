@@ -53,7 +53,11 @@ class CountryValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Country());
     }
 
-    #[DataProvider('getValidCountries')]    public function testValidCountries($country)
+    /**
+     * @dataProvider getValidCountries
+     */
+    #[DataProvider('getValidCountries')]
+    public function testValidCountries($country)
     {
         $this->validator->validate($country, new Country());
 
@@ -69,7 +73,11 @@ class CountryValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidCountries')]    public function testInvalidCountries($country)
+    /**
+     * @dataProvider getInvalidCountries
+     */
+    #[DataProvider('getInvalidCountries')]
+    public function testInvalidCountries($country)
     {
         $constraint = new Country(array(
             'message' => 'myMessage',

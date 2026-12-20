@@ -50,6 +50,9 @@ class DebugClassLoaderTest extends TestCase
             if (is_array($function) && $function[0] instanceof DebugClassLoader) {
                 $reflClass = new \ReflectionClass($function[0]);
                 $reflProp = $reflClass->getProperty('classLoader');
+                if (\PHP_VERSION_ID < 80100) {
+                    $reflProp->setAccessible(true);
+                }
 
                 $this->assertNotInstanceOf('Symfony\Component\Debug\DebugClassLoader', $reflProp->getValue($function[0]));
 
@@ -124,7 +127,7 @@ class DebugClassLoaderTest extends TestCase
             // Error stacking works around the bug above and everything is fine.
 
             eval('
-                namespace '.__NAMESPACE__.');
+                namespace '.__NAMESPACE__.';
                 class ChildTestingStacking extends TestingStacking { function foo($bar) {} }
             ');
             $this->fail('ContextErrorException expected');
@@ -197,7 +200,11 @@ class DebugClassLoaderTest extends TestCase
         $this->assertTrue(class_exists(__NAMESPACE__.'\Fixtures\ClassAlias', true));
     }
 
-    #[DataProvider('provideDeprecatedSuper')]    public function testDeprecatedSuper($class, $super, $type)
+    /**
+     * @dataProvider provideDeprecatedSuper
+     */
+    #[DataProvider('provideDeprecatedSuper')]
+    public function testDeprecatedSuper($class, $super, $type)
     {
         set_error_handler(function () { return false; });
         $e = error_reporting(0);

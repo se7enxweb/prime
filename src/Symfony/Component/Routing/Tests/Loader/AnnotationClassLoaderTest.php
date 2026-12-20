@@ -46,7 +46,11 @@ class AnnotationClassLoaderTest extends AbstractAnnotationLoaderTest
         $this->loader->load('Symfony\Component\Routing\Tests\Fixtures\AnnotatedClasses\AbstractClass');
     }
 
-    #[DataProvider('provideTestSupportsChecksResource')]    public function testSupportsChecksResource($resource, $expectedSupports)
+    /**
+     * @dataProvider provideTestSupportsChecksResource
+     */
+    #[DataProvider('provideTestSupportsChecksResource')]
+    public function testSupportsChecksResource($resource, $expectedSupports)
     {
         $this->assertSame($expectedSupports, $this->loader->supports($resource), '->supports() returns true if the resource is loadable');
     }
@@ -101,7 +105,11 @@ class AnnotationClassLoaderTest extends AbstractAnnotationLoaderTest
         );
     }
 
-    #[DataProvider('getLoadTests')]    public function testLoad($className, $routeData = array(), $methodArgs = array())
+    /**
+     * @dataProvider getLoadTests
+     */
+    #[DataProvider('getLoadTests')]
+    public function testLoad($className, $routeData = array(), $methodArgs = array())
     {
         $routeData = array_replace(array(
             'name' => 'route',

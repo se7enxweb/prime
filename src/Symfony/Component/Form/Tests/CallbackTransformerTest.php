@@ -29,10 +29,11 @@ class CallbackTransformerTest extends TestCase
         $this->assertEquals('bar has reversely been transformed', $transformer->reverseTransform('bar'));
     }
 
-    #[DataProvider('invalidCallbacksProvider')]
     /**
      *
+     * @dataProvider invalidCallbacksProvider
      */
+    #[DataProvider('invalidCallbacksProvider')]
     public function testConstructorWithInvalidCallbacks($transformCallback, $reverseTransformCallback)
     {
         $this->expectException(\InvalidArgumentException::class);

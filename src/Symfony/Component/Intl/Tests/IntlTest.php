@@ -18,7 +18,11 @@ use Symfony\Component\Intl\Intl;
 
 class IntlTest extends TestCase
 {
-    #[RequiresPhpExtension('intl')]    public function testIsExtensionLoadedChecksIfIntlExtensionIsLoaded()
+    /**
+     * @requires extension intl
+     */
+    #[RequiresPhpExtension('intl')]
+    public function testIsExtensionLoadedChecksIfIntlExtensionIsLoaded()
     {
         $this->assertTrue(Intl::isExtensionLoaded());
     }
@@ -63,7 +67,11 @@ class IntlTest extends TestCase
         $this->assertTrue(is_dir(Intl::getDataDirectory()));
     }
 
-    #[RequiresPhpExtension('intl')]    public function testLocaleAliasesAreLoaded()
+    /**
+     * @requires extension intl
+     */
+    #[RequiresPhpExtension('intl')]
+    public function testLocaleAliasesAreLoaded()
     {
         \Locale::setDefault('zh_TW');
         $countryNameZhTw = Intl::getRegionBundle()->getCountryName('AD');

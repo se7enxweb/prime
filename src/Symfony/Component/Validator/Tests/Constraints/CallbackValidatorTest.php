@@ -187,7 +187,11 @@ class CallbackValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[Group('legacy')]    public function testLegacySingleMethodBc()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySingleMethodBc()
     {
         $object = new CallbackValidatorTest_Object();
         $constraint = new Callback(array('validate'));
@@ -199,7 +203,11 @@ class CallbackValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[Group('legacy')]    public function testLegacySingleMethodBcExplicitName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySingleMethodBcExplicitName()
     {
         $object = new CallbackValidatorTest_Object();
         $constraint = new Callback(array('methods' => array('validate')));
@@ -211,7 +219,11 @@ class CallbackValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[Group('legacy')]    public function testLegacyMultipleMethodsBc()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyMultipleMethodsBc()
     {
         $object = new CallbackValidatorTest_Object();
         $constraint = new Callback(array('validate', 'validateStatic'));
@@ -225,7 +237,11 @@ class CallbackValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[Group('legacy')]    public function testLegacyMultipleMethodsBcExplicitName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyMultipleMethodsBcExplicitName()
     {
         $object = new CallbackValidatorTest_Object();
         $constraint = new Callback(array(
@@ -241,7 +257,11 @@ class CallbackValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[Group('legacy')]    public function testLegacySingleStaticMethodBc()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySingleStaticMethodBc()
     {
         $object = new CallbackValidatorTest_Object();
         $constraint = new Callback(array(
@@ -255,7 +275,11 @@ class CallbackValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[Group('legacy')]    public function testLegacySingleStaticMethodBcExplicitName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySingleStaticMethodBcExplicitName()
     {
         $object = new CallbackValidatorTest_Object();
         $constraint = new Callback(array(
@@ -291,7 +315,11 @@ class CallbackValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate($object, new Callback(array('callback' => array('foo', 'bar'))));
     }
 
-    #[Group('legacy')]    public function testLegacyExpectEitherCallbackOrMethods()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyExpectEitherCallbackOrMethods()
     {
         $this->expectException(\Symfony\Component\Validator\Exception\ConstraintDefinitionException::class);
 

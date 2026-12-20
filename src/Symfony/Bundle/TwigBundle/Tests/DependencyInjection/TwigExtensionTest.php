@@ -27,10 +27,12 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class TwigExtensionTest extends TestCase
 {
+    /**
+     * @dataProvider getFormats
+     * @group legacy
+     */
     #[DataProvider('getFormats')]
     #[Group('legacy')]
-    /**
-     */
     public function testLegacyFormResourcesConfigurationKey($format)
     {
         $container = $this->createContainer();
@@ -45,10 +47,12 @@ class TwigExtensionTest extends TestCase
         $this->assertContains('MyBundle:Form:my_theme.html.twig', $container->getParameter('twig.form.resources'));
     }
 
+    /**
+     * @dataProvider getFormats
+     * @group legacy
+     */
     #[DataProvider('getFormats')]
     #[Group('legacy')]
-    /**
-     */
     public function testLegacyMergeFormResourcesConfigurationKeyWithFormThemesConfigurationKey($format)
     {
         $container = $this->createContainer();
@@ -81,7 +85,11 @@ class TwigExtensionTest extends TestCase
         $this->assertEquals('%kernel.debug%', $options['debug'], '->load() sets default value for debug option');
     }
 
-    #[DataProvider('getFormats')]    public function testLoadFullConfiguration($format)
+    /**
+     * @dataProvider getFormats
+     */
+    #[DataProvider('getFormats')]
+    public function testLoadFullConfiguration($format)
     {
         $container = $this->createContainer();
         $container->registerExtension(new TwigExtension());
@@ -123,7 +131,11 @@ class TwigExtensionTest extends TestCase
         $this->assertTrue($options['strict_variables'], '->load() sets the strict_variables option');
     }
 
-    #[DataProvider('getFormats')]    public function testLoadCustomTemplateEscapingGuesserConfiguration($format)
+    /**
+     * @dataProvider getFormats
+     */
+    #[DataProvider('getFormats')]
+    public function testLoadCustomTemplateEscapingGuesserConfiguration($format)
     {
         $container = $this->createContainer();
         $container->registerExtension(new TwigExtension());
@@ -134,7 +146,11 @@ class TwigExtensionTest extends TestCase
         $this->assertEquals(array(new Reference('my_project.some_bundle.template_escaping_guesser'), 'guess'), $options['autoescape']);
     }
 
-    #[DataProvider('getFormats')]    public function testLoadDefaultTemplateEscapingGuesserConfiguration($format)
+    /**
+     * @dataProvider getFormats
+     */
+    #[DataProvider('getFormats')]
+    public function testLoadDefaultTemplateEscapingGuesserConfiguration($format)
     {
         $container = $this->createContainer();
         $container->registerExtension(new TwigExtension());
@@ -145,7 +161,11 @@ class TwigExtensionTest extends TestCase
         $this->assertEquals('name', $options['autoescape']);
     }
 
-    #[DataProvider('getFormats')]    public function testLoadCustomDateFormats($fileFormat)
+    /**
+     * @dataProvider getFormats
+     */
+    #[DataProvider('getFormats')]
+    public function testLoadCustomDateFormats($fileFormat)
     {
         $container = $this->createContainer();
         $container->registerExtension(new TwigExtension());
@@ -189,7 +209,11 @@ class TwigExtensionTest extends TestCase
         }
     }
 
-    #[DataProvider('getFormats')]    public function testTwigLoaderPaths($format)
+    /**
+     * @dataProvider getFormats
+     */
+    #[DataProvider('getFormats')]
+    public function testTwigLoaderPaths($format)
     {
         $container = $this->createContainer();
         $container->registerExtension(new TwigExtension());
@@ -240,7 +264,11 @@ class TwigExtensionTest extends TestCase
         );
     }
 
-    #[DataProvider('stopwatchExtensionAvailabilityProvider')]    public function testStopwatchExtensionAvailability($debug, $stopwatchEnabled, $expected)
+    /**
+     * @dataProvider stopwatchExtensionAvailabilityProvider
+     */
+    #[DataProvider('stopwatchExtensionAvailabilityProvider')]
+    public function testStopwatchExtensionAvailability($debug, $stopwatchEnabled, $expected)
     {
         $container = $this->createContainer();
         $container->setParameter('kernel.debug', $debug);
@@ -253,6 +281,9 @@ class TwigExtensionTest extends TestCase
 
         $tokenParsers = $container->get('twig.extension.debug.stopwatch')->getTokenParsers();
         $stopwatchIsAvailable = new \ReflectionProperty($tokenParsers[0], 'stopwatchIsAvailable');
+        if (\PHP_VERSION_ID < 80100) {
+            $stopwatchIsAvailable->setAccessible(true);
+        }
 
         $this->assertSame($expected, $stopwatchIsAvailable->getValue($tokenParsers[0]));
     }

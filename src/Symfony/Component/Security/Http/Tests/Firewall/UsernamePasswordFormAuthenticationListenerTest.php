@@ -28,7 +28,11 @@ use Symfony\Component\Security\Http\Session\SessionAuthenticationStrategy;
 
 class UsernamePasswordFormAuthenticationListenerTest extends TestCase
 {
-    #[DataProvider('getUsernameForLength')]    public function testHandleWhenUsernameLength($username, $ok)
+    /**
+     * @dataProvider getUsernameForLength
+     */
+    #[DataProvider('getUsernameForLength')]
+    public function testHandleWhenUsernameLength($username, $ok)
     {
         $request = Request::create('/login_check', 'POST', array('_username' => $username));
         $request->setSession($this->getMockBuilder('Symfony\Component\HttpFoundation\Session\SessionInterface')->getMock());
@@ -75,7 +79,11 @@ class UsernamePasswordFormAuthenticationListenerTest extends TestCase
         $listener->handle($event);
     }
 
-    #[DataProvider('postOnlyDataProvider')]    public function testHandleNonStringUsername($postOnly)
+    /**
+     * @dataProvider postOnlyDataProvider
+     */
+    #[DataProvider('postOnlyDataProvider')]
+    public function testHandleNonStringUsername($postOnly)
     {
         $this->expectException(\Symfony\Component\HttpKernel\Exception\BadRequestHttpException::class);
         $this->expectExceptionMessage('The key "_username" must be a string, "array" given.');

@@ -20,7 +20,11 @@ class SubmitTypeTest extends ButtonTypeTest
 {
     const TESTED_TYPE = 'Symfony\Component\Form\Extension\Core\Type\SubmitType';
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('submit');
 

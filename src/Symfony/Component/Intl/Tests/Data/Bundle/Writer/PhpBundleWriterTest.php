@@ -66,7 +66,11 @@ class PhpBundleWriterTest extends TestCase
         $this->assertFileEquals(__DIR__.'/Fixtures/en.php', $this->directory.'/en.php');
     }
 
-    #[RequiresPhpExtension('intl')]    public function testWriteResourceBundle()
+    /**
+     * @requires extension intl
+     */
+    #[RequiresPhpExtension('intl')]
+    public function testWriteResourceBundle()
     {
         if (\PHP_VERSION_ID < 50315 || (\PHP_VERSION_ID >= 50400 && \PHP_VERSION_ID < 50404)) {
             $this->markTestSkipped('ResourceBundle implements Traversable only as of PHP 5.3.15 and 5.4.4');

@@ -36,23 +36,27 @@ class IntlDateFormatterTest extends AbstractIntlDateFormatterTest
         parent::setUp();
     }
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
     /**
      * It seems IntlDateFormatter caches the timezone id when not explicitly set via constructor or by the
      * setTimeZoneId() method. Since testFormatWithDefaultTimezoneIntl() runs using the default environment
      * time zone, this test would use it too if not running in a separated process.
      *
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
      */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
     public function testFormatWithTimezoneFromEnvironmentVariable()
     {
         parent::testFormatWithTimezoneFromEnvironmentVariable();
     }
 
+    /**
+     * @dataProvider formatTimezoneProvider
+     * @requires PHP 5.5
+     */
     #[DataProvider('formatTimezoneProvider')]
     #[RequiresPhp('5.5')]
-    /**
-     */
     public function testFormatTimezone($pattern, $timezone, $expected)
     {
         IntlTestHelper::requireFullIntl($this, '59.1');
@@ -67,7 +71,11 @@ class IntlDateFormatterTest extends AbstractIntlDateFormatterTest
         parent::testFormatUtcAndGmtAreSplit();
     }
 
-    #[DataProvider('dateAndTimeTypeProvider')]    public function testDateAndTimeType($timestamp, $datetype, $timetype, $expected)
+    /**
+     * @dataProvider dateAndTimeTypeProvider
+     */
+    #[DataProvider('dateAndTimeTypeProvider')]
+    public function testDateAndTimeType($timestamp, $datetype, $timetype, $expected)
     {
         IntlTestHelper::requireFullIntl($this, '59.1');
 
@@ -100,7 +108,11 @@ class IntlDateFormatterTest extends AbstractIntlDateFormatterTest
         return intl_is_failure($errorCode);
     }
 
-    #[DataProvider('formatProvider')]    public function testFormat($pattern, $timestamp, $expected)
+    /**
+     * @dataProvider formatProvider
+     */
+    #[DataProvider('formatProvider')]
+    public function testFormat($pattern, $timestamp, $expected)
     {
         if ('QQQQQ' === $pattern || 'qqqqq' === $pattern) {
             $expected = '1';

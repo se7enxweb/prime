@@ -18,6 +18,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * @group time-sensitive
+ */
 #[Group('time-sensitive')]
 class ResponseTest extends ResponseTestCase
 {
@@ -685,13 +688,20 @@ class ResponseTest extends ResponseTestCase
         $this->assertFalse($response->isInvalid());
     }
 
-    #[DataProvider('getStatusCodeFixtures')]    public function testSetStatusCode($code, $text, $expectedText)
+    /**
+     * @dataProvider getStatusCodeFixtures
+     */
+    #[DataProvider('getStatusCodeFixtures')]
+    public function testSetStatusCode($code, $text, $expectedText)
     {
         $response = new Response();
 
         $response->setStatusCode($code, $text);
 
         $statusText = new \ReflectionProperty($response, 'statusText');
+        if (\PHP_VERSION_ID < 80100) {
+            $statusText->setAccessible(true);
+        }
 
         $this->assertEquals($expectedText, $statusText->getValue($response));
     }
@@ -808,14 +818,22 @@ class ResponseTest extends ResponseTestCase
         $this->assertNull($response->headers->get('Etag'), '->setEtag() removes Etags when call with null');
     }
 
-    #[DataProvider('validContentProvider')]    public function testSetContent($content)
+    /**
+     * @dataProvider validContentProvider
+     */
+    #[DataProvider('validContentProvider')]
+    public function testSetContent($content)
     {
         $response = new Response();
         $response->setContent($content);
         $this->assertEquals((string) $content, $response->getContent());
     }
 
-    #[DataProvider('invalidContentProvider')]    public function testSetContentInvalid($content)
+    /**
+     * @dataProvider invalidContentProvider
+     */
+    #[DataProvider('invalidContentProvider')]
+    public function testSetContentInvalid($content)
     {
         $this->expectException(\UnexpectedValueException::class);
 
@@ -932,6 +950,11 @@ class ResponseTest extends ResponseTestCase
                 continue;
             }
 
+            // Provisional registrations are not part of a standard yet.
+            if (false !== strpos($description, '(TEMPORARY')) {
+                continue;
+            }
+
             if (preg_match('/^([0-9]+)\s*\-\s*([0-9]+)$/', $value, $matches)) {
                 for ($value = $matches[1]; $value <= $matches[2]; ++$value) {
                     $ianaCodesReasonPhrases[] = array($value, $description);
@@ -944,7 +967,16 @@ class ResponseTest extends ResponseTestCase
         return $ianaCodesReasonPhrases;
     }
 
-    #[DataProvider('ianaCodesReasonPhrasesProvider')]    public function testReasonPhraseDefaultsAgainstIana($code, $reasonPhrase)
+    /**
+     * Compares the reason phrases with the live IANA registry, which changes
+     * over time; run with --group network.
+     *
+     * @group network
+     * @dataProvider ianaCodesReasonPhrasesProvider
+     */
+    #[Group('network')]
+    #[DataProvider('ianaCodesReasonPhrasesProvider')]
+    public function testReasonPhraseDefaultsAgainstIana($code, $reasonPhrase)
     {
         if (null === $code) {
             $this->markTestSkipped('Could not fetch IANA HTTP status code list (offline or blocked).');

@@ -77,7 +77,11 @@ class AuthorizationCheckerTest extends TestCase
         $this->authorizationChecker->isGranted('ROLE_FOO');
     }
 
-    #[DataProvider('isGrantedProvider')]    public function testIsGranted($decide)
+    /**
+     * @dataProvider isGrantedProvider
+     */
+    #[DataProvider('isGrantedProvider')]
+    public function testIsGranted($decide)
     {
         $token = $this->getMockBuilder('Symfony\Component\Security\Core\Authentication\Token\TokenInterface')->getMock();
         $token

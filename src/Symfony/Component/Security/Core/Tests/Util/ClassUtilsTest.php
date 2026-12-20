@@ -18,9 +18,10 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\DataProvider;
     use Symfony\Component\Security\Core\Util\ClassUtils;
 
-    #[Group('legacy')]
     /**
+     * @group legacy
      */
+    #[Group('legacy')]
     class ClassUtilsTest extends TestCase
     {
         public static function dataGetClass()
@@ -36,7 +37,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
             );
         }
 
-        #[DataProvider('dataGetClass')]        public function testGetRealClass($object, $expectedClassName)
+        /**
+         * @dataProvider dataGetClass
+         */
+        #[DataProvider('dataGetClass')]
+        public function testGetRealClass($object, $expectedClassName)
         {
             $this->assertEquals($expectedClassName, ClassUtils::getRealClass($object));
         }
