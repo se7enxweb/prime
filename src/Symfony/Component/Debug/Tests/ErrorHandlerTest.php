@@ -106,7 +106,7 @@ class ErrorHandlerTest extends TestCase
             restore_error_handler();
             restore_exception_handler();
 
-            $this->assertEquals(E_WARNING, $exception->getSeverity());
+            $this->assertEquals(\PHP_VERSION_ID >= 80000 ? E_WARNING : E_NOTICE, $exception->getSeverity());
             $this->assertEquals(__FILE__, $exception->getFile());
             $this->assertMatchesRegularExpression('/^(Notice|Warning): Undefined variable[: $]+(foo|bar)/', $exception->getMessage());
             if (\PHP_VERSION_ID < 70200) {
@@ -287,8 +287,8 @@ class ErrorHandlerTest extends TestCase
             ;
 
             $handler = ErrorHandler::register();
-            $handler->setDefaultLogger($logger, E_WARNING);
-            $handler->screamAt(E_WARNING);
+            $handler->setDefaultLogger($logger, \PHP_VERSION_ID >= 80000 ? E_WARNING : E_NOTICE);
+            $handler->screamAt(\PHP_VERSION_ID >= 80000 ? E_WARNING : E_NOTICE);
             unset($undefVar);
             @$undefVar++;
 
@@ -304,8 +304,8 @@ class ErrorHandlerTest extends TestCase
 
     public function testHandleUserError()
     {
-        if (\PHP_VERSION_ID >= 80000) {
-            $this->markTestSkipped('PHP 8 no longer passes local variable context to error handlers');
+        if (\PHP_VERSION_ID >= 70400) {
+            $this->markTestSkipped('PHP 7.4+ lets __toString() throw, so the user_error() workaround this covers does not apply');
         }
         try {
             $handler = ErrorHandler::register();
@@ -637,7 +637,7 @@ class ErrorHandlerTest extends TestCase
                 ->willReturnCallback($logArgCheck)
             ;
 
-            $handler = ErrorHandler::register(E_WARNING);
+            $handler = ErrorHandler::register(\PHP_VERSION_ID >= 80000 ? E_WARNING : E_NOTICE);
             @$handler->setLogger($logger, 'scream');
             unset($undefVar);
             @$undefVar++;
