@@ -9,6 +9,60 @@ It is NOT affiliated with Fabien Potencier or the upstream Symfony project.
 
 ---
 
+2.9.0.1 (unreleased)
+--------------------
+
+### PHP 7.4 to 8.6 support
+
+ * **PHP range widened to `^7.4 || ^8.0`** (was `^8.0`). Nothing that 2.9.0.0
+   supported is dropped: PHP 8.0 to 8.5 stay supported, and 8.6 is now tested.
+ * Tested on PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6.
+ * Session handlers (`Pdo`, `LegacyPdo`, `Memcache`, `Memcached`, `MongoDb`,
+   `Null`, `WriteCheck`, Doctrine `DbalSessionHandler`, `SessionHandlerProxy`):
+   `read()` and `gc()` no longer declare the PHP 8-only `string|false` /
+   `int|false` union return types; they carry `#[\ReturnTypeWillChange]`
+   instead, so they load on PHP 7.4 and stay free of deprecations on 8.1+.
+   Subclasses that declare those return types keep working.
+ * `ArrayAccess` / `Iterator` implementations (`Form\FormView`,
+   `Form\FormErrorIterator`, `Form\Util\OrderedHashMap(Iterator)`,
+   `EventDispatcher\GenericEvent`, `DomCrawler\Form`, `Templating\PhpEngine`,
+   `Intl` `RingBuffer` and `ArrayAccessibleResourceBundle`): the `mixed`
+   return and parameter types, which PHP 7.4 reads as a class name, are replaced
+   by `#[\ReturnTypeWillChange]`.
+ * PrimeMigrateBundle: `static` return type and a `match` expression replaced
+   by PHP 7.4 equivalents (`@return $this`, a conditional expression).
+ * `symfony/polyfill-php80` is now required, providing `str_contains()`,
+   `str_starts_with()`, `str_ends_with()`, `get_debug_type()` and `\ValueError`
+   on PHP 7.4.
+
+### Test suite
+
+ * Test metadata: every PHPUnit 11 attribute now sits on its own line (written
+   on the declaration line, PHP 7.4 read it as a comment that swallowed the
+   declaration), and each is mirrored as the equivalent docblock annotation
+   (`@dataProvider`, `@group`, `@depends`, `@requires`,
+   `@preserveGlobalState`, `@runInSeparateProcess`), so PHPUnit 9.6 and
+   PHPUnit 11 see the same metadata. PHPUnit 10+ ignores the annotations
+   whenever attributes are present.
+ * New `phpunit.9.xml.dist`: the same suite, exclusions and groups for
+   PHPUnit 9.6 on PHP 7.4 to 8.1. `phpunit.xml.dist` stays the PHPUnit 11.5
+   configuration for PHP 8.2+.
+ * The `\Memcache` test double with the PHP 8 memcache extension signatures
+   moved to `HttpFoundation/Tests/Session/Storage/Handler/Fixtures/MemcacheMock.php`
+   and is loaded on PHP 8 only; PHP 7.4 mocks `\Memcache` directly.
+ * Two `fn() => throw` closures in tests rewritten as plain closures.
+
+### Continuous integration
+
+ * New GitHub Actions workflow `.github/workflows/ci.yml` (push, pull request,
+   `workflow_dispatch`): PHP 7.4 to 8.6 matrix on `ubuntu-latest` with
+   `shivammathur/setup-php`; `composer validate`, `php -l` on every source
+   file, `composer update` with insecure packages blocked
+   (`config.audit.block-insecure`), a blocking `composer audit`, and the full
+   PHPUnit suite (9.6 on PHP 7.4 to 8.1, 11.5 on PHP 8.2+).
+
+---
+
 2.9.0 (2026-05-10)
 -------------------
 

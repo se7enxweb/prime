@@ -1,12 +1,13 @@
-# 7x Prime (v2.9) — PHP 8.5 Support (Stable; Open Source)
+# 7x Prime (v2.9) — PHP 7.4 to 8.6 Support (Stable; Open Source)
 
-[![PHP](https://img.shields.io/badge/PHP-8.0%2B-blue)](https://php.net/)
+[![PHP](https://img.shields.io/badge/PHP-7.4%20to%208.6-blue)](https://php.net/)
+[![CI](https://github.com/se7enxweb/prime/actions/workflows/ci.yml/badge.svg?branch=2.9)](https://github.com/se7enxweb/prime/actions/workflows/ci.yml)
 [![7x Prime](https://img.shields.io/badge/symfony-2.9-orange)](https://github.com/se7enxweb/prime)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/se7enxweb/prime)](https://github.com/se7enxweb/prime/issues)
 
 > **7x Prime (v2.9)** is the continuing evolution of Symfony 2.8.52,
-> now fully compatible with PHP 8.0 through PHP 8.5. Maintained by [7x (se7enx.com)](https://se7enx.com/)
+> compatible with PHP 7.4 through PHP 8.6, tested on every version in that range. Maintained by [7x (se7enx.com)](https://se7enx.com/)
 > and the open-source developer community that has relied on the Symfony 2.x component library for over a decade.
 
 ---
@@ -58,13 +59,13 @@ and productive long after the upstream EOL.
 |------|--------|
 | Upstream base | Symfony 2.8.52 (last upstream release) |
 | Branch | `2.9` |
-| PHP | ^8.0 — tested on **PHP 8.5.6** |
+| PHP | `^7.4 \|\| ^8.0` — tested on **7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6** |
 | Twig | se7enxweb/twig ~1.34\|~2.4 |
 | License | MIT |
 
 Work in the `2.9` branch focuses on:
 
-- PHP 8.0 through PHP 8.5 full compatibility and PHPUnit test suite passing
+- PHP 7.4 through PHP 8.6 compatibility, with the PHPUnit test suite run on every version in CI
 - Security hardening: SameSite cookies, CRLF-injection protection, YAML object injection prevention
 - Composer package manager integration
 - Documentation and developer experience improvements
@@ -93,7 +94,7 @@ can continue to run on modern, supported PHP versions.
 the original MVC architecture, routing engine, form system, security component, console toolkit, and Twig
 templating while adding:
 
-- Full PHP 8.0–8.5.6 compatibility (no deprecations, no fatal errors).
+- PHP 7.4–8.6 compatibility (no deprecations, no fatal errors), tested on every version.
 - Security hardening: SameSite cookies, CRLF-injection protection, YAML object
   injection prevention, hardened session defaults.
 - A clean composer package (`se7enxweb/prime`) without obsolete polyfills.
@@ -148,7 +149,7 @@ HTTP Request
 
 | Layer | Technology |
 |-------|-----------|
-| Language | PHP ^8.0 (8.5.6 recommended) |
+| Language | PHP 7.4 to 8.6 (8.5 recommended) |
 | Templating | Twig 1.x / 2.x (via se7enxweb/twig) |
 | HTTP | Symfony HttpFoundation / HttpKernel |
 | Routing | Symfony Routing component |
@@ -158,13 +159,13 @@ HTTP Request
 | Console | Symfony Console component |
 | Cache | APC / file-based cache |
 | Sessions | PHP native session storage (hardened) |
-| Testing | PHPUnit 4.x / 5.x + Symfony WebTestCase |
+| Testing | PHPUnit 9.6 (PHP 7.4–8.1) / 11.5 (PHP 8.2+) + Symfony WebTestCase |
 
 ---
 
 ## 7. Requirements
 
-- **PHP 8.0 or higher** (8.5.6 recommended and tested)
+- **PHP 7.4 or higher**: 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6 are tested (8.5 recommended)
 - PHP extensions: `mbstring`, `xml`, `intl`, `curl`, `pdo`
 - Composer 2.x
 - A web server: Apache 2.4+ with `mod_rewrite` or Nginx 1.18+
@@ -173,7 +174,7 @@ HTTP Request
 
 | Requirement | Minimum | Recommended |
 |-------------|---------|-------------|
-| PHP | 8.0 | 8.5+ |
+| PHP | 7.4 | 8.5+ |
 | Apache | 2.4 | 2.4 (event + PHP-FPM) |
 | Nginx | 1.18 | 1.24+ |
 | MySQL | 8.0 | 8.0+ |
@@ -224,7 +225,7 @@ composer install
   macros, and filters.
 - **Profiler / Web Debug Toolbar** — built-in profiler with data collectors for
   requests, events, DB queries, security, logs, and more.
-- **PHP 8.0–8.5 full compatibility** — all breaking changes addressed throughout
+- **PHP 7.4–8.6 compatibility** — all breaking changes addressed throughout
   the component library.
 
 ---
@@ -644,17 +645,36 @@ failures, zero warnings, and zero framework-attributed deprecations.
 | Notices | 0 |
 | Tests | 0 incomplete (8 genuine upstream TODO markers, accepted) |
 
+### PHP Support Matrix
+
+The suite runs in GitHub Actions (`.github/workflows/ci.yml`) on every push and pull request,
+and on demand (`workflow_dispatch`), with Composer validation, `php -l` on every source file,
+a blocking `composer audit`, and the full PHPUnit suite:
+
+| PHP | PHPUnit | Configuration |
+|-----|---------|---------------|
+| 7.4, 8.0, 8.1 | 9.6 | `phpunit.9.xml.dist` |
+| 8.2, 8.3, 8.4, 8.5, 8.6 | 11.5 | `phpunit.xml.dist` |
+
+Test classes carry both PHPUnit 11 attributes and the equivalent docblock annotations
+(`@dataProvider`, `@group`, `@requires` ...), so both PHPUnit lines see the same metadata.
+PHPUnit is installed separately (global install or PHAR) because the bundled
+`se7enxweb/php-parser` 0.9 fork replaces `nikic/php-parser`, which PHPUnit's own Composer
+package needs.
+
 ### Requirements
 
-PHPUnit 11 requires **PHP 8.1 or higher** and is **not bundled** in `vendor/`. Install it
-globally (recommended) or as a project dev dependency:
+PHPUnit 11 requires **PHP 8.2 or higher**; on PHP 7.4 to 8.1 use PHPUnit 9.6 with
+`phpunit.9.xml.dist`. PHPUnit is **not bundled** in `vendor/`. Install it
+globally (recommended) or use the PHAR:
 
 ```bash
 # Global install — available as `phpunit` in any project
-composer global require phpunit/phpunit ^11
+composer global require phpunit/phpunit ^11      # PHP 8.2+
+composer global require phpunit/phpunit ^9.6     # PHP 7.4 to 8.1
 
-# Or as a dev dependency in this project
-composer require --dev phpunit/phpunit ^11
+# PHP 7.4 to 8.1
+phpunit -c phpunit.9.xml.dist --no-coverage
 ```
 
 ### Running the Full Suite
