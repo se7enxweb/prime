@@ -38,6 +38,8 @@ use Symfony\Component\ExpressionLanguage\Expression;
 
 class ContainerBuilderTest extends TestCase
 {
+    use \Symfony\Bridge\PhpUnit\ExpectUserDeprecationMessageTrait;
+
     public function testDefinitions()
     {
         $builder = new ContainerBuilder();
@@ -71,7 +73,7 @@ class ContainerBuilderTest extends TestCase
     #[Group('legacy')]
     public function testCreateDeprecatedService()
     {
-        $this->expectUserDeprecationMessage('The "deprecated_foo" service is deprecated. You should stop using it, as it will soon be removed.');
+        $this->expectUserDeprecationMessageCompat('The "deprecated_foo" service is deprecated. You should stop using it, as it will soon be removed.');
 
         $definition = new Definition('stdClass');
         $definition->setDeprecated(true);
@@ -976,7 +978,7 @@ $container->loadFromExtension('project', array('foo' => 'bar'));
     #[Group('legacy')]
     public function testPrivateServiceTriggersDeprecation()
     {
-        $this->expectUserDeprecationMessage('The "foo" service is deprecated. You should stop using it, as it will soon be removed.');
+        $this->expectUserDeprecationMessageCompat('The "foo" service is deprecated. You should stop using it, as it will soon be removed.');
 
         $container = new ContainerBuilder();
         $container->register('foo', 'stdClass')

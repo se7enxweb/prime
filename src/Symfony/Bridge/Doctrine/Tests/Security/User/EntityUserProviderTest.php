@@ -21,6 +21,8 @@ use Symfony\Bridge\Doctrine\Tests\Fixtures\User;
 
 class EntityUserProviderTest extends TestCase
 {
+    use \Symfony\Bridge\PhpUnit\ExpectUserDeprecationMessageTrait;
+
     public function testRefreshUserGetsUserByPrimaryKey()
     {
         $em = DoctrineTestHelper::createTestEntityManager();
@@ -87,7 +89,7 @@ $this->assertSame($user, $provider->loadUserByUsername('user1'));
     #[Group('legacy')]
     public function testLoadUserByUsernameWithUserProviderRepositoryAndWithoutProperty()
     {
-        $this->expectUserDeprecationMessage('Implementing Symfony\Component\Security\Core\User\UserProviderInterface in a Doctrine repository when using the entity provider is deprecated since Symfony 2.8 and will not be supported in 3.0. Make the repository implement Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface instead.');
+        $this->expectUserDeprecationMessageCompat('Implementing Symfony\Component\Security\Core\User\UserProviderInterface in a Doctrine repository when using the entity provider is deprecated since Symfony 2.8 and will not be supported in 3.0. Make the repository implement Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface instead.');
 
         $user = new User(1, 1, 'user1');
 

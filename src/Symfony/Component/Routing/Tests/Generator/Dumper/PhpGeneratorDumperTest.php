@@ -21,6 +21,14 @@ use Symfony\Component\Routing\RouteCollection;
 class PhpGeneratorDumperTest extends TestCase
 {
     /**
+     * TestCase::name() since PHPUnit 10, getName() before.
+     */
+    private function currentTestName()
+    {
+        return method_exists($this, 'name') ? $this->name() : $this->getName(false);
+    }
+
+    /**
      * @var RouteCollection
      */
     private $routeCollection;
@@ -46,8 +54,8 @@ class PhpGeneratorDumperTest extends TestCase
 
         $this->routeCollection = new RouteCollection();
         $this->generatorDumper = new PhpGeneratorDumper($this->routeCollection);
-        $this->testTmpFilepath = sys_get_temp_dir().\DIRECTORY_SEPARATOR.'php_generator.'.$this->name().'.php';
-        $this->largeTestTmpFilepath = sys_get_temp_dir().\DIRECTORY_SEPARATOR.'php_generator.'.$this->name().'.large.php';
+        $this->testTmpFilepath = sys_get_temp_dir().\DIRECTORY_SEPARATOR.'php_generator.'.$this->currentTestName().'.php';
+        $this->largeTestTmpFilepath = sys_get_temp_dir().\DIRECTORY_SEPARATOR.'php_generator.'.$this->currentTestName().'.large.php';
         @unlink($this->testTmpFilepath);
         @unlink($this->largeTestTmpFilepath);
     }

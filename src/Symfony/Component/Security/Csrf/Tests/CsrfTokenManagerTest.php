@@ -25,6 +25,24 @@ use Symfony\Component\Security\Csrf\CsrfTokenManager;
 class CsrfTokenManagerTest extends TestCase
 {
     /**
+     * Creates a test double outside a test method (in a static data provider),
+     * with PHPUnit 10+'s Generator\Generator::testDouble() arguments, or with
+     * PHPUnit 9's Generator::getMock().
+     */
+    private static function generateTestDouble($type, $mockObject, $markAsMockObject, ?array $methods = array(), array $arguments = array(), $mockClassName = '', $callOriginalConstructor = true)
+    {
+        if (class_exists('PHPUnit\Framework\MockObject\Generator\Generator')) {
+            $generator = new \PHPUnit\Framework\MockObject\Generator\Generator();
+
+            return $generator->testDouble($type, $mockObject, $markAsMockObject, $methods, $arguments, $mockClassName, $callOriginalConstructor);
+        }
+
+        $generator = new \PHPUnit\Framework\MockObject\Generator();
+
+        return $generator->getMock($type, $methods, $arguments, $mockClassName, $callOriginalConstructor);
+    }
+
+    /**
      * @dataProvider getManagerGeneratorAndStorage
      */
     #[DataProvider('getManagerGeneratorAndStorage')]
@@ -213,10 +231,9 @@ class CsrfTokenManagerTest extends TestCase
 
     private static function getGeneratorAndStorage()
     {
-        $gen = new \PHPUnit\Framework\MockObject\Generator\Generator();
         return array(
-            $gen->testDouble('Symfony\Component\Security\Csrf\TokenGenerator\TokenGeneratorInterface', true, true),
-            $gen->testDouble('Symfony\Component\Security\Csrf\TokenStorage\TokenStorageInterface', true, true),
+            self::generateTestDouble('Symfony\Component\Security\Csrf\TokenGenerator\TokenGeneratorInterface', true, true),
+            self::generateTestDouble('Symfony\Component\Security\Csrf\TokenStorage\TokenStorageInterface', true, true),
         );
     }
 

@@ -19,6 +19,8 @@ use Symfony\Component\Yaml\Inline;
 
 class InlineTest extends TestCase
 {
+    use \Symfony\Bridge\PhpUnit\ExpectUserDeprecationMessageTrait;
+
     /**
      * @dataProvider getTestsForParse
      */
@@ -213,7 +215,7 @@ class InlineTest extends TestCase
     #[Group('legacy')]
     public function testParseUnquotedScalarStartingWithReservedAtIndicator()
     {
-        $this->expectUserDeprecationMessage('Not quoting the scalar "@foo " starting with "@" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Not quoting the scalar "@foo " starting with "@" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         Inline::parse('{ foo: @foo }');
     }
@@ -224,7 +226,7 @@ class InlineTest extends TestCase
     #[Group('legacy')]
     public function testParseUnquotedScalarStartingWithReservedBacktickIndicator()
     {
-        $this->expectUserDeprecationMessage('Not quoting the scalar "`foo " starting with "`" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Not quoting the scalar "`foo " starting with "`" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         Inline::parse('{ foo: `foo }');
     }
@@ -235,7 +237,7 @@ class InlineTest extends TestCase
     #[Group('legacy')]
     public function testParseUnquotedScalarStartingWithLiteralStyleIndicator()
     {
-        $this->expectUserDeprecationMessage('Not quoting the scalar "|foo " starting with "|" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Not quoting the scalar "|foo " starting with "|" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         Inline::parse('{ foo: |foo }');
     }
@@ -246,7 +248,7 @@ class InlineTest extends TestCase
     #[Group('legacy')]
     public function testParseUnquotedScalarStartingWithFoldedStyleIndicator()
     {
-        $this->expectUserDeprecationMessage('Not quoting the scalar ">foo " starting with ">" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Not quoting the scalar ">foo " starting with ">" is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         Inline::parse('{ foo: >foo }');
     }

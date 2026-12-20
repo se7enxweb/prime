@@ -21,6 +21,24 @@ use Symfony\Component\Security\Http\HttpUtils;
 class DefaultAuthenticationSuccessHandlerTest extends TestCase
 {
     /**
+     * Creates a test double outside a test method (in a static data provider),
+     * with PHPUnit 10+'s Generator\Generator::testDouble() arguments, or with
+     * PHPUnit 9's Generator::getMock().
+     */
+    private static function generateTestDouble($type, $mockObject, $markAsMockObject, ?array $methods = array(), array $arguments = array(), $mockClassName = '', $callOriginalConstructor = true)
+    {
+        if (class_exists('PHPUnit\Framework\MockObject\Generator\Generator')) {
+            $generator = new \PHPUnit\Framework\MockObject\Generator\Generator();
+
+            return $generator->testDouble($type, $mockObject, $markAsMockObject, $methods, $arguments, $mockClassName, $callOriginalConstructor);
+        }
+
+        $generator = new \PHPUnit\Framework\MockObject\Generator();
+
+        return $generator->getMock($type, $methods, $arguments, $mockClassName, $callOriginalConstructor);
+    }
+
+    /**
      * @dataProvider getRequestRedirections
      */
     #[DataProvider('getRequestRedirections')]
@@ -39,8 +57,7 @@ class DefaultAuthenticationSuccessHandlerTest extends TestCase
 
     public static function getRequestRedirections()
     {
-        $gen = new \PHPUnit\Framework\MockObject\Generator\Generator();
-        $session = $gen->testDouble('Symfony\Component\HttpFoundation\Session\SessionInterface', true, false);
+        $session = self::generateTestDouble('Symfony\Component\HttpFoundation\Session\SessionInterface', true, false);
         $session->method('get')->willReturnMap(array(
             array('_security.admin.target_path', null, '/admin/dashboard'),
         ));

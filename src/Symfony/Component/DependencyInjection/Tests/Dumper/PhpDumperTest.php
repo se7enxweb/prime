@@ -27,6 +27,8 @@ require_once __DIR__.'/../Fixtures/includes/classes.php';
 
 class PhpDumperTest extends TestCase
 {
+    use \Symfony\Bridge\PhpUnit\ExpectUserDeprecationMessageTrait;
+
     protected static $fixturesPath;
 
     public static function setUpBeforeClass(): void
@@ -392,7 +394,7 @@ class PhpDumperTest extends TestCase
     #[Group('legacy')]
     public function testPrivateServiceTriggersDeprecation()
     {
-        $this->expectUserDeprecationMessage('The "foo" service is deprecated. You should stop using it, as it will soon be removed.');
+        $this->expectUserDeprecationMessageCompat('The "foo" service is deprecated. You should stop using it, as it will soon be removed.');
 
         $container = new ContainerBuilder();
         $container->register('foo', 'stdClass')

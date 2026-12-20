@@ -23,6 +23,8 @@ use Symfony\Component\Yaml\Yaml;
 
 class ParserTest extends TestCase
 {
+    use \Symfony\Bridge\PhpUnit\ExpectUserDeprecationMessageTrait;
+
     /** @var Parser */
     protected $parser;
 
@@ -968,7 +970,7 @@ EOF;
     #[Group('legacy')]
     public function testColonInMappingValueException()
     {
-        $this->expectUserDeprecationMessage('Using a colon in the unquoted mapping value "bar: baz" in line 1 is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
+        $this->expectUserDeprecationMessageCompat('Using a colon in the unquoted mapping value "bar: baz" in line 1 is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
 
         $yaml = <<<'EOF'
 foo: bar: baz
