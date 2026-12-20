@@ -70,7 +70,12 @@ class SecurityDataCollectorTest extends TestCase
         $this->assertCount(0, $collector->getRoles());
         $this->assertCount(0, $collector->getInheritedRoles());
         $this->assertEmpty($collector->getUser());
-    }    #[DataProvider('provideRoles')]
+    }
+
+    /**
+     * @dataProvider provideRoles
+     */
+    #[DataProvider('provideRoles')]
     public function testCollectAuthenticationTokenAndRoles(array $roles, array $normalizedRoles, array $inheritedRoles)
     {
         $tokenStorage = new TokenStorage();

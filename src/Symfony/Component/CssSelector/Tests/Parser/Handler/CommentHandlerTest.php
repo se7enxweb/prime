@@ -18,7 +18,11 @@ use Symfony\Component\CssSelector\Parser\TokenStream;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class CommentHandlerTest extends AbstractHandlerTest
-{    #[DataProvider('getHandleValueTestData')]
+{
+    /**
+     * @dataProvider getHandleValueTestData
+     */
+    #[DataProvider('getHandleValueTestData')]
     public function testHandleValue($value, Token $unusedArgument, $remainingContent)
     {
         $reader = new Reader($value);

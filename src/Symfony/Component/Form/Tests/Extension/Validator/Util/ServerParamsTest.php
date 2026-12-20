@@ -38,7 +38,12 @@ class ServerParamsTest extends TestCase
         $serverParams = new ServerParams($requestStack);
 
 $this->assertEquals(1024, $serverParams->getContentLength());
-    }    #[DataProvider('getGetPostMaxSizeTestData')]
+    }
+
+    /**
+     * @dataProvider getGetPostMaxSizeTestData
+     */
+    #[DataProvider('getGetPostMaxSizeTestData')]
     public function testGetPostMaxSize($size, $bytes)
     {
         $serverParams = $this->getMockBuilder('Symfony\Component\Form\Extension\Validator\Util\ServerParams')->onlyMethods(array('getNormalizedIniPostMaxSize'))->getMock();

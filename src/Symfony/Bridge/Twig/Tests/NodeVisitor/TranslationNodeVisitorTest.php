@@ -22,7 +22,11 @@ use Twig\Node\Expression\NameExpression;
 use Twig\Node\Node;
 
 class TranslationNodeVisitorTest extends TestCase
-{    #[DataProvider('getMessagesExtractionTestData')]
+{
+    /**
+     * @dataProvider getMessagesExtractionTestData
+     */
+    #[DataProvider('getMessagesExtractionTestData')]
     public function testMessagesExtraction(Node $node, array $expectedMessages)
     {
         $env = new Environment($this->getMockBuilder('Twig\Loader\LoaderInterface')->getMock(), array('cache' => false, 'autoescape' => false, 'optimizations' => 0));

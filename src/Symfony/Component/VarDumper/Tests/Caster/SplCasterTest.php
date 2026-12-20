@@ -61,7 +61,12 @@ SplFileInfo {
 EOTXT
             ),
         );
-    }    #[DataProvider('getCastFileInfoTests')]
+    }
+
+    /**
+     * @dataProvider getCastFileInfoTests
+     */
+    #[DataProvider('getCastFileInfoTests')]
     public function testCastFileInfo($file, $dump)
     {
         $this->assertDumpMatchesFormat($dump, new \SplFileInfo($file));

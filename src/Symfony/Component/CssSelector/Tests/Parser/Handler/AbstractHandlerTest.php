@@ -21,7 +21,11 @@ use Symfony\Component\CssSelector\Parser\TokenStream;
  * @author Jean-François Simon <contact@jfsimon.fr>
  */
 abstract class AbstractHandlerTest extends TestCase
-{    #[DataProvider('getHandleValueTestData')]
+{
+    /**
+     * @dataProvider getHandleValueTestData
+     */
+    #[DataProvider('getHandleValueTestData')]
     public function testHandleValue($value, Token $expectedToken, $remainingContent)
     {
         $reader = new Reader($value);
@@ -30,7 +34,12 @@ abstract class AbstractHandlerTest extends TestCase
         $this->assertTrue($this->generateHandler()->handle($reader, $stream));
         $this->assertEquals($expectedToken, $stream->getNext());
         $this->assertRemainingContent($reader, $remainingContent);
-    }    #[DataProvider('getDontHandleValueTestData')]
+    }
+
+    /**
+     * @dataProvider getDontHandleValueTestData
+     */
+    #[DataProvider('getDontHandleValueTestData')]
     public function testDontHandleValue($value)
     {
         $reader = new Reader($value);

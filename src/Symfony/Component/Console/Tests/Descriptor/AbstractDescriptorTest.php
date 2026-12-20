@@ -21,23 +21,47 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\BufferedOutput;
 
 abstract class AbstractDescriptorTest extends TestCase
-{    #[DataProvider('getDescribeInputArgumentTestData')]
+{
+    /**
+     * @dataProvider getDescribeInputArgumentTestData
+     */
+    #[DataProvider('getDescribeInputArgumentTestData')]
     public function testDescribeInputArgument(InputArgument $argument, $expectedDescription)
     {
         $this->assertDescription($expectedDescription, $argument);
-    }    #[DataProvider('getDescribeInputOptionTestData')]
+    }
+
+    /**
+     * @dataProvider getDescribeInputOptionTestData
+     */
+    #[DataProvider('getDescribeInputOptionTestData')]
     public function testDescribeInputOption(InputOption $option, $expectedDescription)
     {
         $this->assertDescription($expectedDescription, $option);
-    }    #[DataProvider('getDescribeInputDefinitionTestData')]
+    }
+
+    /**
+     * @dataProvider getDescribeInputDefinitionTestData
+     */
+    #[DataProvider('getDescribeInputDefinitionTestData')]
     public function testDescribeInputDefinition(InputDefinition $definition, $expectedDescription)
     {
         $this->assertDescription($expectedDescription, $definition);
-    }    #[DataProvider('getDescribeCommandTestData')]
+    }
+
+    /**
+     * @dataProvider getDescribeCommandTestData
+     */
+    #[DataProvider('getDescribeCommandTestData')]
     public function testDescribeCommand(Command $command, $expectedDescription)
     {
         $this->assertDescription($expectedDescription, $command);
-    }    #[DataProvider('getDescribeApplicationTestData')]
+    }
+
+    /**
+     * @dataProvider getDescribeApplicationTestData
+     */
+    #[DataProvider('getDescribeApplicationTestData')]
     public function testDescribeApplication(Application $application, $expectedDescription)
     {
         // Replaces the dynamic placeholders of the command help text with a static version.

@@ -27,7 +27,11 @@ use Symfony\Component\Routing\Route;
 use Symfony\Component\Routing\RouteCollection;
 
 abstract class AbstractDescriptorTest extends TestCase
-{    #[DataProvider('getDescribeRouteCollectionTestData')]
+{
+    /**
+     * @dataProvider getDescribeRouteCollectionTestData
+     */
+    #[DataProvider('getDescribeRouteCollectionTestData')]
     public function testDescribeRouteCollection(RouteCollection $routes, $expectedDescription)
     {
         $this->assertDescription($expectedDescription, $routes);

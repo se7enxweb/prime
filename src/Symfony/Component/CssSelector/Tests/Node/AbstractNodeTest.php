@@ -16,11 +16,20 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\CssSelector\Node\NodeInterface;
 
 abstract class AbstractNodeTest extends TestCase
-{    #[DataProvider('getToStringConversionTestData')]
+{
+    /**
+     * @dataProvider getToStringConversionTestData
+     */
+    #[DataProvider('getToStringConversionTestData')]
     public function testToStringConversion(NodeInterface $node, $representation)
     {
         $this->assertEquals($representation, (string) $node);
-    }    #[DataProvider('getSpecificityValueTestData')]
+    }
+
+    /**
+     * @dataProvider getSpecificityValueTestData
+     */
+    #[DataProvider('getSpecificityValueTestData')]
     public function testSpecificityValue(NodeInterface $node, $value)
     {
         $this->assertEquals($value, $node->getSpecificity()->getValue());

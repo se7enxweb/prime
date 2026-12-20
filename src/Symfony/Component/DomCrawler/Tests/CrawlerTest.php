@@ -504,7 +504,12 @@ EOF
         $this->assertCount(0, $crawler->filterXPath('.'), '->filterXPath() returns an empty result if the XPath references the fake root node');
         $this->assertCount(0, $crawler->filterXPath('self::*'), '->filterXPath() returns an empty result if the XPath references the fake root node');
         $this->assertCount(0, $crawler->filterXPath('self::_root'), '->filterXPath() returns an empty result if the XPath references the fake root node');
-    }    #[Group('legacy')]
+    }
+
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
     public function testLegacyFilterXPathWithFakeRoot()
     {
         $crawler = $this->createTestCrawler();

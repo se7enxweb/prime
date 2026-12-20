@@ -45,7 +45,12 @@ class CssSelectorConverterTest extends TestCase
 
         $converter = new CssSelectorConverter();
         $converter->toXPath('h1:');
-    }    #[DataProvider('getCssToXPathWithoutPrefixTestData')]
+    }
+
+    /**
+     * @dataProvider getCssToXPathWithoutPrefixTestData
+     */
+    #[DataProvider('getCssToXPathWithoutPrefixTestData')]
     public function testCssToXPathWithoutPrefix($css, $xpath)
     {
         $converter = new CssSelectorConverter();
