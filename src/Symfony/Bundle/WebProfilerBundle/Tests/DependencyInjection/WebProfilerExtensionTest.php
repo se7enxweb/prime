@@ -50,7 +50,9 @@ class WebProfilerExtensionTest extends TestCase
         $this->kernel = $this->getMockBuilder('Symfony\\Component\\HttpKernel\\KernelInterface')->getMock();
 
         $this->container = new ContainerBuilder();
-        $this->container->register('router', get_class($this->createMock('Symfony\\Component\\Routing\\RouterInterface')));
+        // A plain class: the container instantiates the service itself, which a
+        // PHPUnit mock class does not support (its state is never initialized).
+        $this->container->register('router', __NAMESPACE__.'\\WebProfilerExtensionTestRouter');
         $this->container->register('twig', 'Twig\Environment');
         $this->container->register('twig_loader', 'Twig\Loader\ArrayLoader')->addArgument(array());
         $this->container->register('twig', 'Twig\Environment')->addArgument(new Reference('twig_loader'));
@@ -131,5 +133,35 @@ class WebProfilerExtensionTest extends TestCase
         $container->set('kernel', $this->kernel);
 
         return $container;
+    }
+}
+
+class WebProfilerExtensionTestRouter implements \Symfony\Component\Routing\RouterInterface
+{
+    private $context;
+
+    public function setContext(\Symfony\Component\Routing\RequestContext $context)
+    {
+        $this->context = $context;
+    }
+
+    public function getContext()
+    {
+        return $this->context ?: $this->context = new \Symfony\Component\Routing\RequestContext();
+    }
+
+    public function getRouteCollection()
+    {
+        return new \Symfony\Component\Routing\RouteCollection();
+    }
+
+    public function generate($name, $parameters = array(), $referenceType = self::ABSOLUTE_PATH)
+    {
+        return '/';
+    }
+
+    public function match($pathinfo)
+    {
+        return array();
     }
 }
