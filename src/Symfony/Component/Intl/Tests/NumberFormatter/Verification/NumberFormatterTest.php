@@ -67,7 +67,9 @@ class NumberFormatterTest extends AbstractNumberFormatterTest
             array(1.123, '1.1', 1, 1),
             array(1.123, '1.12', 2, 2),
             array(1.123, '1.123', -1, 0),
-            array(1.123, '1.123', 'abc', 0),
+            // A non-numeric value is a TypeError since PHP 8 (the attribute is
+            // left alone); before, the extension casts it to 0.
+            \PHP_VERSION_ID >= 80000 ? array(1.123, '1.123', 'abc', 0) : array(1.123, '1', 'abc', 0),
         );
     }
 
@@ -78,7 +80,7 @@ class NumberFormatterTest extends AbstractNumberFormatterTest
             array(1000, '1000', 0, 0),
             array(1000, '1,000', 1, 1),
             array(1000, '1,000', 2, 1),
-            array(1000, '1,000', 'abc', 1),
+            \PHP_VERSION_ID >= 80000 ? array(1000, '1,000', 'abc', 1) : array(1000, '1000', 'abc', 0),
             array(1000, '1,000', -1, 1),
         );
     }

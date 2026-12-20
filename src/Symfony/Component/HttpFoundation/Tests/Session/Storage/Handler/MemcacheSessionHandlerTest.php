@@ -46,9 +46,13 @@ class MemcacheSessionHandlerTest extends TestCase
             require_once __DIR__.'/Fixtures/MemcacheMock.php';
             $memcacheClass = Fixtures\MemcacheMock::class;
         } else {
-            $memcacheClass = 'Memcache';
+            require_once __DIR__.'/Fixtures/LegacyMemcacheMock.php';
+            $memcacheClass = Fixtures\LegacyMemcacheMock::class;
         }
-        $this->memcache = $this->getMockBuilder($memcacheClass)->getMock();
+        $this->memcache = $this->getMockBuilder($memcacheClass)
+            ->disableOriginalConstructor()
+            ->onlyMethods(array('get', 'set', 'delete'))
+            ->getMock();
         $this->storage = new MemcacheSessionHandler(
             $this->memcache,
             array('prefix' => self::PREFIX, 'expiretime' => self::TTL)

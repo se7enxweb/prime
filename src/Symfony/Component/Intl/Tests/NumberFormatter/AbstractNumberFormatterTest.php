@@ -326,9 +326,9 @@ abstract class AbstractNumberFormatterTest extends TestCase
     #[DataProvider('formatTypeCurrencyProvider')]
     public function testFormatTypeCurrency($formatter, $value)
     {
-        $this->expectException(\ValueError::class);
-
-        $formatter->format($value, NumberFormatter::TYPE_CURRENCY);
+        $this->assertTypeRejected($formatter, function () use ($formatter, $value) {
+            return $formatter->format($value, NumberFormatter::TYPE_CURRENCY);
+        });
     }
 
     /**
@@ -337,8 +337,9 @@ abstract class AbstractNumberFormatterTest extends TestCase
     #[DataProvider('formatTypeCurrencyProvider')]
     public function testFormatTypeCurrencyReturn($formatter, $value)
     {
-        $this->expectException(\ValueError::class);
-        $formatter->format($value, NumberFormatter::TYPE_CURRENCY);
+        $this->assertTypeRejected($formatter, function () use ($formatter, $value) {
+            return $formatter->format($value, NumberFormatter::TYPE_CURRENCY);
+        });
     }
 
     public static function formatTypeCurrencyProvider()
@@ -698,10 +699,10 @@ abstract class AbstractNumberFormatterTest extends TestCase
 
     public function testParseTypeDefault()
     {
-        $this->expectException(\ValueError::class);
-
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
-        $formatter->parse('1', NumberFormatter::TYPE_DEFAULT);
+        $this->assertTypeRejected($formatter, function () use ($formatter) {
+            return $formatter->parse('1', NumberFormatter::TYPE_DEFAULT);
+        });
     }
 
     /**
@@ -840,10 +841,39 @@ abstract class AbstractNumberFormatterTest extends TestCase
 
     public function testParseTypeCurrency()
     {
-        $this->expectException(\ValueError::class);
-
         $formatter = static::getNumberFormatter('en', NumberFormatter::DECIMAL);
-        $formatter->parse('1', NumberFormatter::TYPE_CURRENCY);
+        $this->assertTypeRejected($formatter, function () use ($formatter) {
+            return $formatter->parse('1', NumberFormatter::TYPE_CURRENCY);
+        });
+    }
+
+    /**
+     * An invalid type is a ValueError in the Intl stub and in the intl
+     * extension since PHP 8; before PHP 8 the extension warns and returns false.
+     */
+    private function assertTypeRejected($formatter, \Closure $call)
+    {
+        if (\PHP_VERSION_ID < 80000 && !$formatter instanceof \Symfony\Component\Intl\NumberFormatter\NumberFormatter) {
+            $warning = null;
+            set_error_handler(function ($type, $message) use (&$warning) {
+                $warning = $message;
+
+                return true;
+            });
+            try {
+                $result = $call();
+            } finally {
+                restore_error_handler();
+            }
+
+            $this->assertFalse($result);
+            $this->assertNotNull($warning, 'A warning is raised.');
+
+            return;
+        }
+
+        $this->expectException(\ValueError::class);
+        $call();
     }
 
     public function testParseWithNotNullPositionValue()

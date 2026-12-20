@@ -113,10 +113,10 @@ $this->assertSame($list, $this->factory->createListFromChoices($choices2));
         $list2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createListFromChoices')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$choices1, $list1],
                 [$choices2, $list2],
-            ]);
+            ]));
 
 $this->assertSame($list1, $this->factory->createListFromChoices($choices1));
 $this->assertSame($list2, $this->factory->createListFromChoices($choices2));
@@ -146,10 +146,10 @@ $this->assertSame($list, $this->factory->createListFromChoices($choices, $closur
         $closure2 = function () {};
         $this->decoratedFactory->expects($this->any())
             ->method('createListFromChoices')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$choices, $closure1, $list1],
                 [$choices, $closure2, $list2],
-            ]);
+            ]));
 
 $this->assertSame($list1, $this->factory->createListFromChoices($choices, $closure1));
 $this->assertSame($list2, $this->factory->createListFromChoices($choices, $closure2));
@@ -316,10 +316,10 @@ $this->assertSame($list, $this->factory->createListFromLoader($loader));
         $list2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createListFromLoader')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$loader1, $list1],
                 [$loader2, $list2],
-            ]);
+            ]));
 
 $this->assertSame($list1, $this->factory->createListFromLoader($loader1));
 $this->assertSame($list2, $this->factory->createListFromLoader($loader2));
@@ -349,10 +349,10 @@ $this->assertSame($list, $this->factory->createListFromLoader($loader, $closure)
         $closure2 = function () {};
         $this->decoratedFactory->expects($this->any())
             ->method('createListFromLoader')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$loader, $closure1, $list1],
                 [$loader, $closure2, $list2],
-            ]);
+            ]));
 
 $this->assertSame($list1, $this->factory->createListFromLoader($loader, $closure1));
 $this->assertSame($list2, $this->factory->createListFromLoader($loader, $closure2));
@@ -382,10 +382,10 @@ $this->assertSame($view, $this->factory->createView($list, $preferred));
         $view2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createView')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$list, $preferred1, $view1],
                 [$list, $preferred2, $view2],
-            ]);
+            ]));
 
 $this->assertSame($view1, $this->factory->createView($list, $preferred1));
 $this->assertSame($view2, $this->factory->createView($list, $preferred2));
@@ -415,10 +415,10 @@ $this->assertSame($view, $this->factory->createView($list, $preferred));
         $view2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createView')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$list, $preferred1, $view1],
                 [$list, $preferred2, $view2],
-            ]);
+            ]));
 
 $this->assertSame($view1, $this->factory->createView($list, $preferred1));
 $this->assertSame($view2, $this->factory->createView($list, $preferred2));
@@ -448,10 +448,10 @@ $this->assertSame($view, $this->factory->createView($list, null, $labels));
         $view2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createView')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$list, null, $labels1, $view1],
                 [$list, null, $labels2, $view2],
-            ]);
+            ]));
 
 $this->assertSame($view1, $this->factory->createView($list, null, $labels1));
 $this->assertSame($view2, $this->factory->createView($list, null, $labels2));
@@ -481,10 +481,10 @@ $this->assertSame($view, $this->factory->createView($list, null, null, $index));
         $view2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createView')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$list, null, null, $index1, $view1],
                 [$list, null, null, $index2, $view2],
-            ]);
+            ]));
 
 $this->assertSame($view1, $this->factory->createView($list, null, null, $index1));
 $this->assertSame($view2, $this->factory->createView($list, null, null, $index2));
@@ -514,10 +514,10 @@ $this->assertSame($view, $this->factory->createView($list, null, null, null, $gr
         $view2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createView')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$list, null, null, null, $groupBy1, $view1],
                 [$list, null, null, null, $groupBy2, $view2],
-            ]);
+            ]));
 
 $this->assertSame($view1, $this->factory->createView($list, null, null, null, $groupBy1));
 $this->assertSame($view2, $this->factory->createView($list, null, null, null, $groupBy2));
@@ -547,10 +547,10 @@ $this->assertSame($view, $this->factory->createView($list, null, null, null, nul
         $view2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createView')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$list, null, null, null, null, $attr1, $view1],
                 [$list, null, null, null, null, $attr2, $view2],
-            ]);
+            ]));
 
 $this->assertSame($view1, $this->factory->createView($list, null, null, null, null, $attr1));
 $this->assertSame($view2, $this->factory->createView($list, null, null, null, null, $attr2));
@@ -580,10 +580,10 @@ $this->assertSame($view, $this->factory->createView($list, null, null, null, nul
         $view2 = new \stdClass();
         $this->decoratedFactory->expects($this->any())
             ->method('createView')
-            ->willReturnMap([
+            ->willReturnCallback(self::returnByArgs([
                 [$list, null, null, null, null, $attr1, $view1],
                 [$list, null, null, null, null, $attr2, $view2],
-            ]);
+            ]));
 
 $this->assertSame($view1, $this->factory->createView($list, null, null, null, null, $attr1));
 $this->assertSame($view2, $this->factory->createView($list, null, null, null, null, $attr2));
@@ -639,5 +639,26 @@ $this->assertSame($view2, $this->factory->createView($list, null, null, null, nu
             array(1, 'a'),
             array('', 'a'),
         );
+    }
+
+    /**
+     * Returns the last element of the first row whose other elements match the
+     * leading call arguments (strictly). PHPUnit 9 pads the arguments with the
+     * defaults of the mocked method and PHPUnit 10+ does not, which a
+     * willReturnMap() row cannot express for both.
+     */
+    private static function returnByArgs(array $map)
+    {
+        return function () use ($map) {
+            $args = \func_get_args();
+            foreach ($map as $row) {
+                $return = array_pop($row);
+                if (\array_slice($args, 0, \count($row)) === $row) {
+                    return $return;
+                }
+            }
+
+            return null;
+        };
     }
 }
