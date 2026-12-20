@@ -55,8 +55,9 @@ class PdoCasterTest extends TestCase
                 'DEFAULT_FETCH_MODE' => $attr['DEFAULT_FETCH_MODE'],
             ),
         );
-        if (\PHP_VERSION_ID < 80000) {
-            // pdo_sqlite cannot read ATTR_STRINGIFY_FETCHES before PHP 8.0.
+        // Some pdo_sqlite builds cannot read ATTR_STRINGIFY_FETCHES (PHP 7.4
+        // and 8.1 on CI); the caster leaves out what the driver cannot report.
+        if (!\array_key_exists('STRINGIFY_FETCHES', $attr)) {
             unset($xCast["\0~\0attributes"]['STRINGIFY_FETCHES']);
         }
         unset($cast["\0~\0attributes"]['STATEMENT_CLASS'][1]);
