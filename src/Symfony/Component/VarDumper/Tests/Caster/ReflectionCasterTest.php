@@ -37,8 +37,7 @@ ReflectionClass {
     "IS_IMPLICIT_ABSTRACT" => %d
     "IS_EXPLICIT_ABSTRACT" => %d
     "IS_FINAL" => %d
-%A
-  ]
+%A  ]
   properties: array:%d [
     "name" => ReflectionProperty {
 %A    +name: "name"
@@ -189,8 +188,7 @@ EODUMP;
 
         $expectedDump = <<<'EODUMP'
 Generator {
-%A
-  closed: true
+%A  closed: true
 }
 EODUMP;
         $this->assertDumpMatchesFormat($expectedDump, $generator);

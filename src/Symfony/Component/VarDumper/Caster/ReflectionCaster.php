@@ -261,6 +261,11 @@ class ReflectionCaster
         }
 
         try {
+            // PHP 7 throws a plain \Exception from getDefaultValue() for
+            // parameters of internal functions, which escaped this catch.
+            if (!$c->isDefaultValueAvailable()) {
+                throw new \ReflectionException('No default value available.');
+            }
             $a[$prefix.'default'] = $v = $c->getDefaultValue();
             if (method_exists($c, 'isDefaultValueConstant') && $c->isDefaultValueConstant()) {
                 $a[$prefix.'default'] = new ConstStub($c->getDefaultValueConstantName(), $v);
