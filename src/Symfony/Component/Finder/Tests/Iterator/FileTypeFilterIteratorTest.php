@@ -17,7 +17,11 @@ use Symfony\Component\Finder\Iterator\FileTypeFilterIterator;
 
 class FileTypeFilterIteratorTest extends RealIteratorTestCase
 {
-    #[DataProvider('getAcceptData')]    public function testAccept($mode, $expected)
+    /**
+     * @dataProvider getAcceptData
+     */
+    #[DataProvider('getAcceptData')]
+    public function testAccept($mode, $expected)
     {
         $inner = new InnerTypeIterator(self::$files);
 

@@ -23,9 +23,10 @@ use Symfony\Component\Validator\ExecutionContext;
 use Symfony\Component\Validator\Tests\Fixtures\ConstraintA;
 use Symfony\Component\Validator\ValidationVisitor;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyExecutionContextTest extends TestCase
 {
     const TRANS_DOMAIN = 'trans_domain';

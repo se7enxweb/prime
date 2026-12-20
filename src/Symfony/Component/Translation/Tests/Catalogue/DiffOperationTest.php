@@ -16,9 +16,10 @@ use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Translation\Catalogue\DiffOperation;
 use Symfony\Component\Translation\MessageCatalogueInterface;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class DiffOperationTest extends TargetOperationTest
 {
     protected function createOperation(MessageCatalogueInterface $source, MessageCatalogueInterface $target)

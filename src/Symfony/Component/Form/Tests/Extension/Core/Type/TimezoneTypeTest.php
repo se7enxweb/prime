@@ -19,7 +19,11 @@ class TimezoneTypeTest extends BaseTypeTest
 {
     const TESTED_TYPE = 'Symfony\Component\Form\Extension\Core\Type\TimezoneType';
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('timezone');
 

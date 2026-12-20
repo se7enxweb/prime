@@ -29,7 +29,11 @@ class CrossCheckTest extends TestCase
         require_once self::$fixturesPath.'/includes/foo.php';
     }
 
-    #[DataProvider('crossCheckLoadersDumpers')]    public function testCrossCheck($fixture, $type)
+    /**
+     * @dataProvider crossCheckLoadersDumpers
+     */
+    #[DataProvider('crossCheckLoadersDumpers')]
+    public function testCrossCheck($fixture, $type)
     {
         $loaderClass = 'Symfony\\Component\\DependencyInjection\\Loader\\'.ucfirst($type).'FileLoader';
         $dumperClass = 'Symfony\\Component\\DependencyInjection\\Dumper\\'.ucfirst($type).'Dumper';

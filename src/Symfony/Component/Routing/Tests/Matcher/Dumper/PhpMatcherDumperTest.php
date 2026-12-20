@@ -84,7 +84,11 @@ class PhpMatcherDumperTest extends TestCase
         $matcher->match('/foo%3Abar');
     }
 
-    #[DataProvider('getRouteCollections')]    public function testDump(RouteCollection $collection, $fixture, $options = array())
+    /**
+     * @dataProvider getRouteCollections
+     */
+    #[DataProvider('getRouteCollections')]
+    public function testDump(RouteCollection $collection, $fixture, $options = array())
     {
         $basePath = __DIR__.'/../../Fixtures/dumper/';
 

@@ -39,7 +39,11 @@ class InputArgumentTest extends TestCase
         $this->assertTrue($argument->isRequired(), '__construct() can take "InputArgument::REQUIRED" as its mode');
     }
 
-    #[DataProvider('provideInvalidModes')]    public function testInvalidModes($mode)
+    /**
+     * @dataProvider provideInvalidModes
+     */
+    #[DataProvider('provideInvalidModes')]
+    public function testInvalidModes($mode)
     {
 $this->expectException('InvalidArgumentException');
             $this->expectExceptionMessage(sprintf('Argument mode "%s" is not valid.', $mode));

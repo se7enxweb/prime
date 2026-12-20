@@ -55,7 +55,11 @@ class TranslatorCacheTest extends TestCase
         rmdir($this->tmpDir);
     }
 
-    #[DataProvider('runForDebugAndProduction')]    public function testThatACacheIsUsed($debug)
+    /**
+     * @dataProvider runForDebugAndProduction
+     */
+    #[DataProvider('runForDebugAndProduction')]
+    public function testThatACacheIsUsed($debug)
     {
         $locale = 'any_locale';
         $format = 'some_format';
@@ -115,7 +119,11 @@ class TranslatorCacheTest extends TestCase
         $translator->trans($msgid);
     }
 
-    #[DataProvider('runForDebugAndProduction')]    public function testDifferentTranslatorsForSameLocaleDoNotOverwriteEachOthersCache($debug)
+    /**
+     * @dataProvider runForDebugAndProduction
+     */
+    #[DataProvider('runForDebugAndProduction')]
+    public function testDifferentTranslatorsForSameLocaleDoNotOverwriteEachOthersCache($debug)
     {
         /*
          * Similar to the previous test. After we used the second translator, make

@@ -41,7 +41,11 @@ class ArgvInputTest extends TestCase
         $this->assertEquals(array('name' => 'foo'), $input->getArguments(), '->parse() is stateless');
     }
 
-    #[DataProvider('provideOptions')]    public function testParseOptions($input, $options, $expectedOptions, $message)
+    /**
+     * @dataProvider provideOptions
+     */
+    #[DataProvider('provideOptions')]
+    public function testParseOptions($input, $options, $expectedOptions, $message)
     {
         $input = new ArgvInput($input);
         $input->bind(new InputDefinition($options));
@@ -157,7 +161,11 @@ class ArgvInputTest extends TestCase
         );
     }
 
-    #[DataProvider('provideInvalidInput')]    public function testInvalidInput($argv, $definition, $expectedExceptionMessage)
+    /**
+     * @dataProvider provideInvalidInput
+     */
+    #[DataProvider('provideInvalidInput')]
+    public function testInvalidInput($argv, $definition, $expectedExceptionMessage)
     {
         if (method_exists($this, 'expectException')) {
             $this->expectException('RuntimeException');
@@ -360,7 +368,11 @@ class ArgvInputTest extends TestCase
         $this->assertEquals('-f --bar=foo '.escapeshellarg('a b c d').' '.escapeshellarg("A\nB'C"), (string) $input);
     }
 
-    #[DataProvider('provideGetParameterOptionValues')]    public function testGetParameterOptionEqualSign($argv, $key, $expected)
+    /**
+     * @dataProvider provideGetParameterOptionValues
+     */
+    #[DataProvider('provideGetParameterOptionValues')]
+    public function testGetParameterOptionEqualSign($argv, $key, $expected)
     {
         $input = new ArgvInput($argv);
         $this->assertEquals($expected, $input->getParameterOption($key), '->getParameterOption() returns the expected value');

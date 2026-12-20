@@ -16,11 +16,12 @@ use PHPUnit\Framework\Attributes\Group;
 if (!class_exists('Symfony\Component\Form\Tests\Extension\Core\ChoiceList\AbstractChoiceListTest')) {
     return;
 }
-    #[Group('legacy')]
 /**
  * @author Premi Giorgio <giosh94mhz@gmail.com>
  * @author Bernhard Schussek <bschussek@gmail.com>
+ * @group legacy
  */
+    #[Group('legacy')]
 class LoadedEntityChoiceListSingleAssociationToIntIdTest extends AbstractEntityChoiceListSingleAssociationToIntIdTest
 {
     /**

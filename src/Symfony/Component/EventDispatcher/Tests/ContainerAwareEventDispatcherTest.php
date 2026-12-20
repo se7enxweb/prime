@@ -106,7 +106,11 @@ class ContainerAwareEventDispatcherTest extends AbstractEventDispatcherTest
         $dispatcher->dispatch('onEvent', $event);
     }
 
-    #[Group('legacy')]    public function testTriggerAListenerServiceOutOfScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testTriggerAListenerServiceOutOfScope()
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -126,7 +130,11 @@ class ContainerAwareEventDispatcherTest extends AbstractEventDispatcherTest
         $dispatcher->dispatch('onEvent');
     }
 
-    #[Group('legacy')]    public function testReEnteringAScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testReEnteringAScope()
     {
         $event = new Event();
 

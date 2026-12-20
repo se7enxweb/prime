@@ -18,7 +18,11 @@ use Symfony\Component\Translation\MessageSelector;
 
 class MessageSelectorTest extends TestCase
 {
-    #[DataProvider('getChooseTests')]    public function testChoose($expected, $id, $number)
+    /**
+     * @dataProvider getChooseTests
+     */
+    #[DataProvider('getChooseTests')]
+    public function testChoose($expected, $id, $number)
     {
         $selector = new MessageSelector();
 
@@ -32,7 +36,11 @@ class MessageSelectorTest extends TestCase
         $this->assertEquals('There are two apples', $selector->choose('There are two apples', 2, 'en'));
     }
 
-    #[DataProvider('getNonMatchingMessages')]    public function testThrowExceptionIfMatchingMessageCannotBeFound($id, $number)
+    /**
+     * @dataProvider getNonMatchingMessages
+     */
+    #[DataProvider('getNonMatchingMessages')]
+    public function testThrowExceptionIfMatchingMessageCannotBeFound($id, $number)
     {
         $this->expectException(\InvalidArgumentException::class);
 

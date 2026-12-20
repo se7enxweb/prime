@@ -29,7 +29,8 @@ class NonTraversableArrayObject implements \ArrayAccess, \Countable, \Serializab
         return array_key_exists($offset, $this->array);
     }
 
-    public function offsetGet($offset): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($offset)
     {
         return $this->array[$offset];
     }

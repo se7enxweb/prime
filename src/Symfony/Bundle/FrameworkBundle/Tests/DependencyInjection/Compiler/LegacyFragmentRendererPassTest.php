@@ -18,9 +18,10 @@ use Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\FragmentRenderer
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpFoundation\Request;
-    #[Group('legacy')]
 /**
+ * @group legacy
  */
+    #[Group('legacy')]
 class LegacyFragmentRendererPassTest extends TestCase
 {
     /**

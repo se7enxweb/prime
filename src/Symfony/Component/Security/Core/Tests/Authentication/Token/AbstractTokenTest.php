@@ -174,7 +174,11 @@ class AbstractTokenTest extends TestCase
         }
     }
 
-    #[DataProvider('getUsers')]    public function testSetUser($user)
+    /**
+     * @dataProvider getUsers
+     */
+    #[DataProvider('getUsers')]
+    public function testSetUser($user)
     {
         $token = $this->getToken();
         $token->setUser($user);
@@ -210,7 +214,11 @@ class AbstractTokenTest extends TestCase
         );
     }
 
-    #[DataProvider('getUserChanges')]    public function testSetUserSetsAuthenticatedToFalseWhenUserChanges($firstUser, $secondUser)
+    /**
+     * @dataProvider getUserChanges
+     */
+    #[DataProvider('getUserChanges')]
+    public function testSetUserSetsAuthenticatedToFalseWhenUserChanges($firstUser, $secondUser)
     {
         $token = $this->getToken();
         $token->setAuthenticated(true);
@@ -290,7 +298,11 @@ class AbstractTokenTest extends TestCase
         );
     }
 
-    #[DataProvider('getUsers')]    public function testSetUserDoesNotSetAuthenticatedToFalseWhenUserDoesNotChange($user)
+    /**
+     * @dataProvider getUsers
+     */
+    #[DataProvider('getUsers')]
+    public function testSetUserDoesNotSetAuthenticatedToFalseWhenUserDoesNotChange($user)
     {
         $token = $this->getToken();
         $token->setAuthenticated(true);

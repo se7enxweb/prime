@@ -19,9 +19,10 @@ use Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\TemplatingAssetH
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
-    #[Group('legacy')]
 /**
+ * @group legacy
  */
+    #[Group('legacy')]
 class LegacyTemplatingAssetHelperPassTest extends TestCase
 {
     public static function getScopesTests()
@@ -31,6 +32,9 @@ class LegacyTemplatingAssetHelperPassTest extends TestCase
             array('request'),
         );
     }
+    /**
+     * @dataProvider getScopesTests
+     */
     #[DataProvider('getScopesTests')]
     public function testFindLowestScopeInDefaultPackageWithReference($scope)
     {
@@ -48,6 +52,9 @@ class LegacyTemplatingAssetHelperPassTest extends TestCase
 
         $this->assertSame($scope, $definition->getScope());
     }
+    /**
+     * @dataProvider getScopesTests
+     */
     #[DataProvider('getScopesTests')]
     public function testFindLowestScopeInDefaultPackageWithDefinition($scope)
     {
@@ -64,6 +71,9 @@ class LegacyTemplatingAssetHelperPassTest extends TestCase
 
         $this->assertSame($scope, $definition->getScope());
     }
+    /**
+     * @dataProvider getScopesTests
+     */
     #[DataProvider('getScopesTests')]
     public function testFindLowestScopeInNamedPackageWithReference($scope)
     {
@@ -94,6 +104,9 @@ class LegacyTemplatingAssetHelperPassTest extends TestCase
 
         $this->assertSame($scope, $definition->getScope());
     }
+    /**
+     * @dataProvider getScopesTests
+     */
     #[DataProvider('getScopesTests')]
     public function testFindLowestScopeInNamedPackageWithDefinition($scope)
     {

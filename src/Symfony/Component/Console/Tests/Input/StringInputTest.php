@@ -21,7 +21,11 @@ use Symfony\Component\Console\Input\StringInput;
 
 class StringInputTest extends TestCase
 {
-    #[DataProvider('getTokenizeData')]    public function testTokenize($input, $tokens, $message)
+    /**
+     * @dataProvider getTokenizeData
+     */
+    #[DataProvider('getTokenizeData')]
+    public function testTokenize($input, $tokens, $message)
     {
         $input = new StringInput($input);
         $r = new \ReflectionClass('Symfony\Component\Console\Input\ArgvInput');
@@ -41,7 +45,11 @@ class StringInputTest extends TestCase
         $this->assertEquals('bar', $input->getOption('foo'));
     }
 
-    #[Group('legacy')]    public function testLegacyInputOptionDefinitionInConstructor()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyInputOptionDefinitionInConstructor()
     {
         $definition = new InputDefinition(
             array(new InputOption('foo', null, InputOption::VALUE_REQUIRED))

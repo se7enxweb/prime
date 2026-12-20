@@ -48,7 +48,11 @@ class XmlDumperTest extends TestCase
         $this->assertXmlStringEqualsXmlFile(self::$fixturesPath.'/xml/services8.xml', $dumper->dump(), '->dump() dumps parameters');
     }
 
-    #[Group('legacy')]    public function testLegacyAddService()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAddService()
     {
         $container = include self::$fixturesPath.'/containers/legacy-container9.php';
         $dumper = new XmlDumper($container);
@@ -121,7 +125,11 @@ class XmlDumperTest extends TestCase
 ", $dumper->dump());
     }
 
-    #[DataProvider('provideDecoratedServicesData')]    public function testDumpDecoratedServices($expectedXmlDump, $container)
+    /**
+     * @dataProvider provideDecoratedServicesData
+     */
+    #[DataProvider('provideDecoratedServicesData')]
+    public function testDumpDecoratedServices($expectedXmlDump, $container)
     {
         $dumper = new XmlDumper($container);
         $this->assertEquals($expectedXmlDump, $dumper->dump());
@@ -149,7 +157,11 @@ class XmlDumperTest extends TestCase
         );
     }
 
-    #[DataProvider('provideCompiledContainerData')]    public function testCompiledContainerCanBeDumped($containerFile)
+    /**
+     * @dataProvider provideCompiledContainerData
+     */
+    #[DataProvider('provideCompiledContainerData')]
+    public function testCompiledContainerCanBeDumped($containerFile)
     {
         $fixturesPath = __DIR__.'/../Fixtures';
         $container = require $fixturesPath.'/containers/'.$containerFile.'.php';

@@ -23,10 +23,11 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 
-#[Group('legacy')]
 /**
  * @author Bernhard Schussek <bschussek@gmail.com>
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyBindRequestListenerTest extends TestCase
 {
     private $values;
@@ -86,7 +87,11 @@ class LegacyBindRequestListenerTest extends TestCase
         );
     }
 
-    #[DataProvider('requestMethodProvider')]    public function testSubmitRequest($method)
+    /**
+     * @dataProvider requestMethodProvider
+     */
+    #[DataProvider('requestMethodProvider')]
+    public function testSubmitRequest($method)
     {
         $values = array('author' => $this->values);
         $files = array('author' => $this->filesNested);
@@ -108,7 +113,11 @@ class LegacyBindRequestListenerTest extends TestCase
         ), $event->getData());
     }
 
-    #[DataProvider('requestMethodProvider')]    public function testSubmitRequestWithEmptyName($method)
+    /**
+     * @dataProvider requestMethodProvider
+     */
+    #[DataProvider('requestMethodProvider')]
+    public function testSubmitRequestWithEmptyName($method)
     {
         $request = new Request(array(), $this->values, array(), array(), $this->filesPlain, array(
             'REQUEST_METHOD' => $method,
@@ -128,7 +137,11 @@ class LegacyBindRequestListenerTest extends TestCase
         ), $event->getData());
     }
 
-    #[DataProvider('requestMethodProvider')]    public function testSubmitEmptyRequestToCompoundForm($method)
+    /**
+     * @dataProvider requestMethodProvider
+     */
+    #[DataProvider('requestMethodProvider')]
+    public function testSubmitEmptyRequestToCompoundForm($method)
     {
         $request = new Request(array(), array(), array(), array(), array(), array(
             'REQUEST_METHOD' => $method,
@@ -148,7 +161,11 @@ class LegacyBindRequestListenerTest extends TestCase
         $this->assertEquals(array(), $event->getData());
     }
 
-    #[DataProvider('requestMethodProvider')]    public function testSubmitEmptyRequestToSimpleForm($method)
+    /**
+     * @dataProvider requestMethodProvider
+     */
+    #[DataProvider('requestMethodProvider')]
+    public function testSubmitEmptyRequestToSimpleForm($method)
     {
         $request = new Request(array(), array(), array(), array(), array(), array(
             'REQUEST_METHOD' => $method,

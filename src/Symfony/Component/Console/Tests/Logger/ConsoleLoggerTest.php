@@ -67,7 +67,11 @@ class ConsoleLoggerTest extends TestCase
         $this->assertInstanceOf('Psr\Log\LoggerInterface', $this->getLogger());
     }
 
-    #[DataProvider('provideLevelsAndMessages')]    public function testLogsAtAllLevels($level, $message)
+    /**
+     * @dataProvider provideLevelsAndMessages
+     */
+    #[DataProvider('provideLevelsAndMessages')]
+    public function testLogsAtAllLevels($level, $message)
     {
         $logger = $this->getLogger();
         $logger->{$level}($message, array('user' => 'Bob'));

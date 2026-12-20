@@ -134,7 +134,11 @@ abstract class AbstractLayoutTest extends FormIntegrationTestCase
 
     abstract protected function setTheme(FormView $view, array $themes);
 
-    #[Group('legacy')]    public function testEnctype()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testEnctype()
     {
         $form = $this->factory->createNamedBuilder('name', 'Symfony\Component\Form\Extension\Core\Type\FormType')
             ->add('file', 'Symfony\Component\Form\Extension\Core\Type\FileType')
@@ -143,7 +147,11 @@ abstract class AbstractLayoutTest extends FormIntegrationTestCase
         $this->assertEquals('enctype="multipart/form-data"', $this->renderEnctype($form->createView()));
     }
 
-    #[Group('legacy')]    public function testNoEnctype()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testNoEnctype()
     {
         $form = $this->factory->createNamedBuilder('name', 'Symfony\Component\Form\Extension\Core\Type\FormType')
             ->add('text', 'Symfony\Component\Form\Extension\Core\Type\TextType')
@@ -1765,7 +1773,11 @@ abstract class AbstractLayoutTest extends FormIntegrationTestCase
         );
     }
 
-    #[Group('legacy')]    public function testLegacyReadOnly()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyReadOnly()
     {
         $form = $this->factory->createNamed('name', 'Symfony\Component\Form\Extension\Core\Type\TextType', null, array(
             'read_only' => true,

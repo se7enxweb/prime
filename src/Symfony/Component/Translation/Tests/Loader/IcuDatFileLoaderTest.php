@@ -17,9 +17,10 @@ use PHPUnit\Framework\Attributes\RequiresPhp;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\Translation\Loader\IcuDatFileLoader;
 
-#[RequiresPhpExtension('intl')]
 /**
+ * @requires extension intl
  */
+#[RequiresPhpExtension('intl')]
 class IcuDatFileLoaderTest extends LocalizedTestCase
 {
     /**

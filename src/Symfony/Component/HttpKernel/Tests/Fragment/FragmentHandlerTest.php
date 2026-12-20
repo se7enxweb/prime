@@ -18,6 +18,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Fragment\FragmentHandler;
 
+/**
+ * @group time-sensitive
+ */
 #[Group('time-sensitive')]
 class FragmentHandlerTest extends TestCase
 {

@@ -106,7 +106,11 @@ class GetSetMethodNormalizerTest extends TestCase
         $this->assertEquals('bar', $obj->getBar());
     }
 
-    #[Group('legacy')]    public function testLegacyDenormalizeOnCamelCaseFormat()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyDenormalizeOnCamelCaseFormat()
     {
         $this->normalizer->setCamelizedAttributes(array('camel_case'));
         $obj = $this->normalizer->denormalize(
@@ -132,7 +136,11 @@ class GetSetMethodNormalizerTest extends TestCase
         $this->assertEquals(new GetSetDummy(), $this->normalizer->denormalize(null, __NAMESPACE__.'\GetSetDummy'));
     }
 
-    #[Group('legacy')]    public function testLegacyCamelizedAttributesNormalize()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCamelizedAttributesNormalize()
     {
         $obj = new GetCamelizedDummy('dunglas.fr');
         $obj->setFooBar('les-tilleuls.coop');
@@ -153,7 +161,11 @@ class GetSetMethodNormalizerTest extends TestCase
         ));
     }
 
-    #[Group('legacy')]    public function testLegacyCamelizedAttributesDenormalize()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCamelizedAttributesDenormalize()
     {
         $obj = new GetCamelizedDummy('dunglas.fr');
         $obj->setFooBar('les-tilleuls.coop');
@@ -204,11 +216,12 @@ class GetSetMethodNormalizerTest extends TestCase
         $this->assertEquals(array(1, 2, 3), $obj->getBaz());
     }
 
-    #[RequiresPhp('5.3.17')]
     /**
      * @see https://bugs.php.net/62715
      *
+     * @requires PHP 5.3.17
      */
+    #[RequiresPhp('5.3.17')]
     public function testConstructorDenormalizeWithOptionalDefaultArgument()
     {
         $obj = $this->normalizer->denormalize(
@@ -218,9 +231,10 @@ class GetSetMethodNormalizerTest extends TestCase
         $this->assertEquals('test', $obj->getBar());
     }
 
-    #[RequiresPhp('5.6')]
     /**
+     * @requires PHP 5.6
      */
+    #[RequiresPhp('5.6')]
     public function testConstructorDenormalizeWithVariadicArgument()
     {
         $obj = $this->normalizer->denormalize(
@@ -229,9 +243,10 @@ class GetSetMethodNormalizerTest extends TestCase
         $this->assertEquals(array(1, 2, 3), $obj->getFoo());
     }
 
-    #[RequiresPhp('5.6')]
     /**
+     * @requires PHP 5.6
      */
+    #[RequiresPhp('5.6')]
     public function testConstructorDenormalizeWithMissingVariadicArgument()
     {
         $obj = $this->normalizer->denormalize(
@@ -358,7 +373,11 @@ class GetSetMethodNormalizerTest extends TestCase
         );
     }
 
-    #[DataProvider('provideCallbacks')]    public function testCallbacks($callbacks, $value, $result, $message)
+    /**
+     * @dataProvider provideCallbacks
+     */
+    #[DataProvider('provideCallbacks')]
+    public function testCallbacks($callbacks, $value, $result, $message)
     {
         $this->normalizer->setCallbacks($callbacks);
 

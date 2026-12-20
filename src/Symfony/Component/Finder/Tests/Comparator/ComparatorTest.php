@@ -40,7 +40,11 @@ class ComparatorTest extends TestCase
         $this->assertEquals(8, $comparator->getTarget(), '->getTarget() returns the target');
     }
 
-    #[DataProvider('getTestData')]    public function testTest($operator, $target, $match, $noMatch)
+    /**
+     * @dataProvider getTestData
+     */
+    #[DataProvider('getTestData')]
+    public function testTest($operator, $target, $match, $noMatch)
     {
         $c = new Comparator();
         $c->setOperator($operator);

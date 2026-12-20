@@ -125,7 +125,11 @@ class PhpEngineTest extends TestCase
         $this->assertEquals('foobar', $engine->render('foo.php', array('template' => 'foo', 'parameters' => 'bar')), '->render() extract variables');
     }
 
-    #[DataProvider('forbiddenParameterNames')]    public function testRenderForbiddenParameter($name)
+    /**
+     * @dataProvider forbiddenParameterNames
+     */
+    #[DataProvider('forbiddenParameterNames')]
+    public function testRenderForbiddenParameter($name)
     {
         $this->expectException(\InvalidArgumentException::class);
 

@@ -15,7 +15,11 @@ namespace Symfony\Bundle\SecurityBundle\Tests\Functional;
 use PHPUnit\Framework\Attributes\DataProvider;
 class FormLoginTest extends WebTestCase
 {
-    #[DataProvider('getConfigs')]    public function testFormLogin($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFormLogin($config)
     {
         $client = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config));
 
@@ -31,7 +35,11 @@ class FormLoginTest extends WebTestCase
         $this->assertStringContainsString('You\'re browsing to path "/profile".', $text);
     }
 
-    #[DataProvider('getConfigs')]    public function testFormLogout($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFormLogout($config)
     {
         $client = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config));
 
@@ -61,7 +69,11 @@ class FormLoginTest extends WebTestCase
         $this->assertSame($logoutLinks[1]->getUri(), $logoutLinks[5]->getUri());
     }
 
-    #[DataProvider('getConfigs')]    public function testFormLoginWithCustomTargetPath($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFormLoginWithCustomTargetPath($config)
     {
         $client = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config));
 
@@ -78,7 +90,11 @@ class FormLoginTest extends WebTestCase
         $this->assertStringContainsString('You\'re browsing to path "/foo".', $text);
     }
 
-    #[DataProvider('getConfigs')]    public function testFormLoginRedirectsToProtectedResourceAfterLogin($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFormLoginRedirectsToProtectedResourceAfterLogin($config)
     {
         $client = $this->createClient(array('test_case' => 'StandardFormLogin', 'root_config' => $config));
 

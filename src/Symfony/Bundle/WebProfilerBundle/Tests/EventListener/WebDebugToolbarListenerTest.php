@@ -22,6 +22,9 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class WebDebugToolbarListenerTest extends TestCase
 {
+    /**
+     * @dataProvider getInjectToolbarTests
+     */
     #[DataProvider('getInjectToolbarTests')]
     public function testInjectToolbar($content, $expected)
     {
@@ -52,6 +55,9 @@ class WebDebugToolbarListenerTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider provideRedirects
+     */
     #[DataProvider('provideRedirects')]
     public function testRedirectionIsIntercepted($statusCode, $hasSession)
     {
@@ -109,6 +115,10 @@ class WebDebugToolbarListenerTest extends TestCase
         $this->assertEquals('<html><head></head><body></body></html>', $response->getContent());
     }
 
+    /**
+     * @depends testToolbarIsInjected
+     * @dataProvider provideRedirects
+     */
     #[Depends('testToolbarIsInjected')]
     #[DataProvider('provideRedirects')]
     public function testToolbarIsNotInjectedOnRedirection($statusCode, $hasSession)

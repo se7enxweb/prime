@@ -65,7 +65,11 @@ class YamlFileLoaderTest extends TestCase
         $m->invoke($loader, $path.'/parameters.ini');
     }
 
-    #[DataProvider('provideInvalidFiles')]    public function testLoadInvalidFile($file)
+    /**
+     * @dataProvider provideInvalidFiles
+     */
+    #[DataProvider('provideInvalidFiles')]
+    public function testLoadInvalidFile($file)
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\InvalidArgumentException::class);
 
@@ -117,7 +121,11 @@ class YamlFileLoaderTest extends TestCase
         $loader->load('services4_bad_import.yml');
     }
 
-    #[Group('legacy')]    public function testLegacyLoadServices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyLoadServices()
     {
         $container = new ContainerBuilder();
         $loader = new YamlFileLoader($container, new FileLocator(self::$fixturesPath.'/yaml'));

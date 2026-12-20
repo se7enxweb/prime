@@ -333,21 +333,33 @@ EOF;
         $this->assertEquals($expected, $output);
     }
 
-    #[Group('legacy')]    public function testLegacyIsClassInActiveBundleFalse()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyIsClassInActiveBundleFalse()
     {
         $kernel = $this->getKernelMockForIsClassInActiveBundleTest();
 
         $this->assertFalse($kernel->isClassInActiveBundle('Not\In\Active\Bundle'));
     }
 
-    #[Group('legacy')]    public function testLegacyIsClassInActiveBundleFalseNoNamespace()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyIsClassInActiveBundleFalseNoNamespace()
     {
         $kernel = $this->getKernelMockForIsClassInActiveBundleTest();
 
         $this->assertFalse($kernel->isClassInActiveBundle('NotNamespacedClass'));
     }
 
-    #[Group('legacy')]    public function testLegacyIsClassInActiveBundleTrue()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyIsClassInActiveBundleTrue()
     {
         $kernel = $this->getKernelMockForIsClassInActiveBundleTest();
 

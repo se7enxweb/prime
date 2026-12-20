@@ -137,7 +137,11 @@ class FormExtensionDivLayoutTest extends AbstractDivLayoutTest
             array(false, 0, array(1, 'foo', 'foo10')),
         );
     }
-    #[DataProvider('isSelectedChoiceProvider')]    public function testIsChoiceSelected($expected, $choice, $value)
+    /**
+     * @dataProvider isSelectedChoiceProvider
+     */
+    #[DataProvider('isSelectedChoiceProvider')]
+    public function testIsChoiceSelected($expected, $choice, $value)
     {
         $choice = new ChoiceView($choice, $choice, $choice.' label');
 
@@ -175,7 +179,11 @@ class FormExtensionDivLayoutTest extends AbstractDivLayoutTest
             array(false, new FormView(new FormView())),
         );
     }
-    #[DataProvider('isRootFormProvider')]    public function testIsRootForm($expected, FormView $formView)
+    /**
+     * @dataProvider isRootFormProvider
+     */
+    #[DataProvider('isRootFormProvider')]
+    public function testIsRootForm($expected, FormView $formView)
     {
         $this->assertSame($expected, $this->extension->isRootForm($formView));
     }

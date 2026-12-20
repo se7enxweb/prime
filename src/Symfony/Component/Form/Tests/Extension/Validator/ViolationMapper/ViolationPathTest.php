@@ -86,7 +86,11 @@ class ViolationPathTest extends TestCase
         );
     }
 
-    #[DataProvider('providePaths')]    public function testCreatePath($string, $entries, $slicedPath = null)
+    /**
+     * @dataProvider providePaths
+     */
+    #[DataProvider('providePaths')]
+    public function testCreatePath($string, $entries, $slicedPath = null)
     {
         if (null === $slicedPath) {
             $slicedPath = $string;
@@ -121,7 +125,11 @@ class ViolationPathTest extends TestCase
         );
     }
 
-    #[DataProvider('provideParents')]    public function testGetParent($violationPath, $parentPath)
+    /**
+     * @dataProvider provideParents
+     */
+    #[DataProvider('provideParents')]
+    public function testGetParent($violationPath, $parentPath)
     {
         $path = new ViolationPath($violationPath);
         $parent = null === $parentPath ? null : new ViolationPath($parentPath);

@@ -18,17 +18,22 @@ use Symfony\Component\Config\Definition\BooleanNode;
 
 class BooleanNodeTest extends TestCase
 {
-    #[DataProvider('getValidValues')]    public function testNormalize($value)
+    /**
+     * @dataProvider getValidValues
+     */
+    #[DataProvider('getValidValues')]
+    public function testNormalize($value)
     {
         $node = new BooleanNode('test');
         $this->assertSame($value, $node->normalize($value));
     }
 
-    #[DataProvider('getValidValues')]
     /**
      *
      * @param bool $value
+     * @dataProvider getValidValues
      */
+    #[DataProvider('getValidValues')]
     public function testValidNonEmptyValues($value)
     {
         $node = new BooleanNode('test');
@@ -45,7 +50,11 @@ class BooleanNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getInvalidValues')]    public function testNormalizeThrowsExceptionOnInvalidValues($value)
+    /**
+     * @dataProvider getInvalidValues
+     */
+    #[DataProvider('getInvalidValues')]
+    public function testNormalizeThrowsExceptionOnInvalidValues($value)
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidTypeException::class);
 

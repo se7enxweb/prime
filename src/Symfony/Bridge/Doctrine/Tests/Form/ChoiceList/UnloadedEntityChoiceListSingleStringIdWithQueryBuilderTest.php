@@ -19,10 +19,11 @@ use Symfony\Bridge\Doctrine\Form\ChoiceList\ORMQueryBuilderLoader;
 if (!class_exists('Symfony\Component\Form\Tests\Extension\Core\ChoiceList\AbstractChoiceListTest')) {
     return;
 }
-    #[Group('legacy')]
 /**
  * @author Bernhard Schussek <bschussek@gmail.com>
+ * @group legacy
  */
+    #[Group('legacy')]
 class UnloadedEntityChoiceListSingleStringIdWithQueryBuilderTest extends UnloadedEntityChoiceListSingleStringIdTest
 {
     /**

@@ -67,7 +67,11 @@ class FormConfigTest extends TestCase
         );
     }
 
-    #[DataProvider('getHtml4Ids')]    public function testNameAcceptsOnlyNamesValidAsIdsInHtml4($name, $expectedException = null)
+    /**
+     * @dataProvider getHtml4Ids
+     */
+    #[DataProvider('getHtml4Ids')]
+    public function testNameAcceptsOnlyNamesValidAsIdsInHtml4($name, $expectedException = null)
     {
         $dispatcher = $this->getMockBuilder('Symfony\Component\EventDispatcher\EventDispatcherInterface')->getMock();
 

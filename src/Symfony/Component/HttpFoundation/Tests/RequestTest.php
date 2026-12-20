@@ -305,7 +305,11 @@ class RequestTest extends TestCase
         $this->assertEquals('xml', $dup->getRequestFormat());
     }
 
-    #[DataProvider('getFormatToMimeTypeMapProvider')]    public function testGetFormatFromMimeType($format, $mimeTypes)
+    /**
+     * @dataProvider getFormatToMimeTypeMapProvider
+     */
+    #[DataProvider('getFormatToMimeTypeMapProvider')]
+    public function testGetFormatFromMimeType($format, $mimeTypes)
     {
         $request = new Request();
         foreach ($mimeTypes as $mime) {
@@ -574,9 +578,10 @@ class RequestTest extends TestCase
         $this->assertEquals('http://servername/some/path', $request->getUriForPath('/some/path'));
     }
 
-    #[DataProvider('getRelativeUriForPathData')]
     /**
+     * @dataProvider getRelativeUriForPathData
      */
+    #[DataProvider('getRelativeUriForPathData')]
     public function testGetRelativeUriForPath($expected, $pathinfo, $path)
     {
         $this->assertEquals($expected, Request::create($pathinfo)->getRelativeUriForPath($path));
@@ -634,7 +639,11 @@ class RequestTest extends TestCase
         $this->assertEquals('http://servername:90', $request->getSchemeAndHttpHost());
     }
 
-    #[DataProvider('getQueryStringNormalizationData')]    public function testGetQueryString($query, $expectedQuery, $msg)
+    /**
+     * @dataProvider getQueryStringNormalizationData
+     */
+    #[DataProvider('getQueryStringNormalizationData')]
+    public function testGetQueryString($query, $expectedQuery, $msg)
     {
         $request = new Request();
 
@@ -826,21 +835,33 @@ class RequestTest extends TestCase
         $this->assertSame('POST', $request->getMethod(), '->getMethod() returns the request method if invalid type is defined in query');
     }
 
-    #[DataProvider('getClientIpsProvider')]    public function testGetClientIp($expected, $remoteAddr, $httpForwardedFor, $trustedProxies)
+    /**
+     * @dataProvider getClientIpsProvider
+     */
+    #[DataProvider('getClientIpsProvider')]
+    public function testGetClientIp($expected, $remoteAddr, $httpForwardedFor, $trustedProxies)
     {
         $request = $this->getRequestInstanceForClientIpTests($remoteAddr, $httpForwardedFor, $trustedProxies);
 
         $this->assertEquals($expected[0], $request->getClientIp());
     }
 
-    #[DataProvider('getClientIpsProvider')]    public function testGetClientIps($expected, $remoteAddr, $httpForwardedFor, $trustedProxies)
+    /**
+     * @dataProvider getClientIpsProvider
+     */
+    #[DataProvider('getClientIpsProvider')]
+    public function testGetClientIps($expected, $remoteAddr, $httpForwardedFor, $trustedProxies)
     {
         $request = $this->getRequestInstanceForClientIpTests($remoteAddr, $httpForwardedFor, $trustedProxies);
 
         $this->assertEquals($expected, $request->getClientIps());
     }
 
-    #[DataProvider('getClientIpsForwardedProvider')]    public function testGetClientIpsForwarded($expected, $remoteAddr, $httpForwarded, $trustedProxies)
+    /**
+     * @dataProvider getClientIpsForwardedProvider
+     */
+    #[DataProvider('getClientIpsForwardedProvider')]
+    public function testGetClientIpsForwarded($expected, $remoteAddr, $httpForwarded, $trustedProxies)
     {
         $request = $this->getRequestInstanceForClientIpsForwardedTests($remoteAddr, $httpForwarded, $trustedProxies);
 
@@ -915,7 +936,11 @@ class RequestTest extends TestCase
         );
     }
 
-    #[DataProvider('getClientIpsWithConflictingHeadersProvider')]    public function testGetClientIpsWithConflictingHeaders($httpForwarded, $httpXForwardedFor)
+    /**
+     * @dataProvider getClientIpsWithConflictingHeadersProvider
+     */
+    #[DataProvider('getClientIpsWithConflictingHeadersProvider')]
+    public function testGetClientIpsWithConflictingHeaders($httpForwarded, $httpXForwardedFor)
     {
         $this->expectException(\Symfony\Component\HttpFoundation\Exception\ConflictingHeadersException::class);
 
@@ -946,7 +971,11 @@ class RequestTest extends TestCase
         );
     }
 
-    #[DataProvider('getClientIpsWithAgreeingHeadersProvider')]    public function testGetClientIpsWithAgreeingHeaders($httpForwarded, $httpXForwardedFor, $expectedIps)
+    /**
+     * @dataProvider getClientIpsWithAgreeingHeadersProvider
+     */
+    #[DataProvider('getClientIpsWithAgreeingHeadersProvider')]
+    public function testGetClientIpsWithAgreeingHeaders($httpForwarded, $httpXForwardedFor, $expectedIps)
     {
         $request = new Request();
 
@@ -1014,7 +1043,11 @@ class RequestTest extends TestCase
         $this->assertEquals('My other content', $req->getContent());
     }
 
-    #[DataProvider('getContentCantBeCalledTwiceWithResourcesProvider')]    public function testGetContentCantBeCalledTwiceWithResources($first, $second)
+    /**
+     * @dataProvider getContentCantBeCalledTwiceWithResourcesProvider
+     */
+    #[DataProvider('getContentCantBeCalledTwiceWithResourcesProvider')]
+    public function testGetContentCantBeCalledTwiceWithResources($first, $second)
     {
         $this->expectException(\LogicException::class);
 
@@ -1035,10 +1068,12 @@ class RequestTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider getContentCanBeCalledTwiceWithResourcesProvider
+     * @requires PHP 5.6
+     */
     #[DataProvider('getContentCanBeCalledTwiceWithResourcesProvider')]
     #[RequiresPhp('5.6')]
-    /**
-     */
     public function testGetContentCanBeCalledTwiceWithResources($first, $second)
     {
         $req = new Request();
@@ -1078,7 +1113,11 @@ class RequestTest extends TestCase
         );
     }
 
-    #[DataProvider('provideOverloadedMethods')]    public function testCreateFromGlobals($method)
+    /**
+     * @dataProvider provideOverloadedMethods
+     */
+    #[DataProvider('provideOverloadedMethods')]
+    public function testCreateFromGlobals($method)
     {
         $normalizedMethod = strtoupper($method);
 
@@ -1292,7 +1331,11 @@ class RequestTest extends TestCase
         $this->assertFalse($request->isXmlHttpRequest());
     }
 
-    #[RequiresPhpExtension('intl')]    public function testIntlLocale()
+    /**
+     * @requires extension intl
+     */
+    #[RequiresPhpExtension('intl')]
+    public function testIntlLocale()
     {
         $request = new Request();
 
@@ -1466,7 +1509,11 @@ class RequestTest extends TestCase
         $this->assertFalse($request->isMethod('post'));
     }
 
-    #[DataProvider('getBaseUrlData')]    public function testGetBaseUrl($uri, $server, $expectedBaseUrl, $expectedPathInfo)
+    /**
+     * @dataProvider getBaseUrlData
+     */
+    #[DataProvider('getBaseUrlData')]
+    public function testGetBaseUrl($uri, $server, $expectedBaseUrl, $expectedPathInfo)
     {
         $request = Request::create($uri, 'GET', array(), array(), array(), $server);
 
@@ -1550,7 +1597,11 @@ class RequestTest extends TestCase
         );
     }
 
-    #[DataProvider('urlencodedStringPrefixData')]    public function testUrlencodedStringPrefix($string, $prefix, $expect)
+    /**
+     * @dataProvider urlencodedStringPrefixData
+     */
+    #[DataProvider('urlencodedStringPrefixData')]
+    public function testUrlencodedStringPrefix($string, $prefix, $expect)
     {
         $request = new Request();
 
@@ -1769,7 +1820,11 @@ class RequestTest extends TestCase
         Request::getTrustedHeaderName('bogus name');
     }
 
-    #[DataProvider('iisRequestUriProvider')]    public function testIISRequestUri($headers, $server, $expectedRequestUri)
+    /**
+     * @dataProvider iisRequestUriProvider
+     */
+    #[DataProvider('iisRequestUriProvider')]
+    public function testIISRequestUri($headers, $server, $expectedRequestUri)
     {
         $request = new Request();
         $request->headers->replace($headers);
@@ -1871,7 +1926,11 @@ class RequestTest extends TestCase
         Request::setFactory(null);
     }
 
-    #[DataProvider('getLongHostNames')]    public function testVeryLongHosts($host)
+    /**
+     * @dataProvider getLongHostNames
+     */
+    #[DataProvider('getLongHostNames')]
+    public function testVeryLongHosts($host)
     {
         $start = microtime(true);
 
@@ -1881,7 +1940,11 @@ class RequestTest extends TestCase
         $this->assertLessThan(5, microtime(true) - $start);
     }
 
-    #[DataProvider('getHostValidities')]    public function testHostValidity($host, $isValid, $expectedHost = null, $expectedPort = null)
+    /**
+     * @dataProvider getHostValidities
+     */
+    #[DataProvider('getHostValidities')]
+    public function testHostValidity($host, $isValid, $expectedHost = null, $expectedPort = null)
     {
         $request = Request::create('/');
         $request->headers->set('host', $host);
@@ -1925,7 +1988,11 @@ class RequestTest extends TestCase
         );
     }
 
-    #[DataProvider('methodSafeProvider')]    public function testMethodSafe($method, $safe)
+    /**
+     * @dataProvider methodSafeProvider
+     */
+    #[DataProvider('methodSafeProvider')]
+    public function testMethodSafe($method, $safe)
     {
         $request = new Request();
         $request->setMethod($method);
@@ -1955,7 +2022,11 @@ class RequestTest extends TestCase
         $this->assertFalse($request->isMethodSafe());
     }
 
-    #[DataProvider('methodCacheableProvider')]    public function testMethodCacheable($method, $cacheable)
+    /**
+     * @dataProvider methodCacheableProvider
+     */
+    #[DataProvider('methodCacheableProvider')]
+    public function testMethodCacheable($method, $cacheable)
     {
         $request = new Request();
         $request->setMethod($method);
@@ -2004,7 +2075,11 @@ class RequestTest extends TestCase
         );
     }
 
-    #[DataProvider('nonstandardRequestsData')]    public function testNonstandardRequests($requestUri, $queryString, $expectedPathInfo, $expectedUri, $expectedBasePath = '', $expectedBaseUrl = null)
+    /**
+     * @dataProvider nonstandardRequestsData
+     */
+    #[DataProvider('nonstandardRequestsData')]
+    public function testNonstandardRequests($requestUri, $queryString, $expectedPathInfo, $expectedUri, $expectedBasePath = '', $expectedBaseUrl = null)
     {
         if (null === $expectedBaseUrl) {
             $expectedBaseUrl = $expectedBasePath;

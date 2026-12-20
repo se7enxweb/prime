@@ -14,10 +14,11 @@ namespace Symfony\Bridge\Doctrine\Tests\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Validator\Validation;
-    #[Group('legacy')]
 /**
  * @author Bernhard Schussek <bschussek@gmail.com>
+ * @group legacy
  */
+    #[Group('legacy')]
 class LegacyUniqueEntityValidatorLegacyApiTest extends UniqueEntityValidatorTest
 {
     protected function getApiVersion()

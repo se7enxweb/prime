@@ -20,9 +20,10 @@ use Symfony\Component\Routing\Matcher\Dumper\ApacheMatcherDumper;
 use Symfony\Component\Routing\Route;
 use Symfony\Component\Routing\RouteCollection;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyApacheMatcherDumperTest extends TestCase
 {
     protected static $fixturesPath;
@@ -39,7 +40,11 @@ class LegacyApacheMatcherDumperTest extends TestCase
         $this->assertStringEqualsFile(self::$fixturesPath.'/dumper/url_matcher1.apache', $dumper->dump(), '->dump() dumps basic routes to the correct apache format.');
     }
 
-    #[DataProvider('provideEscapeFixtures')]    public function testEscapePattern($src, $dest, $char, $with, $message)
+    /**
+     * @dataProvider provideEscapeFixtures
+     */
+    #[DataProvider('provideEscapeFixtures')]
+    public function testEscapePattern($src, $dest, $char, $with, $message)
     {
         $r = new \ReflectionMethod(new ApacheMatcherDumper($this->getRouteCollection()), 'escape');
         $this->assertEquals($dest, $r->invoke(null, $src, $char, $with), $message);

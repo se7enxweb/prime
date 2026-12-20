@@ -24,7 +24,11 @@ use Symfony\Component\Security\Csrf\CsrfTokenManager;
  */
 class CsrfTokenManagerTest extends TestCase
 {
-    #[DataProvider('getManagerGeneratorAndStorage')]    public function testGetNonExistingToken($namespace, $manager, $storage, $generator)
+    /**
+     * @dataProvider getManagerGeneratorAndStorage
+     */
+    #[DataProvider('getManagerGeneratorAndStorage')]
+    public function testGetNonExistingToken($namespace, $manager, $storage, $generator)
     {
         $storage->expects($this->once())
             ->method('hasToken')
@@ -46,7 +50,11 @@ class CsrfTokenManagerTest extends TestCase
         $this->assertSame('TOKEN', $token->getValue());
     }
 
-    #[DataProvider('getManagerGeneratorAndStorage')]    public function testUseExistingTokenIfAvailable($namespace, $manager, $storage)
+    /**
+     * @dataProvider getManagerGeneratorAndStorage
+     */
+    #[DataProvider('getManagerGeneratorAndStorage')]
+    public function testUseExistingTokenIfAvailable($namespace, $manager, $storage)
     {
         $storage->expects($this->once())
             ->method('hasToken')
@@ -65,7 +73,11 @@ class CsrfTokenManagerTest extends TestCase
         $this->assertSame('TOKEN', $token->getValue());
     }
 
-    #[DataProvider('getManagerGeneratorAndStorage')]    public function testRefreshTokenAlwaysReturnsNewToken($namespace, $manager, $storage, $generator)
+    /**
+     * @dataProvider getManagerGeneratorAndStorage
+     */
+    #[DataProvider('getManagerGeneratorAndStorage')]
+    public function testRefreshTokenAlwaysReturnsNewToken($namespace, $manager, $storage, $generator)
     {
         $storage->expects($this->never())
             ->method('hasToken');
@@ -85,7 +97,11 @@ class CsrfTokenManagerTest extends TestCase
         $this->assertSame('TOKEN', $token->getValue());
     }
 
-    #[DataProvider('getManagerGeneratorAndStorage')]    public function testMatchingTokenIsValid($namespace, $manager, $storage)
+    /**
+     * @dataProvider getManagerGeneratorAndStorage
+     */
+    #[DataProvider('getManagerGeneratorAndStorage')]
+    public function testMatchingTokenIsValid($namespace, $manager, $storage)
     {
         $storage->expects($this->once())
             ->method('hasToken')
@@ -100,7 +116,11 @@ class CsrfTokenManagerTest extends TestCase
         $this->assertTrue($manager->isTokenValid(new CsrfToken('token_id', 'TOKEN')));
     }
 
-    #[DataProvider('getManagerGeneratorAndStorage')]    public function testNonMatchingTokenIsNotValid($namespace, $manager, $storage)
+    /**
+     * @dataProvider getManagerGeneratorAndStorage
+     */
+    #[DataProvider('getManagerGeneratorAndStorage')]
+    public function testNonMatchingTokenIsNotValid($namespace, $manager, $storage)
     {
         $storage->expects($this->once())
             ->method('hasToken')
@@ -115,7 +135,11 @@ class CsrfTokenManagerTest extends TestCase
         $this->assertFalse($manager->isTokenValid(new CsrfToken('token_id', 'FOOBAR')));
     }
 
-    #[DataProvider('getManagerGeneratorAndStorage')]    public function testNonExistingTokenIsNotValid($namespace, $manager, $storage)
+    /**
+     * @dataProvider getManagerGeneratorAndStorage
+     */
+    #[DataProvider('getManagerGeneratorAndStorage')]
+    public function testNonExistingTokenIsNotValid($namespace, $manager, $storage)
     {
         $storage->expects($this->once())
             ->method('hasToken')
@@ -128,7 +152,11 @@ class CsrfTokenManagerTest extends TestCase
         $this->assertFalse($manager->isTokenValid(new CsrfToken('token_id', 'FOOBAR')));
     }
 
-    #[DataProvider('getManagerGeneratorAndStorage')]    public function testRemoveToken($namespace, $manager, $storage)
+    /**
+     * @dataProvider getManagerGeneratorAndStorage
+     */
+    #[DataProvider('getManagerGeneratorAndStorage')]
+    public function testRemoveToken($namespace, $manager, $storage)
     {
         $storage->expects($this->once())
             ->method('removeToken')

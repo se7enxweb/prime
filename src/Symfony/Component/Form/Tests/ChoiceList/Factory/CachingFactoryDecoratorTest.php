@@ -82,7 +82,11 @@ $this->assertSame($list, $this->factory->createListFromChoices($choices1));
 $this->assertSame($list, $this->factory->createListFromChoices($choices2));
     }
 
-    #[DataProvider('provideSameChoices')]    public function testCreateFromChoicesSameChoices($choice1, $choice2)
+    /**
+     * @dataProvider provideSameChoices
+     */
+    #[DataProvider('provideSameChoices')]
+    public function testCreateFromChoicesSameChoices($choice1, $choice2)
     {
         $choices1 = array($choice1);
         $choices2 = array($choice2);
@@ -97,7 +101,11 @@ $this->assertSame($list, $this->factory->createListFromChoices($choices1));
 $this->assertSame($list, $this->factory->createListFromChoices($choices2));
     }
 
-    #[DataProvider('provideDistinguishedChoices')]    public function testCreateFromChoicesDifferentChoices($choice1, $choice2)
+    /**
+     * @dataProvider provideDistinguishedChoices
+     */
+    #[DataProvider('provideDistinguishedChoices')]
+    public function testCreateFromChoicesDifferentChoices($choice1, $choice2)
     {
         $choices1 = array($choice1);
         $choices2 = array($choice2);
@@ -147,7 +155,11 @@ $this->assertSame($list1, $this->factory->createListFromChoices($choices, $closu
 $this->assertSame($list2, $this->factory->createListFromChoices($choices, $closure2));
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesEmpty()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesEmpty()
     {
         $list = new \stdClass();
 
@@ -160,7 +172,11 @@ $this->assertSame($list, $this->factory->createListFromFlippedChoices(array()));
 $this->assertSame($list, $this->factory->createListFromFlippedChoices(array()));
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesComparesTraversableChoicesAsArray()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesComparesTraversableChoicesAsArray()
     {
         // The top-most traversable is converted to an array
 $choices1 = new \ArrayIterator(array('a' => 'A'));
@@ -176,7 +192,11 @@ $this->assertSame($list, $this->factory->createListFromFlippedChoices($choices1)
 $this->assertSame($list, $this->factory->createListFromFlippedChoices($choices2));
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesFlattensChoices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesFlattensChoices()
     {
 $choices1 = array('key' => array('a' => 'A'));
         $choices2 = array('a' => 'A');
@@ -191,10 +211,12 @@ $this->assertSame($list, $this->factory->createListFromFlippedChoices($choices1)
 $this->assertSame($list, $this->factory->createListFromFlippedChoices($choices2));
     }
 
+    /**
+     * @dataProvider provideSameKeyChoices
+     * @group legacy
+     */
     #[DataProvider('provideSameKeyChoices')]
     #[Group('legacy')]
-    /**
-     */
     public function testCreateFromFlippedChoicesSameChoices($choice1, $choice2)
     {
         $choices1 = array($choice1 => 'A');
@@ -210,10 +232,12 @@ $this->assertSame($list, $this->factory->createListFromFlippedChoices($choices1)
 $this->assertSame($list, $this->factory->createListFromFlippedChoices($choices2));
     }
 
+    /**
+     * @dataProvider provideDistinguishedKeyChoices
+     * @group legacy
+     */
     #[DataProvider('provideDistinguishedKeyChoices')]
     #[Group('legacy')]
-    /**
-     */
     public function testCreateFromFlippedChoicesDifferentChoices($choice1, $choice2)
     {
         $choices1 = array($choice1 => 'A');
@@ -230,7 +254,11 @@ $this->assertSame($list1, $this->factory->createListFromFlippedChoices($choices1
 $this->assertSame($list2, $this->factory->createListFromFlippedChoices($choices2));
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesSameValueClosure()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesSameValueClosure()
     {
         $choices = array(1);
         $list = new \stdClass();
@@ -245,7 +273,11 @@ $this->assertSame($list, $this->factory->createListFromFlippedChoices($choices, 
 $this->assertSame($list, $this->factory->createListFromFlippedChoices($choices, $closure));
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesDifferentValueClosure()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesDifferentValueClosure()
     {
         $choices = array(1);
         $list1 = new \stdClass();

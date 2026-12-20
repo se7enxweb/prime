@@ -87,10 +87,10 @@ class ScannerTraitTest extends TestCase
     // scanNullable — positive (should be flagged)
     // ════════════════════════════════════════════════════════════════════════
 
-    #[DataProvider('provideNullablePositive')]
     /**
+     * @dataProvider provideNullablePositive
      */
-
+    #[DataProvider('provideNullablePositive')]
     public function testScanNullableDetects(string $code, int $expectedCount): void
     {
         $issues = Scanner::scanNullable($code);
@@ -145,10 +145,10 @@ class ScannerTraitTest extends TestCase
     // scanNullable — negative (should NOT be flagged)
     // ════════════════════════════════════════════════════════════════════════
 
-    #[DataProvider('provideNullableNegative')]
     /**
+     * @dataProvider provideNullableNegative
      */
-
+    #[DataProvider('provideNullableNegative')]
     public function testScanNullableIgnores(string $code): void
     {
         $issues = Scanner::scanNullable($code);
@@ -310,10 +310,10 @@ class ScannerTraitTest extends TestCase
     // scanForms
     // ════════════════════════════════════════════════════════════════════════
 
-    #[DataProvider('provideFormPositive')]
     /**
+     * @dataProvider provideFormPositive
      */
-
+    #[DataProvider('provideFormPositive')]
     public function testScanFormsDetects(string $code, string $expectedAlias): void
     {
         $issues = Scanner::scanForms($code);
@@ -335,10 +335,10 @@ class ScannerTraitTest extends TestCase
         ];
     }
 
-    #[DataProvider('provideFormNegative')]
     /**
+     * @dataProvider provideFormNegative
      */
-
+    #[DataProvider('provideFormNegative')]
     public function testScanFormsIgnores(string $code): void
     {
         $issues = Scanner::scanForms($code);
@@ -649,10 +649,10 @@ class ScannerTraitTest extends TestCase
     // scanConstraints
     // ════════════════════════════════════════════════════════════════════════
 
-    #[DataProvider('provideConstraintPositive')]
     /**
+     * @dataProvider provideConstraintPositive
      */
-
+    #[DataProvider('provideConstraintPositive')]
     public function testScanConstraintsDetects(string $code, string $oldName, string $newName): void
     {
         $issues = Scanner::scanConstraints($code);
@@ -675,10 +675,10 @@ class ScannerTraitTest extends TestCase
         ];
     }
 
-    #[DataProvider('provideConstraintNegative')]
     /**
+     * @dataProvider provideConstraintNegative
      */
-
+    #[DataProvider('provideConstraintNegative')]
     public function testScanConstraintsIgnores(string $code): void
     {
         $issues = Scanner::scanConstraints($code);
@@ -782,10 +782,10 @@ class ScannerTraitTest extends TestCase
     // scanTwig
     // ════════════════════════════════════════════════════════════════════════
 
-    #[DataProvider('provideTwigPositive')]
     /**
+     * @dataProvider provideTwigPositive
      */
-
+    #[DataProvider('provideTwigPositive')]
     public function testScanTwigDetects(string $code, string $expectedClass): void
     {
         $issues = Scanner::scanTwig($code);
@@ -815,10 +815,10 @@ class ScannerTraitTest extends TestCase
         ];
     }
 
-    #[DataProvider('provideTwigNegative')]
     /**
+     * @dataProvider provideTwigNegative
      */
-
+    #[DataProvider('provideTwigNegative')]
     public function testScanTwigIgnores(string $code): void
     {
         $issues = Scanner::scanTwig($code);

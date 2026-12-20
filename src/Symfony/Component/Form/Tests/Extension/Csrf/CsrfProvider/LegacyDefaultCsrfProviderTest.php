@@ -19,11 +19,14 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Extension\Csrf\CsrfProvider\DefaultCsrfProvider;
 
+/**
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
+ * @group legacy
+ */
 #[RunTestsInSeparateProcesses]
 #[PreserveGlobalState(false)]
 #[Group('legacy')]
-/**
- */
 class LegacyDefaultCsrfProviderTest extends TestCase
 {
     protected $provider;
@@ -47,9 +50,10 @@ class LegacyDefaultCsrfProviderTest extends TestCase
         $this->assertEquals(sha1('SECRET'.'foo'.session_id()), $token);
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testGenerateCsrfTokenOnUnstartedSession()
     {
         session_id('touti');

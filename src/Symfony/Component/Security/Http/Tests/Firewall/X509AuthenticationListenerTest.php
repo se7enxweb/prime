@@ -19,7 +19,11 @@ use Symfony\Component\Security\Http\Firewall\X509AuthenticationListener;
 
 class X509AuthenticationListenerTest extends TestCase
 {
-    #[DataProvider('dataProviderGetPreAuthenticatedData')]    public function testGetPreAuthenticatedData($user, $credentials)
+    /**
+     * @dataProvider dataProviderGetPreAuthenticatedData
+     */
+    #[DataProvider('dataProviderGetPreAuthenticatedData')]
+    public function testGetPreAuthenticatedData($user, $credentials)
     {
         $serverVars = array();
         if ('' !== $user) {
@@ -51,7 +55,11 @@ class X509AuthenticationListenerTest extends TestCase
         );
     }
 
-    #[DataProvider('dataProviderGetPreAuthenticatedDataNoUser')]    public function testGetPreAuthenticatedDataNoUser($emailAddress)
+    /**
+     * @dataProvider dataProviderGetPreAuthenticatedDataNoUser
+     */
+    #[DataProvider('dataProviderGetPreAuthenticatedDataNoUser')]
+    public function testGetPreAuthenticatedDataNoUser($emailAddress)
     {
         $credentials = 'CN=Sample certificate DN/emailAddress='.$emailAddress;
         $request = new Request(array(), array(), array(), array(), array(), array('SSL_CLIENT_S_DN' => $credentials));

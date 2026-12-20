@@ -18,6 +18,9 @@ use Symfony\Component\Intl\Data\Bundle\Reader\JsonBundleReader;
 use Symfony\Component\Intl\Intl;
 use Symfony\Component\Intl\Tests\Data\Provider\AbstractLanguageDataProviderTest;
 
+/**
+ * @group intl-data
+ */
 #[Group('intl-data')]
 class JsonLanguageDataProviderTest extends AbstractLanguageDataProviderTest
 {

@@ -41,7 +41,11 @@ class LocaleTest extends TestCase
         return $tests;
     }
 
-    #[DataProvider('provideGetFallbackTests')]    public function testGetFallback($expected, $locale)
+    /**
+     * @dataProvider provideGetFallbackTests
+     */
+    #[DataProvider('provideGetFallbackTests')]
+    public function testGetFallback($expected, $locale)
     {
         $this->assertSame($expected, Locale::getFallback($locale));
     }

@@ -18,7 +18,11 @@ use Symfony\Component\Finder\Finder;
 
 class TranslationSyncStatusTest extends TestCase
 {
-    #[DataProvider('getTranslationDirectoriesData')]    public function testTranslationFileIsNotMissingInCore($dir1, $dir2)
+    /**
+     * @dataProvider getTranslationDirectoriesData
+     */
+    #[DataProvider('getTranslationDirectoriesData')]
+    public function testTranslationFileIsNotMissingInCore($dir1, $dir2)
     {
         $finder = new Finder();
         $files = $finder->in($dir1)->files();

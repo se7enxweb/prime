@@ -21,7 +21,11 @@ use Symfony\Component\Form\Guess\ValueGuess;
 
 class DoctrineOrmTypeGuesserTest extends TestCase
 {
-    #[DataProvider('requiredProvider')]    public function testRequiredGuesser($classMetadata, $expected)
+    /**
+     * @dataProvider requiredProvider
+     */
+    #[DataProvider('requiredProvider')]
+    public function testRequiredGuesser($classMetadata, $expected)
     {
         $this->assertEquals($expected, $this->getGuesser($classMetadata)->guessRequired('TestEntity', 'field'));
     }

@@ -17,10 +17,12 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\Attributes\RequiresPhp;
 use Symfony\Component\HttpKernel\Profiler\SqliteProfilerStorage;
 
+/**
+ * @group legacy
+ * @requires extension pdo_sqlite
+ */
 #[Group('legacy')]
 #[RequiresPhpExtension('pdo_sqlite')]
-/**
- */
 class SqliteProfilerStorageTest extends AbstractProfilerStorageTest
 {
     private $dbFile;

@@ -543,7 +543,11 @@ abstract class Abstract2Dot5ApiTest extends AbstractValidatorTest
         $this->assertSame(42, $violations[0]->getCode());
     }
 
-    #[Group('legacy')]    public function testMetadataMustImplementClassMetadataInterface()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testMetadataMustImplementClassMetadataInterface()
     {
         $this->expectException(\Symfony\Component\Validator\Exception\UnsupportedMetadataException::class);
 
@@ -559,7 +563,11 @@ abstract class Abstract2Dot5ApiTest extends AbstractValidatorTest
         $this->validator->validate($entity);
     }
 
-    #[Group('legacy')]    public function testReferenceMetadataMustImplementClassMetadataInterface()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testReferenceMetadataMustImplementClassMetadataInterface()
     {
         $this->expectException(\Symfony\Component\Validator\Exception\UnsupportedMetadataException::class);
 
@@ -578,7 +586,11 @@ abstract class Abstract2Dot5ApiTest extends AbstractValidatorTest
         $this->validator->validate($entity);
     }
 
-    #[Group('legacy')]    public function testLegacyPropertyMetadataMustImplementPropertyMetadataInterface()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyPropertyMetadataMustImplementPropertyMetadataInterface()
     {
         $this->expectException(\Symfony\Component\Validator\Exception\UnsupportedMetadataException::class);
 

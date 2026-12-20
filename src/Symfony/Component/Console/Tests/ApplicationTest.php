@@ -282,7 +282,11 @@ class ApplicationTest extends TestCase
         $this->assertInstanceOf('FooCommand', $application->find('a'), '->find() returns a command if the abbreviation exists for an alias');
     }
 
-    #[DataProvider('provideAmbiguousAbbreviations')]    public function testFindWithAmbiguousAbbreviations($abbreviation, $expectedExceptionMessage)
+    /**
+     * @dataProvider provideAmbiguousAbbreviations
+     */
+    #[DataProvider('provideAmbiguousAbbreviations')]
+    public function testFindWithAmbiguousAbbreviations($abbreviation, $expectedExceptionMessage)
     {
         if (method_exists($this, 'expectException')) {
             $this->expectException('Symfony\Component\Console\Exception\CommandNotFoundException');
@@ -336,7 +340,11 @@ class ApplicationTest extends TestCase
         $this->assertInstanceOf('Foo4Command', $application->find('f::t'));
     }
 
-    #[DataProvider('provideInvalidCommandNamesSingle')]    public function testFindAlternativeExceptionMessageSingle($name)
+    /**
+     * @dataProvider provideInvalidCommandNamesSingle
+     */
+    #[DataProvider('provideInvalidCommandNamesSingle')]
+    public function testFindAlternativeExceptionMessageSingle($name)
     {
         $this->expectException(\Symfony\Component\Console\Exception\CommandNotFoundException::class);
         $this->expectExceptionMessage('Did you mean this');
@@ -521,7 +529,11 @@ $tester->run(array('command' => 'foo'), array('decorated' => false));
         }
     }
 
-    #[Group('legacy')]    public function testLegacyAsText()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAsText()
     {
         $application = new Application();
         $application->add(new \FooCommand());
@@ -530,7 +542,11 @@ $tester->run(array('command' => 'foo'), array('decorated' => false));
         $this->assertStringEqualsFile(self::$fixturesPath.'/application_astext2.txt', $this->normalizeLineBreaks($application->asText('foo')), '->asText() returns a text representation of the application');
     }
 
-    #[Group('legacy')]    public function testLegacyAsXml()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAsXml()
     {
         $application = new Application();
         $application->add(new \FooCommand());
@@ -866,7 +882,11 @@ $exitCode = $application->run(new ArrayInput(array()), new NullOutput());
         $application->run($input, $output);
     }
 
-    #[DataProvider('getAddingAlreadySetDefinitionElementData')]    public function testAddingAlreadySetDefinitionElementData($def)
+    /**
+     * @dataProvider getAddingAlreadySetDefinitionElementData
+     */
+    #[DataProvider('getAddingAlreadySetDefinitionElementData')]
+    public function testAddingAlreadySetDefinitionElementData($def)
     {
         $this->expectException(\LogicException::class);
 
@@ -1281,7 +1301,11 @@ $exitCode = $application->run(new ArrayInput(array()), new NullOutput());
         $this->assertEquals('called'.PHP_EOL.'opt'.PHP_EOL, $tester->getDisplay(), 'Application runs the default set command if different from \'list\' command');
     }
 
-    #[RequiresFunction('posix_isatty')]    public function testCanCheckIfTerminalIsInteractive()
+    /**
+     * @requires function posix_isatty
+     */
+    #[RequiresFunction('posix_isatty')]
+    public function testCanCheckIfTerminalIsInteractive()
     {
         $application = new CustomDefaultCommandApplication();
         $application->setAutoExit(false);
@@ -1321,9 +1345,10 @@ $exitCode = $application->run(new ArrayInput(array()), new NullOutput());
         return $dispatcher;
     }
 
-    #[RequiresPhp('7')]
     /**
+     * @requires PHP 7
      */
+    #[RequiresPhp('7')]
     public function testErrorIsRethrownIfNotHandledByConsoleErrorEventWithCatchingEnabled()
     {
         $application = new Application();

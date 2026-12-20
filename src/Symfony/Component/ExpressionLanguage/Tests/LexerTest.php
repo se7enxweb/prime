@@ -30,7 +30,11 @@ class LexerTest extends TestCase
         $this->lexer = new Lexer();
     }
 
-    #[DataProvider('getTokenizeData')]    public function testTokenize($tokens, $expression)
+    /**
+     * @dataProvider getTokenizeData
+     */
+    #[DataProvider('getTokenizeData')]
+    public function testTokenize($tokens, $expression)
     {
         $tokens[] = new Token('end of expression', null, \strlen($expression) + 1);
         $this->assertEquals(new TokenStream($tokens, $expression), $this->lexer->tokenize($expression));

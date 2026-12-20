@@ -369,7 +369,11 @@ class InputDefinitionTest extends TestCase
         $this->assertSame($defaults, $definition->getOptionDefaults(), '->getOptionDefaults() returns the default values for all options');
     }
 
-    #[DataProvider('getGetSynopsisData')]    public function testGetSynopsis(InputDefinition $definition, $expectedSynopsis, $message = null)
+    /**
+     * @dataProvider getGetSynopsisData
+     */
+    #[DataProvider('getGetSynopsisData')]
+    public function testGetSynopsis(InputDefinition $definition, $expectedSynopsis, $message = null)
     {
         $this->assertEquals($expectedSynopsis, $definition->getSynopsis(), $message ? '->getSynopsis() '.$message : '');
     }
@@ -397,7 +401,11 @@ class InputDefinitionTest extends TestCase
         $this->assertEquals('[options] [--] [<cat>]', $definition->getSynopsis(true), '->getSynopsis(true) groups options in [options]');
     }
 
-    #[Group('legacy')]    public function testLegacyAsText()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAsText()
     {
         $definition = new InputDefinition(array(
             new InputArgument('foo', InputArgument::OPTIONAL, 'The foo argument'),
@@ -413,7 +421,11 @@ class InputDefinitionTest extends TestCase
         $this->assertStringEqualsFile(self::$fixtures.'/definition_astext.txt', $definition->asText(), '->asText() returns a textual representation of the InputDefinition');
     }
 
-    #[Group('legacy')]    public function testLegacyAsXml()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAsXml()
     {
         $definition = new InputDefinition(array(
             new InputArgument('foo', InputArgument::OPTIONAL, 'The foo argument'),

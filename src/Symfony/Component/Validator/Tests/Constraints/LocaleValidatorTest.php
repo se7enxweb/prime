@@ -52,7 +52,11 @@ class LocaleValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Locale());
     }
 
-    #[DataProvider('getValidLocales')]    public function testValidLocales($locale)
+    /**
+     * @dataProvider getValidLocales
+     */
+    #[DataProvider('getValidLocales')]
+    public function testValidLocales($locale)
     {
         $this->validator->validate($locale, new Locale());
 
@@ -71,7 +75,11 @@ class LocaleValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidLocales')]    public function testInvalidLocales($locale)
+    /**
+     * @dataProvider getInvalidLocales
+     */
+    #[DataProvider('getInvalidLocales')]
+    public function testInvalidLocales($locale)
     {
         $constraint = new Locale(array(
             'message' => 'myMessage',

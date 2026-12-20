@@ -18,17 +18,22 @@ use Symfony\Component\Config\Definition\FloatNode;
 
 class FloatNodeTest extends TestCase
 {
-    #[DataProvider('getValidValues')]    public function testNormalize($value)
+    /**
+     * @dataProvider getValidValues
+     */
+    #[DataProvider('getValidValues')]
+    public function testNormalize($value)
     {
         $node = new FloatNode('test');
         $this->assertSame($value, $node->normalize($value));
     }
 
-    #[DataProvider('getValidValues')]
     /**
      *
      * @param int $value
+     * @dataProvider getValidValues
      */
+    #[DataProvider('getValidValues')]
     public function testValidNonEmptyValues($value)
     {
         $node = new FloatNode('test');
@@ -51,7 +56,11 @@ class FloatNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getInvalidValues')]    public function testNormalizeThrowsExceptionOnInvalidValues($value)
+    /**
+     * @dataProvider getInvalidValues
+     */
+    #[DataProvider('getInvalidValues')]
+    public function testNormalizeThrowsExceptionOnInvalidValues($value)
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidTypeException::class);
 

@@ -21,7 +21,11 @@ class TimeTypeTest extends BaseTypeTest
 {
     const TESTED_TYPE = 'Symfony\Component\Form\Extension\Core\Type\TimeType';
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('time');
 
@@ -588,7 +592,11 @@ class TimeTypeTest extends BaseTypeTest
         $this->assertSame('Empty', $view['second']->vars['placeholder']);
     }
 
-    #[Group('legacy')]    public function testPassEmptyValueBC()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testPassEmptyValueBC()
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'empty_value' => 'Empty',
@@ -663,7 +671,11 @@ class TimeTypeTest extends BaseTypeTest
         );
     }
 
-    #[DataProvider('provideCompoundWidgets')]    public function testHourErrorsBubbleUp($widget)
+    /**
+     * @dataProvider provideCompoundWidgets
+     */
+    #[DataProvider('provideCompoundWidgets')]
+    public function testHourErrorsBubbleUp($widget)
     {
         $error = new FormError('Invalid!');
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -675,7 +687,11 @@ class TimeTypeTest extends BaseTypeTest
         $this->assertSame(array($error), iterator_to_array($form->getErrors()));
     }
 
-    #[DataProvider('provideCompoundWidgets')]    public function testMinuteErrorsBubbleUp($widget)
+    /**
+     * @dataProvider provideCompoundWidgets
+     */
+    #[DataProvider('provideCompoundWidgets')]
+    public function testMinuteErrorsBubbleUp($widget)
     {
         $error = new FormError('Invalid!');
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -687,7 +703,11 @@ class TimeTypeTest extends BaseTypeTest
         $this->assertSame(array($error), iterator_to_array($form->getErrors()));
     }
 
-    #[DataProvider('provideCompoundWidgets')]    public function testSecondErrorsBubbleUp($widget)
+    /**
+     * @dataProvider provideCompoundWidgets
+     */
+    #[DataProvider('provideCompoundWidgets')]
+    public function testSecondErrorsBubbleUp($widget)
     {
         $error = new FormError('Invalid!');
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
@@ -803,7 +823,11 @@ class TimeTypeTest extends BaseTypeTest
         $this->assertSame($expectedData, $form->getData());
     }
 
-    #[DataProvider('provideEmptyData')]    public function testSubmitNullUsesDateEmptyData($widget, $emptyData, $expectedData)
+    /**
+     * @dataProvider provideEmptyData
+     */
+    #[DataProvider('provideEmptyData')]
+    public function testSubmitNullUsesDateEmptyData($widget, $emptyData, $expectedData)
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'widget' => $widget,

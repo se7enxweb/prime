@@ -18,12 +18,17 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Finder\Expression\Expression;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class RegexTest extends TestCase
 {
-    #[DataProvider('getHasFlagsData')]    public function testHasFlags($regex, $start, $end)
+    /**
+     * @dataProvider getHasFlagsData
+     */
+    #[DataProvider('getHasFlagsData')]
+    public function testHasFlags($regex, $start, $end)
     {
         $expr = new Expression($regex);
 
@@ -31,7 +36,11 @@ class RegexTest extends TestCase
         $this->assertEquals($end, $expr->getRegex()->hasEndFlag());
     }
 
-    #[DataProvider('getHasJokersData')]    public function testHasJokers($regex, $start, $end)
+    /**
+     * @dataProvider getHasJokersData
+     */
+    #[DataProvider('getHasJokersData')]
+    public function testHasJokers($regex, $start, $end)
     {
         $expr = new Expression($regex);
 
@@ -39,7 +48,11 @@ class RegexTest extends TestCase
         $this->assertEquals($end, $expr->getRegex()->hasEndJoker());
     }
 
-    #[DataProvider('getSetFlagsData')]    public function testSetFlags($regex, $start, $end, $expected)
+    /**
+     * @dataProvider getSetFlagsData
+     */
+    #[DataProvider('getSetFlagsData')]
+    public function testSetFlags($regex, $start, $end, $expected)
     {
         $expr = new Expression($regex);
         $expr->getRegex()->setStartFlag($start)->setEndFlag($end);
@@ -47,7 +60,11 @@ class RegexTest extends TestCase
         $this->assertEquals($expected, $expr->render());
     }
 
-    #[DataProvider('getSetJokersData')]    public function testSetJokers($regex, $start, $end, $expected)
+    /**
+     * @dataProvider getSetJokersData
+     */
+    #[DataProvider('getSetJokersData')]
+    public function testSetJokers($regex, $start, $end, $expected)
     {
         $expr = new Expression($regex);
         $expr->getRegex()->setStartJoker($start)->setEndJoker($end);
@@ -74,7 +91,11 @@ class RegexTest extends TestCase
         $this->assertEquals('~^.*abc.*$~is', $expr->render());
     }
 
-    #[DataProvider('getReplaceJokersTestData')]    public function testReplaceJokers($regex, $expected)
+    /**
+     * @dataProvider getReplaceJokersTestData
+     */
+    #[DataProvider('getReplaceJokersTestData')]
+    public function testReplaceJokers($regex, $expected)
     {
         $expr = new Expression($regex);
         $expr = $expr->getRegex()->replaceJokers('@');

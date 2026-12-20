@@ -29,7 +29,11 @@ class StopwatchExtensionTest extends TestCase
 
         $this->testTiming('{% stopwatch "foo" %}{% endstopwatch "bar" %}', array());
     }
-    #[DataProvider('getTimingTemplates')]    public function testTiming($template, $events)
+    /**
+     * @dataProvider getTimingTemplates
+     */
+    #[DataProvider('getTimingTemplates')]
+    public function testTiming($template, $events)
     {
         $twig = new Environment(new ArrayLoader(array('template' => $template)), array('debug' => true, 'cache' => false, 'autoescape' => 'html', 'optimizations' => 0));
         $twig->addExtension(new StopwatchExtension($this->getStopwatch($events)));

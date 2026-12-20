@@ -31,7 +31,11 @@ class TemplateFilenameParserTest extends TestCase
         $this->parser = null;
     }
 
-    #[DataProvider('getFilenameToTemplateProvider')]    public function testParseFromFilename($file, $ref)
+    /**
+     * @dataProvider getFilenameToTemplateProvider
+     */
+    #[DataProvider('getFilenameToTemplateProvider')]
+    public function testParseFromFilename($file, $ref)
     {
         $template = $this->parser->parse($file);
 

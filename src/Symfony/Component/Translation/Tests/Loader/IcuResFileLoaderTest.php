@@ -17,9 +17,10 @@ use PHPUnit\Framework\Attributes\RequiresPhp;
 use Symfony\Component\Config\Resource\DirectoryResource;
 use Symfony\Component\Translation\Loader\IcuResFileLoader;
 
-#[RequiresPhpExtension('intl')]
 /**
+ * @requires extension intl
  */
+#[RequiresPhpExtension('intl')]
 class IcuResFileLoaderTest extends LocalizedTestCase
 {
     public function testLoad()

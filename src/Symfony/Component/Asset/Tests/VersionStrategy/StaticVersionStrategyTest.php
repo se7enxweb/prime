@@ -26,7 +26,11 @@ class StaticVersionStrategyTest extends TestCase
         $this->assertEquals($version, $staticVersionStrategy->getVersion($path));
     }
 
-    #[DataProvider('getConfigs')]    public function testApplyVersion($path, $version, $format)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testApplyVersion($path, $version, $format)
     {
         $staticVersionStrategy = new StaticVersionStrategy($version, $format);
         $formatted = sprintf($format ?: '%s?%s', $path, $version);

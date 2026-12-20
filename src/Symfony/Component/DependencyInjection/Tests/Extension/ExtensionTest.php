@@ -19,7 +19,11 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 
 class ExtensionTest extends TestCase
 {
-    #[DataProvider('getResolvedEnabledFixtures')]    public function testIsConfigEnabledReturnsTheResolvedValue($enabled)
+    /**
+     * @dataProvider getResolvedEnabledFixtures
+     */
+    #[DataProvider('getResolvedEnabledFixtures')]
+    public function testIsConfigEnabledReturnsTheResolvedValue($enabled)
     {
         $extension = new EnableableExtension();
         $this->assertSame($enabled, $extension->isConfigEnabled(new ContainerBuilder(), array('enabled' => $enabled)));

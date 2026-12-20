@@ -23,7 +23,11 @@ use Symfony\Component\Intl\Collator\Collator;
  */
 abstract class AbstractCollatorTest extends TestCase
 {
-    #[DataProvider('asortProvider')]    public function testAsort($array, $sortFlag, $expected)
+    /**
+     * @dataProvider asortProvider
+     */
+    #[DataProvider('asortProvider')]
+    public function testAsort($array, $sortFlag, $expected)
     {
         $collator = $this->getCollator('en');
         $collator->asort($array, $sortFlag);

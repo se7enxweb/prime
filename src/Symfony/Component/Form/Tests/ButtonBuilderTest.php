@@ -33,7 +33,11 @@ class ButtonBuilderTest extends TestCase
         );
     }
 
-    #[DataProvider('getValidNames')]    public function testValidNames($name)
+    /**
+     * @dataProvider getValidNames
+     */
+    #[DataProvider('getValidNames')]
+    public function testValidNames($name)
     {
         $this->assertInstanceOf('\Symfony\Component\Form\ButtonBuilder', new ButtonBuilder($name));
     }
@@ -47,7 +51,11 @@ class ButtonBuilderTest extends TestCase
         );
     }
 
-    #[DataProvider('getInvalidNames')]    public function testInvalidNames($name)
+    /**
+     * @dataProvider getInvalidNames
+     */
+    #[DataProvider('getInvalidNames')]
+    public function testInvalidNames($name)
     {
         $this->expectException(
             '\Symfony\Component\Form\Exception\InvalidArgumentException',

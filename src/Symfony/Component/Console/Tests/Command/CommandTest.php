@@ -111,7 +111,11 @@ class CommandTest extends TestCase
         $this->assertEquals('foobar:bar', $command->getName(), '->setName() sets the command name');
     }
 
-    #[DataProvider('provideInvalidCommandNames')]    public function testInvalidCommandNames($name)
+    /**
+     * @dataProvider provideInvalidCommandNames
+     */
+    #[DataProvider('provideInvalidCommandNames')]
+    public function testInvalidCommandNames($name)
     {
 $this->expectException('InvalidArgumentException');
             $this->expectExceptionMessage(sprintf('Command name "%s" is invalid.', $name));
@@ -361,10 +365,12 @@ $exitCode = $command->run(new StringInput(''), new NullOutput());
         );
     }
 
+    /**
+     * @dataProvider getSetCodeBindToClosureTests
+     * @requires PHP 5.4
+     */
     #[DataProvider('getSetCodeBindToClosureTests')]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testSetCodeBindToClosure($previouslyBound, $expected)
     {
         $code = createClosure();
@@ -428,7 +434,11 @@ $exitCode = $command->run(new StringInput(''), new NullOutput());
         $output->writeln('from the code...');
     }
 
-    #[Group('legacy')]    public function testLegacyAsText()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAsText()
     {
         $command = new \TestCommand();
         $command->setApplication(new Application());
@@ -437,7 +447,11 @@ $exitCode = $command->run(new StringInput(''), new NullOutput());
         $this->assertStringEqualsFile(self::$fixturesPath.'/command_astext.txt', $command->asText(), '->asText() returns a text representation of the command');
     }
 
-    #[Group('legacy')]    public function testLegacyAsXml()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAsXml()
     {
         $command = new \TestCommand();
         $command->setApplication(new Application());

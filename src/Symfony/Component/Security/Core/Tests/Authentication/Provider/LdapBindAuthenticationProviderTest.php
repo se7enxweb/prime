@@ -18,6 +18,9 @@ use Symfony\Component\Security\Core\Authentication\Provider\LdapBindAuthenticati
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\User\User;
 
+/**
+ * @requires extension ldap
+ */
 #[RequiresPhpExtension('ldap')]
 class LdapBindAuthenticationProviderTest extends TestCase
 {

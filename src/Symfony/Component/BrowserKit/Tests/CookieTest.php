@@ -33,6 +33,9 @@ class CookieTest extends TestCase
         $this->assertEquals('foo=bar; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; httponly', (string) $cookie);
     }
 
+    /**
+     * @dataProvider getTestsForToFromString
+     */
     #[DataProvider('getTestsForToFromString')]
     public function testToFromString($cookie, $url = null)
     {
@@ -59,7 +62,11 @@ class CookieTest extends TestCase
         $this->assertFalse(Cookie::fromString('foo=bar; secure', 'http://example.com/')->isSecure());
     }
 
-    #[DataProvider('getExpireCookieStrings')]    public function testFromStringAcceptsSeveralExpiresDateFormats($cookie)
+    /**
+     * @dataProvider getExpireCookieStrings
+     */
+    #[DataProvider('getExpireCookieStrings')]
+    public function testFromStringAcceptsSeveralExpiresDateFormats($cookie)
     {
         $this->assertEquals(1596185377, Cookie::fromString($cookie)->getExpiresTime());
     }

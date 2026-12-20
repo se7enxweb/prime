@@ -17,12 +17,17 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Finder\Iterator\FilePathsIterator;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class FilePathsIteratorTest extends RealIteratorTestCase
 {
-    #[DataProvider('getSubPathData')]    public function testSubPath($baseDir, array $paths, array $subPaths, array $subPathnames)
+    /**
+     * @dataProvider getSubPathData
+     */
+    #[DataProvider('getSubPathData')]
+    public function testSubPath($baseDir, array $paths, array $subPaths, array $subPathnames)
     {
         $iterator = new FilePathsIterator($paths, $baseDir);
 

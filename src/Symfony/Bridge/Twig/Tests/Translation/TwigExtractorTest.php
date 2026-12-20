@@ -23,7 +23,11 @@ use Twig\Loader\ArrayLoader;
 
 class TwigExtractorTest extends TestCase
 {
-    #[DataProvider('getExtractData')]    public function testExtract($template, $messages)
+    /**
+     * @dataProvider getExtractData
+     */
+    #[DataProvider('getExtractData')]
+    public function testExtract($template, $messages)
     {
         $loader = $this->getMockBuilder('Twig\Loader\LoaderInterface')->getMock();
         $twig = new Environment($loader, array(
@@ -72,7 +76,11 @@ class TwigExtractorTest extends TestCase
             array('{{ "new key" | transchoice(domain="domain", count=1) }}', array('new key' => 'domain')),
         );
     }
-    #[DataProvider('resourcesWithSyntaxErrorsProvider')]    public function testExtractSyntaxError($resources)
+    /**
+     * @dataProvider resourcesWithSyntaxErrorsProvider
+     */
+    #[DataProvider('resourcesWithSyntaxErrorsProvider')]
+    public function testExtractSyntaxError($resources)
     {
         $this->expectException(\Twig\Error\Error::class);
 
@@ -106,7 +114,11 @@ class TwigExtractorTest extends TestCase
             array(new \SplFileInfo(__DIR__.'/../Fixtures/extractor/syntax_error.twig')),
         );
     }
-    #[DataProvider('resourceProvider')]    public function testExtractWithFiles($resource)
+    /**
+     * @dataProvider resourceProvider
+     */
+    #[DataProvider('resourceProvider')]
+    public function testExtractWithFiles($resource)
     {
         $loader = new ArrayLoader(array());
         $twig = new Environment($loader, array(

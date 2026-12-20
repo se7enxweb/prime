@@ -18,7 +18,11 @@ use Symfony\Component\VarDumper\Test\VarDumperTestCase;
 
 class ExceptionCasterTest extends VarDumperTestCase
 {
-    #[RequiresFunction('Twig\Template::getSourceContext')]    public function testFrameWithTwig()
+    /**
+     * @requires function Twig\Template::getSourceContext
+     */
+    #[RequiresFunction('Twig\Template::getSourceContext')]
+    public function testFrameWithTwig()
     {
         require_once \dirname(__DIR__).'/Fixtures/Twig.php';
 

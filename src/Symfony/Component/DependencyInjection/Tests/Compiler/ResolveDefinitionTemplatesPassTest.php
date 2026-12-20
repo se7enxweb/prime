@@ -82,7 +82,11 @@ class ResolveDefinitionTemplatesPassTest extends TestCase
         $this->assertFalse($def->isAbstract());
     }
 
-    #[Group('legacy')]    public function testProcessDoesNotCopyScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessDoesNotCopyScope()
     {
         $container = new ContainerBuilder();
 

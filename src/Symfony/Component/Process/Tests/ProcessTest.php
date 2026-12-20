@@ -105,7 +105,11 @@ class ProcessTest extends TestCase
         $this->assertNull($p->getTimeout());
     }
 
-    #[RequiresPhpExtension('pcntl')]    public function testStopWithTimeoutIsActuallyWorking()
+    /**
+     * @requires extension pcntl
+     */
+    #[RequiresPhpExtension('pcntl')]
+    public function testStopWithTimeoutIsActuallyWorking()
     {
         $p = $this->getProcess(self::$phpBin.' '.__DIR__.'/NonStopableProcess.php 30');
         $p->start();
@@ -164,11 +168,12 @@ class ProcessTest extends TestCase
         $this->assertSame('foo'.PHP_EOL, $data);
     }
 
-    #[DataProvider('responsesCodeProvider')]
     /**
      * tests results from sub processes.
      *
+     * @dataProvider responsesCodeProvider
      */
+    #[DataProvider('responsesCodeProvider')]
     public function testProcessResponses($expected, $getter, $code)
     {
         $p = $this->getProcess(sprintf('%s -r %s', self::$phpBin, escapeshellarg($code)));
@@ -177,11 +182,12 @@ class ProcessTest extends TestCase
         $this->assertSame($expected, $p->$getter());
     }
 
-    #[DataProvider('pipesCodeProvider')]
     /**
      * tests results from sub processes.
      *
+     * @dataProvider pipesCodeProvider
      */
+    #[DataProvider('pipesCodeProvider')]
     public function testProcessPipes($code, $size)
     {
         $expected = str_repeat(str_repeat('*', 1024), $size).'!';
@@ -195,7 +201,11 @@ class ProcessTest extends TestCase
         $this->assertEquals($expectedLength, \strlen($p->getErrorOutput()));
     }
 
-    #[DataProvider('pipesCodeProvider')]    public function testSetStreamAsInput($code, $size)
+    /**
+     * @dataProvider pipesCodeProvider
+     */
+    #[DataProvider('pipesCodeProvider')]
+    public function testSetStreamAsInput($code, $size)
     {
         $expected = str_repeat(str_repeat('*', 1024), $size).'!';
         $expectedLength = (1024 * $size) + 1;
@@ -252,7 +262,11 @@ class ProcessTest extends TestCase
         throw $e;
     }
 
-    #[DataProvider('provideInvalidInputValues')]    public function testInvalidInput($value)
+    /**
+     * @dataProvider provideInvalidInputValues
+     */
+    #[DataProvider('provideInvalidInputValues')]
+    public function testInvalidInput($value)
     {
         $this->expectException(\Symfony\Component\Process\Exception\InvalidArgumentException::class);
         $this->expectExceptionMessage('Symfony\\Component\\Process\\Process::setInput only accepts strings or stream resources.');
@@ -269,7 +283,11 @@ class ProcessTest extends TestCase
         );
     }
 
-    #[DataProvider('provideInputValues')]    public function testValidInput($expected, $value)
+    /**
+     * @dataProvider provideInputValues
+     */
+    #[DataProvider('provideInputValues')]
+    public function testValidInput($expected, $value)
     {
         $process = $this->getProcess('foo');
         $process->setInput($value);
@@ -285,10 +303,12 @@ class ProcessTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider provideLegacyInputValues
+     * @group legacy
+     */
     #[DataProvider('provideLegacyInputValues')]
     #[Group('legacy')]
-    /**
-     */
     public function testLegacyValidInput($expected, $value)
     {
         $process = $this->getProcess(self::$phpBin.' -v');
@@ -317,7 +337,11 @@ class ProcessTest extends TestCase
         );
     }
 
-    #[DataProvider('chainedCommandsOutputProvider')]    public function testChainedCommandsOutput($expected, $operator, $input)
+    /**
+     * @dataProvider chainedCommandsOutputProvider
+     */
+    #[DataProvider('chainedCommandsOutputProvider')]
+    public function testChainedCommandsOutput($expected, $operator, $input)
     {
         $process = $this->getProcess(sprintf('echo %s %s echo %s', $input, $operator, $input));
         $process->run();
@@ -353,7 +377,11 @@ class ProcessTest extends TestCase
         $this->assertEmpty($p->getErrorOutput());
     }
 
-    #[DataProvider('provideIncrementalOutput')]    public function testIncrementalOutput($getOutput, $getIncrementalOutput, $uri)
+    /**
+     * @dataProvider provideIncrementalOutput
+     */
+    #[DataProvider('provideIncrementalOutput')]
+    public function testIncrementalOutput($getOutput, $getIncrementalOutput, $uri)
     {
         $lock = tempnam(sys_get_temp_dir(), __FUNCTION__);
 
@@ -869,7 +897,11 @@ class ProcessTest extends TestCase
         $this->assertNull($process->getPid());
     }
 
-    #[RequiresPhpExtension('pcntl')]    public function testSignal()
+    /**
+     * @requires extension pcntl
+     */
+    #[RequiresPhpExtension('pcntl')]
+    public function testSignal()
     {
         $process = $this->getProcess(self::$phpBin.' '.__DIR__.'/SignalListener.php');
         $process->start();
@@ -883,7 +915,11 @@ class ProcessTest extends TestCase
         $this->assertEquals('Caught SIGUSR1', $process->getOutput());
     }
 
-    #[RequiresPhpExtension('pcntl')]    public function testExitCodeIsAvailableAfterSignal()
+    /**
+     * @requires extension pcntl
+     */
+    #[RequiresPhpExtension('pcntl')]
+    public function testExitCodeIsAvailableAfterSignal()
     {
         $this->skipIfNotEnhancedSigchild();
 
@@ -912,7 +948,11 @@ class ProcessTest extends TestCase
         $process->signal(1); // SIGHUP
     }
 
-    #[DataProvider('provideMethodsThatNeedARunningProcess')]    public function testMethodsThatNeedARunningProcess($method)
+    /**
+     * @dataProvider provideMethodsThatNeedARunningProcess
+     */
+    #[DataProvider('provideMethodsThatNeedARunningProcess')]
+    public function testMethodsThatNeedARunningProcess($method)
     {
         $process = $this->getProcess('foo');
 
@@ -933,7 +973,11 @@ $this->expectException('Symfony\Component\Process\Exception\LogicException');
         );
     }
 
-    #[DataProvider('provideMethodsThatNeedATerminatedProcess')]    public function testMethodsThatNeedATerminatedProcess($method)
+    /**
+     * @dataProvider provideMethodsThatNeedATerminatedProcess
+     */
+    #[DataProvider('provideMethodsThatNeedATerminatedProcess')]
+    public function testMethodsThatNeedATerminatedProcess($method)
     {
         $this->expectException(\Symfony\Component\Process\Exception\LogicException::class);
         $this->expectExceptionMessage('Process must be terminated before calling');
@@ -961,7 +1005,11 @@ $this->expectException('Symfony\Component\Process\Exception\LogicException');
         );
     }
 
-    #[DataProvider('provideWrongSignal')]    public function testWrongSignal($signal)
+    /**
+     * @dataProvider provideWrongSignal
+     */
+    #[DataProvider('provideWrongSignal')]
+    public function testWrongSignal($signal)
     {
         $this->expectException(\Symfony\Component\Process\Exception\RuntimeException::class);
 
@@ -1065,7 +1113,11 @@ $this->expectException('Symfony\Component\Process\Exception\LogicException');
         $this->assertSame($process, $process->setIdleTimeout(null));
     }
 
-    #[DataProvider('provideStartMethods')]    public function testStartWithACallbackAndDisabledOutput($startMethod, $exception, $exceptionMessage)
+    /**
+     * @dataProvider provideStartMethods
+     */
+    #[DataProvider('provideStartMethods')]
+    public function testStartWithACallbackAndDisabledOutput($startMethod, $exception, $exceptionMessage)
     {
         $p = $this->getProcess('foo');
         $p->disableOutput();
@@ -1093,7 +1145,11 @@ $this->expectException('Symfony\Component\Process\Exception\LogicException');
         );
     }
 
-    #[DataProvider('provideOutputFetchingMethods')]    public function testGetOutputWhileDisabled($fetchMethod)
+    /**
+     * @dataProvider provideOutputFetchingMethods
+     */
+    #[DataProvider('provideOutputFetchingMethods')]
+    public function testGetOutputWhileDisabled($fetchMethod)
     {
         $this->expectException(\Symfony\Component\Process\Exception\LogicException::class);
         $this->expectExceptionMessage('Output has been disabled.');
@@ -1175,7 +1231,11 @@ $this->expectException('Symfony\Component\Process\Exception\LogicException');
         return $codes;
     }
 
-    #[DataProvider('provideVariousIncrementals')]    public function testIncrementalOutputDoesNotRequireAnotherCall($stream, $method)
+    /**
+     * @dataProvider provideVariousIncrementals
+     */
+    #[DataProvider('provideVariousIncrementals')]
+    public function testIncrementalOutputDoesNotRequireAnotherCall($stream, $method)
     {
         $process = $this->getProcess(self::$phpBin.' -r '.escapeshellarg('$n = 0; while ($n < 3) { file_put_contents(\''.$stream.'\', $n, 1); $n++; usleep(1000); }'), null, null, null, null);
         $process->start();

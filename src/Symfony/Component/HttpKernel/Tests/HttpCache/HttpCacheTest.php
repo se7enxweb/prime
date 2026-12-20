@@ -22,6 +22,9 @@ use Symfony\Component\HttpKernel\HttpCache\HttpCache;
 use Symfony\Component\HttpKernel\HttpCache\Store;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 
+/**
+ * @group time-sensitive
+ */
 #[Group('time-sensitive')]
 class HttpCacheTest extends HttpCacheTestCase
 {
@@ -1308,7 +1311,11 @@ class HttpCacheTest extends HttpCacheTestCase
         });
     }
 
-    #[DataProvider('getTrustedProxyData')]    public function testHttpCacheIsSetAsATrustedProxy(array $existing)
+    /**
+     * @dataProvider getTrustedProxyData
+     */
+    #[DataProvider('getTrustedProxyData')]
+    public function testHttpCacheIsSetAsATrustedProxy(array $existing)
     {
         Request::setTrustedProxies($existing);
 
@@ -1335,7 +1342,11 @@ class HttpCacheTest extends HttpCacheTestCase
         );
     }
 
-    #[DataProvider('getForwardedData')]    public function testForwarderHeaderForForwardedRequests($forwarded, $expected)
+    /**
+     * @dataProvider getForwardedData
+     */
+    #[DataProvider('getForwardedData')]
+    public function testForwarderHeaderForForwardedRequests($forwarded, $expected)
     {
         $this->setNextResponse();
         $server = array('REMOTE_ADDR' => '10.0.0.1');

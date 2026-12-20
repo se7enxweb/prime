@@ -15,11 +15,12 @@ namespace Symfony\Bundle\FrameworkBundle\Tests\Functional;
 use PHPUnit\Framework\Attributes\DataProvider;
 class SessionTest extends WebTestCase
 {
-    #[DataProvider('getConfigs')]
     /**
      * Tests session attributes persist.
      *
+     * @dataProvider getConfigs
      */
+    #[DataProvider('getConfigs')]
     public function testWelcome($config, $insulate)
     {
         $client = $this->createClient(array('test_case' => 'Session', 'root_config' => $config));
@@ -47,11 +48,12 @@ class SessionTest extends WebTestCase
         $crawler = $client->request('GET', '/session');
         $this->assertStringContainsString('You are new here and gave no name.', $crawler->text());
     }
-    #[DataProvider('getConfigs')]
     /**
      * Tests flash messages work in practice.
      *
+     * @dataProvider getConfigs
      */
+    #[DataProvider('getConfigs')]
     public function testFlash($config, $insulate)
     {
         $client = $this->createClient(array('test_case' => 'Session', 'root_config' => $config));
@@ -69,12 +71,13 @@ class SessionTest extends WebTestCase
         $crawler = $client->request('GET', '/session_showflash');
         $this->assertStringContainsString('No flash was set.', $crawler->text());
     }
-    #[DataProvider('getConfigs')]
     /**
      * See if two separate insulated clients can run without
      * polluting eachother's session data.
      *
+     * @dataProvider getConfigs
      */
+    #[DataProvider('getConfigs')]
     public function testTwoClients($config, $insulate)
     {
         // start first client

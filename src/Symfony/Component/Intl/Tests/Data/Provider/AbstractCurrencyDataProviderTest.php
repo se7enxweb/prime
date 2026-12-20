@@ -606,7 +606,11 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         $this->assertSame(static::$currencies, $this->dataProvider->getCurrencies());
     }
 
-    #[DataProvider('provideLocales')]    public function testGetNames($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetNames($displayLocale)
     {
         $names = $this->dataProvider->getNames($displayLocale);
 
@@ -634,7 +638,11 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLocaleAliases')]    public function testGetNamesSupportsAliases($alias, $ofLocale)
+    /**
+     * @dataProvider provideLocaleAliases
+     */
+    #[DataProvider('provideLocaleAliases')]
+    public function testGetNamesSupportsAliases($alias, $ofLocale)
     {
         // Can't use assertSame(), because some aliases contain scripts with
         // different collation (=order of output) than their aliased locale
@@ -645,7 +653,11 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLocales')]    public function testGetName($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetName($displayLocale)
     {
         $expected = $this->dataProvider->getNames($displayLocale);
         $actual = array();
@@ -671,7 +683,11 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         $this->assertSame($expected, $actual);
     }
 
-    #[DataProvider('provideLocales')]    public function testGetSymbol($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetSymbol($displayLocale)
     {
         $currencies = $this->dataProvider->getCurrencies();
 
@@ -688,12 +704,20 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideCurrencies')]    public function testGetFractionDigits($currency)
+    /**
+     * @dataProvider provideCurrencies
+     */
+    #[DataProvider('provideCurrencies')]
+    public function testGetFractionDigits($currency)
     {
         $this->assertIsNumeric($this->dataProvider->getFractionDigits($currency));
     }
 
-    #[DataProvider('provideCurrencies')]    public function testGetRoundingIncrement($currency)
+    /**
+     * @dataProvider provideCurrencies
+     */
+    #[DataProvider('provideCurrencies')]
+    public function testGetRoundingIncrement($currency)
     {
         $this->assertIsNumeric($this->dataProvider->getRoundingIncrement($currency));
     }
@@ -706,7 +730,11 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideCurrenciesWithNumericEquivalent')]    public function testGetNumericCode($currency)
+    /**
+     * @dataProvider provideCurrenciesWithNumericEquivalent
+     */
+    #[DataProvider('provideCurrenciesWithNumericEquivalent')]
+    public function testGetNumericCode($currency)
     {
         $this->assertSame(static::$alpha3ToNumeric[$currency], $this->dataProvider->getNumericCode($currency));
     }
@@ -719,7 +747,11 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideCurrenciesWithoutNumericEquivalent')]    public function testGetNumericCodeFailsIfNoNumericEquivalent($currency)
+    /**
+     * @dataProvider provideCurrenciesWithoutNumericEquivalent
+     */
+    #[DataProvider('provideCurrenciesWithoutNumericEquivalent')]
+    public function testGetNumericCodeFailsIfNoNumericEquivalent($currency)
     {
         $this->expectException(\Symfony\Component\Intl\Exception\MissingResourceException::class);
 
@@ -737,7 +769,11 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideValidNumericCodes')]    public function testForNumericCode($numeric, $expected)
+    /**
+     * @dataProvider provideValidNumericCodes
+     */
+    #[DataProvider('provideValidNumericCodes')]
+    public function testForNumericCode($numeric, $expected)
     {
         $actual = $this->dataProvider->forNumericCode($numeric);
 
@@ -759,7 +795,11 @@ abstract class AbstractCurrencyDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideInvalidNumericCodes')]    public function testForNumericCodeFailsIfInvalidNumericCode($currency)
+    /**
+     * @dataProvider provideInvalidNumericCodes
+     */
+    #[DataProvider('provideInvalidNumericCodes')]
+    public function testForNumericCodeFailsIfInvalidNumericCode($currency)
     {
         $this->expectException(\Symfony\Component\Intl\Exception\MissingResourceException::class);
 

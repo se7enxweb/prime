@@ -21,9 +21,10 @@ use Symfony\Component\Routing\RequestContext;
 
 class HttpFoundationExtensionTest extends TestCase
 {
-    #[DataProvider('getGenerateAbsoluteUrlData')]
     /**
+     * @dataProvider getGenerateAbsoluteUrlData
      */
+    #[DataProvider('getGenerateAbsoluteUrlData')]
     public function testGenerateAbsoluteUrl($expected, $path, $pathinfo)
     {
         $stack = new RequestStack();
@@ -55,7 +56,11 @@ class HttpFoundationExtensionTest extends TestCase
             array('http://localhost/foo/baz?baz=1#baz', 'baz?baz=1#baz', '/foo/bar?foo=1'),
         );
     }
-    #[DataProvider('getGenerateAbsoluteUrlRequestContextData')]    public function testGenerateAbsoluteUrlWithRequestContext($path, $baseUrl, $host, $scheme, $httpPort, $httpsPort, $expected)
+    /**
+     * @dataProvider getGenerateAbsoluteUrlRequestContextData
+     */
+    #[DataProvider('getGenerateAbsoluteUrlRequestContextData')]
+    public function testGenerateAbsoluteUrlWithRequestContext($path, $baseUrl, $host, $scheme, $httpPort, $httpsPort, $expected)
     {
         if (!class_exists('Symfony\Component\Routing\RequestContext')) {
             $this->markTestSkipped('The Routing component is needed to run tests that depend on its request context.');
@@ -66,7 +71,11 @@ class HttpFoundationExtensionTest extends TestCase
 
         $this->assertEquals($expected, $extension->generateAbsoluteUrl($path));
     }
-    #[DataProvider('getGenerateAbsoluteUrlRequestContextData')]    public function testGenerateAbsoluteUrlWithoutRequestAndRequestContext($path)
+    /**
+     * @dataProvider getGenerateAbsoluteUrlRequestContextData
+     */
+    #[DataProvider('getGenerateAbsoluteUrlRequestContextData')]
+    public function testGenerateAbsoluteUrlWithoutRequestAndRequestContext($path)
     {
         if (!class_exists('Symfony\Component\Routing\RequestContext')) {
             $this->markTestSkipped('The Routing component is needed to run tests that depend on its request context.');
@@ -105,9 +114,10 @@ class HttpFoundationExtensionTest extends TestCase
             $extension->generateAbsoluteUrl('/app/web/bundles/framework/css/structure.css')
         );
     }
-    #[DataProvider('getGenerateRelativePathData')]
     /**
+     * @dataProvider getGenerateRelativePathData
      */
+    #[DataProvider('getGenerateRelativePathData')]
     public function testGenerateRelativePath($expected, $path, $pathinfo)
     {
         if (!method_exists('Symfony\Component\HttpFoundation\Request', 'getRelativeUriForPath')) {

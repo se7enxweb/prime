@@ -55,7 +55,11 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatProvider')]    public function testFormat($pattern, $timestamp, $expected)
+    /**
+     * @dataProvider formatProvider
+     */
+    #[DataProvider('formatProvider')]
+    public function testFormat($pattern, $timestamp, $expected)
     {
         $errorCode = IntlGlobals::U_ZERO_ERROR;
         $errorMessage = 'U_ZERO_ERROR';
@@ -253,9 +257,10 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         return $formatData;
     }
 
-    #[RequiresPhp('5.5.10')]
     /**
+     * @requires PHP 5.5.10
      */
+    #[RequiresPhp('5.5.10')]
     public function testFormatUtcAndGmtAreSplit()
     {
         $pattern = "yyyy.MM.dd 'at' HH:mm:ss zzz";
@@ -266,7 +271,11 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         $this->assertSame('1970.01.01 at 00:00:00 UTC', $utcFormatter->format(new \DateTime('@0')));
     }
 
-    #[DataProvider('formatErrorProvider')]    public function testFormatIllegalArgumentError($pattern, $timestamp, $errorMessage)
+    /**
+     * @dataProvider formatErrorProvider
+     */
+    #[DataProvider('formatErrorProvider')]
+    public function testFormatIllegalArgumentError($pattern, $timestamp, $errorMessage)
     {
         $errorCode = IntlGlobals::U_ILLEGAL_ARGUMENT_ERROR;
 
@@ -292,7 +301,11 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('formatWithTimezoneProvider')]    public function testFormatWithTimezone($timestamp, $timezone, $expected)
+    /**
+     * @dataProvider formatWithTimezoneProvider
+     */
+    #[DataProvider('formatWithTimezoneProvider')]
+    public function testFormatWithTimezone($timestamp, $timezone, $expected)
     {
         $pattern = 'yyyy-MM-dd HH:mm:ss';
         $formatter = $this->getDateFormatter('en', IntlDateFormatter::MEDIUM, IntlDateFormatter::SHORT, $timezone, IntlDateFormatter::GREGORIAN, $pattern);
@@ -338,10 +351,12 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         return $data;
     }
 
+    /**
+     * @dataProvider formatTimezoneProvider
+     * @requires PHP 5.5.10
+     */
     #[DataProvider('formatTimezoneProvider')]
     #[RequiresPhp('5.5.10')]
-    /**
-     */
     public function testFormatTimezone($pattern, $timezone, $expected)
     {
         $formatter = $this->getDefaultDateFormatter($pattern);
@@ -457,9 +472,10 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         );
     }
 
-    #[RequiresPhp('5.5.10')]
     /**
+     * @requires PHP 5.5.10
      */
+    #[RequiresPhp('5.5.10')]
     public function testFormatWithDateTimeZoneGmt()
     {
         $formatter = $this->getDateFormatter('en', IntlDateFormatter::MEDIUM, IntlDateFormatter::SHORT, new \DateTimeZone('GMT'), IntlDateFormatter::GREGORIAN, 'zzz');
@@ -538,7 +554,11 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         date_default_timezone_set($tz);
     }
 
-    #[DataProvider('dateAndTimeTypeProvider')]    public function testDateAndTimeType($timestamp, $datetype, $timetype, $expected)
+    /**
+     * @dataProvider dateAndTimeTypeProvider
+     */
+    #[DataProvider('dateAndTimeTypeProvider')]
+    public function testDateAndTimeType($timestamp, $datetype, $timetype, $expected)
     {
         $formatter = $this->getDateFormatter('en', $datetype, $timetype, 'UTC');
         $this->assertSame($this->normalizeIntlString($expected), $this->normalizeIntlString($formatter->format($timestamp)));
@@ -588,7 +608,11 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         $this->assertEquals(IntlDateFormatter::FULL, $formatter->getTimeType());
     }
 
-    #[DataProvider('parseProvider')]    public function testParse($pattern, $value, $expected)
+    /**
+     * @dataProvider parseProvider
+     */
+    #[DataProvider('parseProvider')]
+    public function testParse($pattern, $value, $expected)
     {
         $errorCode = IntlGlobals::U_ZERO_ERROR;
         $errorMessage = 'U_ZERO_ERROR';
@@ -890,7 +914,11 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         );
     }
 
-    #[DataProvider('parseErrorProvider')]    public function testParseError($pattern, $value)
+    /**
+     * @dataProvider parseErrorProvider
+     */
+    #[DataProvider('parseErrorProvider')]
+    public function testParseError($pattern, $value)
     {
         $errorCode = IntlGlobals::U_PARSE_ERROR;
         $errorMessage = 'Date parsing failed: U_PARSE_ERROR';
@@ -939,7 +967,11 @@ abstract class AbstractIntlDateFormatterTest extends TestCase
         $this->assertEquals('yyyy-MM-dd', $formatter->getPattern());
     }
 
-    #[DataProvider('setTimeZoneIdProvider')]    public function testSetTimeZoneId($timeZoneId, $expectedTimeZoneId)
+    /**
+     * @dataProvider setTimeZoneIdProvider
+     */
+    #[DataProvider('setTimeZoneIdProvider')]
+    public function testSetTimeZoneId($timeZoneId, $expectedTimeZoneId)
     {
         $formatter = $this->getDefaultDateFormatter();
 

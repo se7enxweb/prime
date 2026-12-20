@@ -20,12 +20,13 @@ use Symfony\Component\Form\Test\FormPerformanceTestCase;
  */
 class ChoiceTypePerformanceTest extends FormPerformanceTestCase
 {
-    #[Group('benchmark')]
     /**
      * This test case is realistic in collection forms where each
      * row contains the same choice field.
      *
+     * @group benchmark
      */
+    #[Group('benchmark')]
     public function testSameChoiceFieldCreatedMultipleTimes()
     {
         $this->setMaxRunningTime(1);

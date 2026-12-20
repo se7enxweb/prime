@@ -18,11 +18,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Util\StringUtils;
 
-#[Group('legacy')]
 /**
  * Data from PHP.net's hash_equals tests.
  *
+ * @group legacy
  */
+#[Group('legacy')]
 class StringUtilsTest extends TestCase
 {
     public static function dataProviderTrue()
@@ -50,12 +51,20 @@ class StringUtilsTest extends TestCase
         );
     }
 
-    #[DataProvider('dataProviderTrue')]    public function testEqualsTrue($known, $user)
+    /**
+     * @dataProvider dataProviderTrue
+     */
+    #[DataProvider('dataProviderTrue')]
+    public function testEqualsTrue($known, $user)
     {
         $this->assertTrue(StringUtils::equals($known, $user));
     }
 
-    #[DataProvider('dataProviderFalse')]    public function testEqualsFalse($known, $user)
+    /**
+     * @dataProvider dataProviderFalse
+     */
+    #[DataProvider('dataProviderFalse')]
+    public function testEqualsFalse($known, $user)
     {
         $this->assertFalse(StringUtils::equals($known, $user));
     }

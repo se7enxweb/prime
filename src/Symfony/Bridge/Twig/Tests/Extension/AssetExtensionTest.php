@@ -23,7 +23,11 @@ use Symfony\Component\Asset\VersionStrategy\StaticVersionStrategy;
 
 class AssetExtensionTest extends TestCase
 {
-    #[Group('legacy')]    public function testLegacyGetAssetUrl()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetAssetUrl()
     {
         $extension = $this->createExtension(new Package(new StaticVersionStrategy('22', '%s?version=%s')));
 
@@ -31,13 +35,21 @@ class AssetExtensionTest extends TestCase
         $this->assertEquals('http://localhost/me.png?version=22', $extension->getAssetUrl('me.png', null, true));
         $this->assertEquals('http://localhost/me.png?version=42', $extension->getAssetUrl('me.png', null, true, '42'));
     }
-    #[Group('legacy')]    public function testGetAssetUrlWithPackageSubClass()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetAssetUrlWithPackageSubClass()
     {
         $extension = $this->createExtension(new PathPackage('foo', new StaticVersionStrategy('22', '%s?version=%s')));
 
         $this->assertEquals('/foo/me.png?version=42', $extension->getAssetUrl('me.png', null, false, 42));
     }
-    #[Group('legacy')]    public function testGetAssetUrlWithEmptyVersionStrategy()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetAssetUrlWithEmptyVersionStrategy()
     {
         $extension = $this->createExtension(new PathPackage('foo', new EmptyVersionStrategy()));
 

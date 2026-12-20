@@ -35,7 +35,11 @@ class JsonDecodeTest extends TestCase
         $this->assertFalse($this->decode->supportsDecoding('foobar'));
     }
 
-    #[DataProvider('decodeProvider')]    public function testDecode($toDecode, $expected, $context)
+    /**
+     * @dataProvider decodeProvider
+     */
+    #[DataProvider('decodeProvider')]
+    public function testDecode($toDecode, $expected, $context)
     {
         $this->assertEquals(
             $expected,
@@ -56,10 +60,12 @@ class JsonDecodeTest extends TestCase
         );
     }
 
+    /**
+     * @requires function json_last_error_msg
+     * @dataProvider decodeProviderException
+     */
     #[RequiresFunction('json_last_error_msg')]
     #[DataProvider('decodeProviderException')]
-    /**
-     */
     public function testDecodeWithException($value)
     {
         $this->expectException(\Symfony\Component\Serializer\Exception\UnexpectedValueException::class);

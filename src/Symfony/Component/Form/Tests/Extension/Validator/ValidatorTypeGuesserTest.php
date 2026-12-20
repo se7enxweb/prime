@@ -74,7 +74,11 @@ class ValidatorTypeGuesserTest extends TestCase
         );
     }
 
-    #[DataProvider('guessRequiredProvider')]    public function testGuessRequired($constraint, $guess)
+    /**
+     * @dataProvider guessRequiredProvider
+     */
+    #[DataProvider('guessRequiredProvider')]
+    public function testGuessRequired($constraint, $guess)
     {
         // add distracting constraint
         $this->metadata->addPropertyConstraint(self::TEST_PROPERTY, new Email());
@@ -85,7 +89,11 @@ class ValidatorTypeGuesserTest extends TestCase
         $this->assertEquals($guess, $this->guesser->guessRequired(self::TEST_CLASS, self::TEST_PROPERTY));
     }
 
-    #[Group('legacy')]    public function testLegacyGuessRequired()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGuessRequired()
     {
         if (\PHP_VERSION_ID >= 70000) {
             $this->markTestSkipped('Cannot use a class called True on PHP 7 or higher.');
@@ -127,7 +135,11 @@ class ValidatorTypeGuesserTest extends TestCase
         );
     }
 
-    #[DataProvider('maxLengthTypeProvider')]    public function testGuessMaxLengthForConstraintWithType($type)
+    /**
+     * @dataProvider maxLengthTypeProvider
+     */
+    #[DataProvider('maxLengthTypeProvider')]
+    public function testGuessMaxLengthForConstraintWithType($type)
     {
         $constraint = new Type($type);
 

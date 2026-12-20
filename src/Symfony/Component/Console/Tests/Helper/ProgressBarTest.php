@@ -20,6 +20,9 @@ use Symfony\Component\Console\Helper\Helper;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\StreamOutput;
 
+/**
+ * @group time-sensitive
+ */
 #[Group('time-sensitive')]
 class ProgressBarTest extends TestCase
 {
@@ -623,7 +626,11 @@ class ProgressBarTest extends TestCase
         );
     }
 
-    #[DataProvider('provideFormat')]    public function testFormatsWithoutMax($format)
+    /**
+     * @dataProvider provideFormat
+     */
+    #[DataProvider('provideFormat')]
+    public function testFormatsWithoutMax($format)
     {
         $bar = new ProgressBar($output = $this->getOutputStream());
         $bar->setFormat($format);

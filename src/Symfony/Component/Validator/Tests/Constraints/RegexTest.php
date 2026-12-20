@@ -63,7 +63,11 @@ class RegexTest extends TestCase
         );
     }
 
-    #[DataProvider('provideHtmlPatterns')]    public function testGetHtmlPattern($pattern, $htmlPattern, $match = true)
+    /**
+     * @dataProvider provideHtmlPatterns
+     */
+    #[DataProvider('provideHtmlPatterns')]
+    public function testGetHtmlPattern($pattern, $htmlPattern, $match = true)
     {
         $constraint = new Regex(array(
             'pattern' => $pattern,

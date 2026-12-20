@@ -17,10 +17,11 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\ChoiceList\LegacyChoiceListAdapter;
 use Symfony\Component\Form\Extension\Core\ChoiceList\ChoiceListInterface;
 
-#[Group('legacy')]
 /**
  * @author Bernhard Schussek <bschussek@gmail.com>
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyChoiceListAdapterTest extends TestCase
 {
     /**

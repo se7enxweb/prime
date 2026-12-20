@@ -143,7 +143,11 @@ class DoctrineExtensionTest extends TestCase
             ),
         );
     }
-    #[DataProvider('getAutomappingData')]    public function testFixManagersAutoMappings(array $originalEm1, array $originalEm2, array $expectedEm1, array $expectedEm2)
+    /**
+     * @dataProvider getAutomappingData
+     */
+    #[DataProvider('getAutomappingData')]
+    public function testFixManagersAutoMappings(array $originalEm1, array $originalEm2, array $expectedEm1, array $expectedEm2)
     {
         $emConfigs = array(
             'em1' => $originalEm1,
@@ -181,12 +185,13 @@ class DoctrineExtensionTest extends TestCase
             array('doctrine.orm.cache.memcached.class', array('type' => 'memcached'), array('setMemcached')),
         );
     }
-    #[DataProvider('providerBasicDrivers')]
     /**
      * @param string $class
      * @param array  $config
      *
+     * @dataProvider providerBasicDrivers
      */
+    #[DataProvider('providerBasicDrivers')]
     public function testLoadBasicCacheDriver($class, array $config, array $expectedCalls = array())
     {
         $container = $this->createContainer();

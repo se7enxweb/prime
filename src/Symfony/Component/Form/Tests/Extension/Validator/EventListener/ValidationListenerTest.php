@@ -192,7 +192,11 @@ $this->listener->validateForm(new FormEvent($form, null));
         $this->assertSame($validator, (new \ReflectionProperty($listener, 'validator'))->getValue($listener));
     }
 
-    #[Group('legacy')]    public function testValidatorInterfaceUntilSymfony24()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testValidatorInterfaceUntilSymfony24()
     {
         // Mock of ValidatorInterface until apiVersion 2.4
         $validator = $this->getMockBuilder('Symfony\Component\Validator\ValidatorInterface')->getMock();
@@ -201,7 +205,11 @@ $this->listener->validateForm(new FormEvent($form, null));
         $this->assertSame($validator, (new \ReflectionProperty($listener, 'validator'))->getValue($listener));
     }
 
-    #[Group('legacy')]    public function testInvalidValidatorInterface()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testInvalidValidatorInterface()
     {
         $this->expectException(\InvalidArgumentException::class);
 

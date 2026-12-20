@@ -49,7 +49,11 @@ class AbstractFactoryTest extends TestCase
         $this->assertEquals('entry_point', $entryPointId, '->create() does not change the default entry point.');
     }
 
-    #[DataProvider('getFailureHandlers')]    public function testDefaultFailureHandler($serviceId, $defaultHandlerInjection)
+    /**
+     * @dataProvider getFailureHandlers
+     */
+    #[DataProvider('getFailureHandlers')]
+    public function testDefaultFailureHandler($serviceId, $defaultHandlerInjection)
     {
         $options = array(
             'remember_me' => true,
@@ -84,7 +88,11 @@ class AbstractFactoryTest extends TestCase
         );
     }
 
-    #[DataProvider('getSuccessHandlers')]    public function testDefaultSuccessHandler($serviceId, $defaultHandlerInjection)
+    /**
+     * @dataProvider getSuccessHandlers
+     */
+    #[DataProvider('getSuccessHandlers')]
+    public function testDefaultSuccessHandler($serviceId, $defaultHandlerInjection)
     {
         $options = array(
             'remember_me' => true,

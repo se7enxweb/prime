@@ -25,7 +25,11 @@ class StringUtilTest extends TestCase
         $this->assertEquals('Foo!', StringUtil::trim($data));
     }
 
-    #[DataProvider('spaceProvider')]    public function testTrimUtf8Separators($hex)
+    /**
+     * @dataProvider spaceProvider
+     */
+    #[DataProvider('spaceProvider')]
+    public function testTrimUtf8Separators($hex)
     {
         // Convert hexadecimal representation into binary
         // H: hex string, high nibble first (UCS-2BE)
@@ -75,7 +79,11 @@ class StringUtilTest extends TestCase
         );
     }
 
-    #[DataProvider('fqcnToBlockPrefixProvider')]    public function testFqcnToBlockPrefix($fqcn, $expectedBlockPrefix)
+    /**
+     * @dataProvider fqcnToBlockPrefixProvider
+     */
+    #[DataProvider('fqcnToBlockPrefixProvider')]
+    public function testFqcnToBlockPrefix($fqcn, $expectedBlockPrefix)
     {
         $blockPrefix = StringUtil::fqcnToBlockPrefix($fqcn);
 

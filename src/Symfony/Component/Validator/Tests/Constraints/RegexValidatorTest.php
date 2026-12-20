@@ -52,7 +52,11 @@ class RegexValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Regex(array('pattern' => '/^[0-9]+$/')));
     }
 
-    #[DataProvider('getValidValues')]    public function testValidValues($value)
+    /**
+     * @dataProvider getValidValues
+     */
+    #[DataProvider('getValidValues')]
+    public function testValidValues($value)
     {
         $constraint = new Regex(array('pattern' => '/^[0-9]+$/'));
         $this->validator->validate($value, $constraint);
@@ -70,7 +74,11 @@ class RegexValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidValues')]    public function testInvalidValues($value)
+    /**
+     * @dataProvider getInvalidValues
+     */
+    #[DataProvider('getInvalidValues')]
+    public function testInvalidValues($value)
     {
         $constraint = new Regex(array(
             'pattern' => '/^[0-9]+$/',

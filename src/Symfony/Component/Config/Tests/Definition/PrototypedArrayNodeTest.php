@@ -182,7 +182,6 @@ class PrototypedArrayNodeTest extends TestCase
         return $node;
     }
 
-    #[DataProvider('getDataForKeyRemovedLeftValueOnly')]
     /**
      * Tests that when a key attribute is mapped, that key is removed from the array.
      * And if only 'value' element is left in the array, it will replace its wrapper array.
@@ -266,7 +265,9 @@ class PrototypedArrayNodeTest extends TestCase
      * )
      *
      *
+     * @dataProvider getDataForKeyRemovedLeftValueOnly
      */
+    #[DataProvider('getDataForKeyRemovedLeftValueOnly')]
     public function testMappedAttributeKeyIsRemovedLeftValueOnly($value, $children, $expected)
     {
         $node = new PrototypedArrayNode('root');

@@ -603,7 +603,11 @@ abstract class AbstractDivLayoutTest extends AbstractLayoutTest
         );
     }
 
-    #[DataProvider('themeBlockInheritanceProvider')]    public function testThemeBlockInheritance($theme)
+    /**
+     * @dataProvider themeBlockInheritanceProvider
+     */
+    #[DataProvider('themeBlockInheritanceProvider')]
+    public function testThemeBlockInheritance($theme)
     {
         $view = $this->factory
             ->createNamed('name', 'Symfony\Component\Form\Extension\Core\Type\EmailType')
@@ -618,7 +622,11 @@ abstract class AbstractDivLayoutTest extends AbstractLayoutTest
         );
     }
 
-    #[DataProvider('themeInheritanceProvider')]    public function testThemeInheritance($parentTheme, $childTheme)
+    /**
+     * @dataProvider themeInheritanceProvider
+     */
+    #[DataProvider('themeInheritanceProvider')]
+    public function testThemeInheritance($parentTheme, $childTheme)
     {
         $child = $this->factory->createNamedBuilder('child', 'Symfony\Component\Form\Extension\Core\Type\FormType')
             ->add('field', 'Symfony\Component\Form\Extension\Core\Type\TextType');

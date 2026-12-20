@@ -65,7 +65,11 @@ class TypeValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getValidValues')]    public function testValidValues($value, $type)
+    /**
+     * @dataProvider getValidValues
+     */
+    #[DataProvider('getValidValues')]
+    public function testValidValues($value, $type)
     {
         $constraint = new Type(array('type' => $type));
 
@@ -111,7 +115,11 @@ class TypeValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidValues')]    public function testInvalidValues($value, $type, $valueAsString)
+    /**
+     * @dataProvider getInvalidValues
+     */
+    #[DataProvider('getInvalidValues')]
+    public function testInvalidValues($value, $type, $valueAsString)
     {
         $constraint = new Type(array(
             'type' => $type,

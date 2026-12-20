@@ -18,22 +18,35 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Finder\Expression\Expression;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class ExpressionTest extends TestCase
 {
-    #[DataProvider('getTypeGuesserData')]    public function testTypeGuesser($expr, $type)
+    /**
+     * @dataProvider getTypeGuesserData
+     */
+    #[DataProvider('getTypeGuesserData')]
+    public function testTypeGuesser($expr, $type)
     {
         $this->assertEquals($type, Expression::create($expr)->getType());
     }
 
-    #[DataProvider('getCaseSensitiveData')]    public function testCaseSensitive($expr, $isCaseSensitive)
+    /**
+     * @dataProvider getCaseSensitiveData
+     */
+    #[DataProvider('getCaseSensitiveData')]
+    public function testCaseSensitive($expr, $isCaseSensitive)
     {
         $this->assertEquals($isCaseSensitive, Expression::create($expr)->isCaseSensitive());
     }
 
-    #[DataProvider('getRegexRenderingData')]    public function testRegexRendering($expr, $body)
+    /**
+     * @dataProvider getRegexRenderingData
+     */
+    #[DataProvider('getRegexRenderingData')]
+    public function testRegexRendering($expr, $body)
     {
         $this->assertEquals($body, Expression::create($expr)->renderPattern());
     }

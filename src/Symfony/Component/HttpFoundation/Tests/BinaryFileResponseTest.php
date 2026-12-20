@@ -82,7 +82,11 @@ class BinaryFileResponseTest extends ResponseTestCase
         $this->assertSame('attachment; filename="f__.html"; filename*=utf-8\'\'f%F6%F6.html', $response->headers->get('Content-Disposition'));
     }
 
-    #[DataProvider('provideRanges')]    public function testRequests($requestRange, $offset, $length, $responseRange)
+    /**
+     * @dataProvider provideRanges
+     */
+    #[DataProvider('provideRanges')]
+    public function testRequests($requestRange, $offset, $length, $responseRange)
     {
         $response = BinaryFileResponse::create(__DIR__.'/File/Fixtures/test.gif', 200, array('Content-Type' => 'application/octet-stream'))->setAutoEtag();
 
@@ -110,7 +114,11 @@ class BinaryFileResponseTest extends ResponseTestCase
         $this->assertEquals($responseRange, $response->headers->get('Content-Range'));
     }
 
-    #[DataProvider('provideRanges')]    public function testRequestsWithoutEtag($requestRange, $offset, $length, $responseRange)
+    /**
+     * @dataProvider provideRanges
+     */
+    #[DataProvider('provideRanges')]
+    public function testRequestsWithoutEtag($requestRange, $offset, $length, $responseRange)
     {
         $response = BinaryFileResponse::create(__DIR__.'/File/Fixtures/test.gif', 200, array('Content-Type' => 'application/octet-stream'));
 
@@ -168,7 +176,11 @@ class BinaryFileResponseTest extends ResponseTestCase
         $this->assertNull($response->headers->get('Content-Range'));
     }
 
-    #[DataProvider('provideFullFileRanges')]    public function testFullFileRequests($requestRange)
+    /**
+     * @dataProvider provideFullFileRanges
+     */
+    #[DataProvider('provideFullFileRanges')]
+    public function testFullFileRequests($requestRange)
     {
         $response = BinaryFileResponse::create(__DIR__.'/File/Fixtures/test.gif', 200, array('Content-Type' => 'application/octet-stream'))->setAutoEtag();
 
@@ -213,7 +225,11 @@ class BinaryFileResponseTest extends ResponseTestCase
         $this->assertEquals(200, $response->getStatusCode());
     }
 
-    #[DataProvider('provideInvalidRanges')]    public function testInvalidRequests($requestRange)
+    /**
+     * @dataProvider provideInvalidRanges
+     */
+    #[DataProvider('provideInvalidRanges')]
+    public function testInvalidRequests($requestRange)
     {
         $response = BinaryFileResponse::create(__DIR__.'/File/Fixtures/test.gif', 200, array('Content-Type' => 'application/octet-stream'))->setAutoEtag();
 
@@ -237,7 +253,11 @@ class BinaryFileResponseTest extends ResponseTestCase
         );
     }
 
-    #[DataProvider('provideXSendfileFiles')]    public function testXSendfile($file)
+    /**
+     * @dataProvider provideXSendfileFiles
+     */
+    #[DataProvider('provideXSendfileFiles')]
+    public function testXSendfile($file)
     {
         $request = Request::create('/');
         $request->headers->set('X-Sendfile-Type', 'X-Sendfile');
@@ -260,7 +280,11 @@ class BinaryFileResponseTest extends ResponseTestCase
         );
     }
 
-    #[DataProvider('getSampleXAccelMappings')]    public function testXAccelMapping($realpath, $mapping, $virtual)
+    /**
+     * @dataProvider getSampleXAccelMappings
+     */
+    #[DataProvider('getSampleXAccelMappings')]
+    public function testXAccelMapping($realpath, $mapping, $virtual)
     {
         $request = Request::create('/');
         $request->headers->set('X-Sendfile-Type', 'X-Accel-Redirect');

@@ -222,6 +222,9 @@ $this->assertSame('/foo', $response->getTargetUrl());
 $this->assertSame(302, $response->getStatusCode());
     }
 
+    /**
+     * @runInSeparateProcess
+     */
     #[RunInSeparateProcess]
     public function testAddFlash()
     {

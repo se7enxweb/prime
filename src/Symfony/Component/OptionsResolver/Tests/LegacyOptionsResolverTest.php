@@ -17,9 +17,10 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyOptionsResolverTest extends TestCase
 {
     /**

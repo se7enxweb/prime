@@ -18,14 +18,22 @@ use Symfony\Component\ExpressionLanguage\Compiler;
 
 abstract class AbstractNodeTest extends TestCase
 {
-    #[DataProvider('getEvaluateData')]    public function testEvaluate($expected, $node, $variables = array(), $functions = array())
+    /**
+     * @dataProvider getEvaluateData
+     */
+    #[DataProvider('getEvaluateData')]
+    public function testEvaluate($expected, $node, $variables = array(), $functions = array())
     {
         $this->assertSame($expected, $node->evaluate($functions, $variables));
     }
 
     abstract public static function getEvaluateData();
 
-    #[DataProvider('getCompileData')]    public function testCompile($expected, $node, $functions = array())
+    /**
+     * @dataProvider getCompileData
+     */
+    #[DataProvider('getCompileData')]
+    public function testCompile($expected, $node, $functions = array())
     {
         $compiler = new Compiler($functions);
         $node->compile($compiler);

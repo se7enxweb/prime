@@ -18,7 +18,11 @@ use Symfony\Bundle\FrameworkBundle\Tests\TestCase;
 
 class TemplateTest extends TestCase
 {
-    #[DataProvider('getTemplateToPathProvider')]    public function testGetPathForTemplate($template, $path)
+    /**
+     * @dataProvider getTemplateToPathProvider
+     */
+    #[DataProvider('getTemplateToPathProvider')]
+    public function testGetPathForTemplate($template, $path)
     {
         $this->assertSame($template->getPath(), $path);
     }

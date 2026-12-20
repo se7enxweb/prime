@@ -15,6 +15,9 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Session\Storage\Handler\MongoDbSessionHandler;
 
+/**
+ * @group time-sensitive
+ */
 #[Group('time-sensitive')]
 class MongoDbSessionHandlerTest extends TestCase
 {

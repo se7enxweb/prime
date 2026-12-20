@@ -42,7 +42,11 @@ class ConsoleHandlerTest extends TestCase
         $handler = new ConsoleHandler();
         $this->assertFalse($handler->isHandling(array()), '->isHandling returns false when no output is set');
     }
-    #[DataProvider('provideVerbosityMappingTests')]    public function testVerbosityMapping($verbosity, $level, $isHandling, array $map = array())
+    /**
+     * @dataProvider provideVerbosityMappingTests
+     */
+    #[DataProvider('provideVerbosityMappingTests')]
+    public function testVerbosityMapping($verbosity, $level, $isHandling, array $map = array())
     {
         $output = $this->getMockBuilder('Symfony\Component\Console\Output\OutputInterface')->getMock();
         $output

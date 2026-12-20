@@ -29,7 +29,11 @@ class NotBlankValidatorTest extends AbstractConstraintValidatorTest
         return new NotBlankValidator();
     }
 
-    #[DataProvider('getValidValues')]    public function testValidValues($value)
+    /**
+     * @dataProvider getValidValues
+     */
+    #[DataProvider('getValidValues')]
+    public function testValidValues($value)
     {
         $this->validator->validate($value, new NotBlank());
 

@@ -33,7 +33,11 @@ abstract class AbstractIntlGlobalsTest extends TestCase
         );
     }
 
-    #[DataProvider('errorNameProvider')]    public function testGetErrorName($errorCode, $errorName)
+    /**
+     * @dataProvider errorNameProvider
+     */
+    #[DataProvider('errorNameProvider')]
+    public function testGetErrorName($errorCode, $errorName)
     {
         $this->assertSame($errorName, $this->getIntlErrorName($errorCode));
     }

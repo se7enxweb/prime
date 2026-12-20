@@ -47,7 +47,11 @@ class ClassMapGeneratorTest extends TestCase
         }
     }
 
-    #[DataProvider('getTestCreateMapTests')]    public function testDump($directory)
+    /**
+     * @dataProvider getTestCreateMapTests
+     */
+    #[DataProvider('getTestCreateMapTests')]
+    public function testDump($directory)
     {
         $this->prepare_workspace();
 
@@ -60,7 +64,11 @@ class ClassMapGeneratorTest extends TestCase
         $this->clean($this->workspace);
     }
 
-    #[DataProvider('getTestCreateMapTests')]    public function testCreateMap($directory, $expected)
+    /**
+     * @dataProvider getTestCreateMapTests
+     */
+    #[DataProvider('getTestCreateMapTests')]
+    public function testCreateMap($directory, $expected)
     {
         $this->assertEqualsNormalized($expected, ClassMapGenerator::createMap($directory));
     }

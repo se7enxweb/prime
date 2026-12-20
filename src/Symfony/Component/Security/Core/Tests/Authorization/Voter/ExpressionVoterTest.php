@@ -30,7 +30,11 @@ class ExpressionVoterTest extends TestCase
         $this->assertTrue($voter->supportsAttribute($expression));
     }
 
-    #[DataProvider('getVoteTests')]    public function testVote($roles, $attributes, $expected, $tokenExpectsGetRoles = true, $expressionLanguageExpectsEvaluate = true)
+    /**
+     * @dataProvider getVoteTests
+     */
+    #[DataProvider('getVoteTests')]
+    public function testVote($roles, $attributes, $expected, $tokenExpectsGetRoles = true, $expressionLanguageExpectsEvaluate = true)
     {
         $voter = new ExpressionVoter($this->createExpressionLanguage($expressionLanguageExpectsEvaluate), $this->createTrustResolver());
 

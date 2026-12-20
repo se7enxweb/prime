@@ -91,7 +91,11 @@ abstract class UserPasswordValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('emptyPasswordData')]    public function testEmptyPasswordsAreNotValid($password)
+    /**
+     * @dataProvider emptyPasswordData
+     */
+    #[DataProvider('emptyPasswordData')]
+    public function testEmptyPasswordsAreNotValid($password)
     {
         $constraint = new UserPassword(array(
             'message' => 'myMessage',

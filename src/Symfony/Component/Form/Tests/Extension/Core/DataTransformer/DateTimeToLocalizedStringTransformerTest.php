@@ -82,7 +82,11 @@ class DateTimeToLocalizedStringTransformerTest extends TestCase
         );
     }
 
-    #[DataProvider('dataProvider')]    public function testTransform($dateFormat, $timeFormat, $pattern, $output, $input)
+    /**
+     * @dataProvider dataProvider
+     */
+    #[DataProvider('dataProvider')]
+    public function testTransform($dateFormat, $timeFormat, $pattern, $output, $input)
     {
         IntlTestHelper::requireFullIntl($this, '59.1');
         \Locale::setDefault('de_AT');
@@ -163,9 +167,10 @@ class DateTimeToLocalizedStringTransformerTest extends TestCase
         $this->assertEquals('02*2010*03 04|05|06', $transformer->transform($this->dateTime));
     }
 
-    #[RequiresPhp('5.5')]
     /**
+     * @requires PHP 5.5
      */
+    #[RequiresPhp('5.5')]
     public function testTransformDateTimeImmutableTimezones()
     {
         $transformer = new DateTimeToLocalizedStringTransformer('America/New_York', 'Asia/Hong_Kong');
@@ -201,7 +206,11 @@ class DateTimeToLocalizedStringTransformerTest extends TestCase
         //$transformer->transform(1.5);
     }
 
-    #[DataProvider('dataProvider')]    public function testReverseTransform($dateFormat, $timeFormat, $pattern, $input, $output)
+    /**
+     * @dataProvider dataProvider
+     */
+    #[DataProvider('dataProvider')]
+    public function testReverseTransform($dateFormat, $timeFormat, $pattern, $input, $output)
     {
         $transformer = new DateTimeToLocalizedStringTransformer(
             'UTC',

@@ -31,20 +31,25 @@ use Symfony\Component\Translation\PluralizationRules;
  */
 class PluralizationRulesTest extends TestCase
 {
-    #[DataProvider('failingLangcodes')]
     /**
      * We test failed langcode here.
      *
      * TODO: The languages mentioned in the data provide need to get fixed somehow within PluralizationRules.
      *
+     * @dataProvider failingLangcodes
      */
+    #[DataProvider('failingLangcodes')]
     public function testFailedLangcodes($nplural, $langCodes)
     {
         $matrix = $this->generateTestData($langCodes);
         $this->validateMatrix($nplural, $matrix, false);
     }
 
-    #[DataProvider('successLangcodes')]    public function testLangcodes($nplural, $langCodes)
+    /**
+     * @dataProvider successLangcodes
+     */
+    #[DataProvider('successLangcodes')]
+    public function testLangcodes($nplural, $langCodes)
     {
         $matrix = $this->generateTestData($langCodes);
         $this->validateMatrix($nplural, $matrix);

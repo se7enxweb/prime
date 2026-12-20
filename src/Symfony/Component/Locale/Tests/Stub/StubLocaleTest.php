@@ -16,11 +16,12 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Locale\Stub\StubLocale;
 
-#[Group('legacy')]
 /**
  * @author Bernhard Schussek <bschussek@gmail.com>
  *
+ * @group legacy
  */
+#[Group('legacy')]
 class StubLocaleTest extends TestCase
 {
     public function testGetCurrenciesData()

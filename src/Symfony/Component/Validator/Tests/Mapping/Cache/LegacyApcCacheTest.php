@@ -18,10 +18,12 @@ use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Mapping\Cache\ApcCache;
 
+/**
+ * @group legacy
+ * @requires extension apc
+ */
 #[Group('legacy')]
 #[RequiresPhpExtension('apc')]
-/**
- */
 class LegacyApcCacheTest extends TestCase
 {
     protected function setUp(): void

@@ -18,10 +18,12 @@ use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Session\Storage\Handler\LegacyPdoSessionHandler;
 
+/**
+ * @group legacy
+ * @requires extension pdo_sqlite
+ */
 #[Group('legacy')]
 #[RequiresPhpExtension('pdo_sqlite')]
-/**
- */
 class LegacyPdoSessionHandlerTest extends TestCase
 {
     private $pdo;

@@ -36,7 +36,8 @@ class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \Ses
         return false;
     }
 
-    public function read(string $id): string|false
+    #[\ReturnTypeWillChange]
+    public function read(string $id)
     {
         return false;
     }
@@ -51,7 +52,8 @@ class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \Ses
         return false;
     }
 
-    public function gc(int $maxLifetime): int|false
+    #[\ReturnTypeWillChange]
+    public function gc(int $maxLifetime)
     {
         return 0;
     }
@@ -105,11 +107,14 @@ class AbstractProxyTest extends TestCase
         $this->assertFalse($this->proxy->isActive());
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.4
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testIsActivePhp54()
     {
         $this->assertFalse($this->proxy->isActive());
@@ -129,11 +134,14 @@ class AbstractProxyTest extends TestCase
         $this->assertFalse($this->proxy->isActive());
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.4
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testSetActivePhp54()
     {
         $this->expectException(\LogicException::class);
@@ -141,10 +149,12 @@ class AbstractProxyTest extends TestCase
         $this->proxy->setActive(true);
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
-    /**
-     */
     public function testName()
     {
         $this->assertEquals(session_name(), $this->proxy->getName());
@@ -167,11 +177,14 @@ class AbstractProxyTest extends TestCase
         $this->proxy->setName('foo');
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.4
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testNameExceptionPhp54()
     {
         $this->expectException(\LogicException::class);
@@ -180,10 +193,12 @@ class AbstractProxyTest extends TestCase
         $this->proxy->setName('foo');
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
-    /**
-     */
     public function testId()
     {
         $this->assertEquals(session_id(), $this->proxy->getId());
@@ -206,11 +221,14 @@ class AbstractProxyTest extends TestCase
         $this->proxy->setId('foo');
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.4
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.4')]
-    /**
-     */
     public function testIdExceptionPhp54()
     {
         $this->expectException(\LogicException::class);

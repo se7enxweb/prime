@@ -248,7 +248,8 @@ class JsonResponseTest extends TestCase
 if (interface_exists('JsonSerializable', false)) {
     class JsonSerializableObject implements \JsonSerializable
     {
-        public function jsonSerialize(): mixed
+        #[\ReturnTypeWillChange]
+        public function jsonSerialize()
         {
             throw new \Exception('This error is expected');
         }

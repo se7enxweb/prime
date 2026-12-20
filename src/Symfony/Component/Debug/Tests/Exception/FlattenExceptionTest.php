@@ -106,7 +106,11 @@ class FlattenExceptionTest extends TestCase
         $this->assertEquals(array('Retry-After' => 120), $flattened->getHeaders());
     }
 
-    #[DataProvider('flattenDataProvider')]    public function testFlattenHttpException(\Exception $exception)
+    /**
+     * @dataProvider flattenDataProvider
+     */
+    #[DataProvider('flattenDataProvider')]
+    public function testFlattenHttpException(\Exception $exception)
     {
         $flattened = FlattenException::create($exception);
         $flattened2 = FlattenException::create($exception);
@@ -118,7 +122,11 @@ class FlattenExceptionTest extends TestCase
         $this->assertInstanceOf($flattened->getClass(), $exception, 'The class is set to the class of the original exception');
     }
 
-    #[DataProvider('flattenDataProvider')]    public function testPrevious(\Exception $exception)
+    /**
+     * @dataProvider flattenDataProvider
+     */
+    #[DataProvider('flattenDataProvider')]
+    public function testPrevious(\Exception $exception)
     {
         $flattened = FlattenException::create($exception);
         $flattened2 = FlattenException::create($exception);
@@ -130,9 +138,10 @@ class FlattenExceptionTest extends TestCase
         $this->assertSame(array($flattened2), $flattened->getAllPrevious());
     }
 
-    #[RequiresPhp('7.0')]
     /**
+     * @requires PHP 7.0
      */
+    #[RequiresPhp('7.0')]
     public function testPreviousError()
     {
         $exception = new \Exception('test', 123, new \ParseError('Oh noes!', 42));
@@ -144,19 +153,31 @@ class FlattenExceptionTest extends TestCase
         $this->assertEquals($flattened->getClass(), 'Symfony\Component\Debug\Exception\FatalThrowableError', 'The class is set to the class of the original exception');
     }
 
-    #[DataProvider('flattenDataProvider')]    public function testLine(\Exception $exception)
+    /**
+     * @dataProvider flattenDataProvider
+     */
+    #[DataProvider('flattenDataProvider')]
+    public function testLine(\Exception $exception)
     {
         $flattened = FlattenException::create($exception);
         $this->assertSame($exception->getLine(), $flattened->getLine());
     }
 
-    #[DataProvider('flattenDataProvider')]    public function testFile(\Exception $exception)
+    /**
+     * @dataProvider flattenDataProvider
+     */
+    #[DataProvider('flattenDataProvider')]
+    public function testFile(\Exception $exception)
     {
         $flattened = FlattenException::create($exception);
         $this->assertSame($exception->getFile(), $flattened->getFile());
     }
 
-    #[DataProvider('flattenDataProvider')]    public function testToArray(\Exception $exception)
+    /**
+     * @dataProvider flattenDataProvider
+     */
+    #[DataProvider('flattenDataProvider')]
+    public function testToArray(\Exception $exception)
     {
         $flattened = FlattenException::create($exception);
         $flattened->setTrace(array(), 'foo.php', 123);

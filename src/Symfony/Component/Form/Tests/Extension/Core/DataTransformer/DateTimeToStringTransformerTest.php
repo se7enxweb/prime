@@ -69,7 +69,11 @@ class DateTimeToStringTransformerTest extends TestCase
         return $data;
     }
 
-    #[DataProvider('dataProvider')]    public function testTransform($format, $output, $input)
+    /**
+     * @dataProvider dataProvider
+     */
+    #[DataProvider('dataProvider')]
+    public function testTransform($format, $output, $input)
     {
         $transformer = new DateTimeToStringTransformer('UTC', 'UTC', $format);
 
@@ -96,9 +100,10 @@ class DateTimeToStringTransformerTest extends TestCase
         $this->assertEquals($output, $transformer->transform($input));
     }
 
-    #[RequiresPhp('5.5')]
     /**
+     * @requires PHP 5.5
      */
+    #[RequiresPhp('5.5')]
     public function testTransformDateTimeImmutable()
     {
         $transformer = new DateTimeToStringTransformer('Asia/Hong_Kong', 'America/New_York', 'Y-m-d H:i:s');
@@ -119,7 +124,11 @@ class DateTimeToStringTransformerTest extends TestCase
         $transformer->transform('1234');
     }
 
-    #[DataProvider('dataProvider')]    public function testReverseTransform($format, $input, $output)
+    /**
+     * @dataProvider dataProvider
+     */
+    #[DataProvider('dataProvider')]
+    public function testReverseTransform($format, $input, $output)
     {
         $reverseTransformer = new DateTimeToStringTransformer('UTC', 'UTC', $format);
 

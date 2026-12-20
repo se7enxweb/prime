@@ -140,7 +140,11 @@ abstract class AbstractEventDispatcherTest extends TestCase
         $this->assertSame($event, $return);
     }
 
-    #[Group('legacy')]    public function testLegacyDispatch()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyDispatch()
     {
         $event = new Event();
         $this->dispatcher->dispatch(self::preFoo, $event);
@@ -264,7 +268,11 @@ abstract class AbstractEventDispatcherTest extends TestCase
         $this->assertFalse($this->dispatcher->hasListeners(self::preFoo));
     }
 
-    #[Group('legacy')]    public function testLegacyEventReceivesTheDispatcherInstance()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyEventReceivesTheDispatcherInstance()
     {
         $dispatcher = null;
         $this->dispatcher->addListener('test', function ($event) use (&$dispatcher) {

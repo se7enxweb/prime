@@ -41,7 +41,11 @@ class FileFormFieldTest extends FormFieldTestCase
         }
     }
 
-    #[DataProvider('getSetValueMethods')]    public function testSetValue($method)
+    /**
+     * @dataProvider getSetValueMethods
+     */
+    #[DataProvider('getSetValueMethods')]
+    public function testSetValue($method)
     {
         $node = $this->createNode('input', '', array('type' => 'file'));
         $field = new FileFormField($node);

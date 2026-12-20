@@ -24,8 +24,6 @@ use Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorage;
 use Symfony\Component\HttpFoundation\Session\Storage\Proxy\NativeProxy;
 use Symfony\Component\HttpFoundation\Session\Storage\Proxy\SessionHandlerProxy;
 
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
 /**
  * Test class for NativeSessionStorage.
  *
@@ -33,7 +31,11 @@ use Symfony\Component\HttpFoundation\Session\Storage\Proxy\SessionHandlerProxy;
  *
  * These tests require separate processes.
  *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState(false)]
 class NativeSessionStorageTest extends TestCase
 {
     private $savePath;
@@ -242,9 +244,10 @@ class NativeSessionStorageTest extends TestCase
         $this->assertInstanceOf('Symfony\Component\HttpFoundation\Session\Storage\Proxy\NativeProxy', $storage->getSaveHandler());
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testSetSaveHandler54()
     {
         ini_set('session.save_handler', 'files');
@@ -300,9 +303,10 @@ class NativeSessionStorageTest extends TestCase
         $this->assertSame(7, $storage->getBag('attributes')->get('lucky'), 'Data still available');
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testCanCreateNativeSessionStorageWhenSessionAlreadyStarted()
     {
         session_start();
@@ -312,9 +316,10 @@ class NativeSessionStorageTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testSetSessionOptionsOnceSessionStartedIsIgnored()
     {
         session_start();
@@ -326,9 +331,10 @@ class NativeSessionStorageTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testGetBagsOnceSessionStartedIsIgnored()
     {
         session_start();

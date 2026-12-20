@@ -27,12 +27,15 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\HttpKernel\Log\DebugLoggerInterface;
 use Symfony\Component\HttpKernel\Tests\Logger;
 
-#[Group('time-sensitive')]
 /**
  * ExceptionListenerTest.
  *
  * @author Robert Schönthal <seroscho@googlemail.com>
  * */
+/**
+ * @group time-sensitive
+ */
+#[Group('time-sensitive')]
 class ExceptionListenerTest extends TestCase
 {
     public function testConstruct()
@@ -47,7 +50,11 @@ class ExceptionListenerTest extends TestCase
         $this->assertSame('foo', $_controller->getValue($l));
     }
 
-    #[DataProvider('provider')]    public function testHandleWithoutLogger($event, $event2)
+    /**
+     * @dataProvider provider
+     */
+    #[DataProvider('provider')]
+    public function testHandleWithoutLogger($event, $event2)
     {
         ini_set('error_log', file_exists('/dev/null') ? '/dev/null' : 'nul');
 
@@ -66,7 +73,11 @@ class ExceptionListenerTest extends TestCase
         ini_restore('error_log');
     }
 
-    #[DataProvider('provider')]    public function testHandleWithLogger($event, $event2)
+    /**
+     * @dataProvider provider
+     */
+    #[DataProvider('provider')]
+    public function testHandleWithLogger($event, $event2)
     {
         $logger = new TestLogger();
 

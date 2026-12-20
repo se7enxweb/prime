@@ -222,7 +222,11 @@ class XmlFileLoaderTest extends TestCase
         $this->assertSame($fooArgs[0], $barArgs[0]);
     }
 
-    #[Group('legacy')]    public function testLegacyLoadServices()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyLoadServices()
     {
         $container = new ContainerBuilder();
         $loader = new XmlFileLoader($container, new FileLocator(self::$fixturesPath.'/xml'));

@@ -112,10 +112,11 @@ class TokenBasedRememberMeServicesTest extends TestCase
         $this->assertTrue($request->attributes->get(RememberMeServicesInterface::COOKIE_ATTR_NAME)->isCleared());
     }
 
-    #[DataProvider('provideUsernamesForAutoLogin')]
     /**
      * @param string $username
+     * @dataProvider provideUsernamesForAutoLogin
      */
+    #[DataProvider('provideUsernamesForAutoLogin')]
     public function testAutoLogin($username)
     {
         $user = $this->getMockBuilder('Symfony\Component\Security\Core\User\UserInterface')->getMock();

@@ -355,9 +355,10 @@ class ErrorHandlerTest extends TestCase
         @$handler->handleError(E_USER_DEPRECATED, 'Foo deprecation', __FILE__, __LINE__, array());
     }
 
-    #[Group('no-hhvm')]
     /**
+     * @group no-hhvm
      */
+    #[Group('no-hhvm')]
     public function testHandleException()
     {
         try {
@@ -490,9 +491,10 @@ class ErrorHandlerTest extends TestCase
         $handler->setLoggers(array(E_DEPRECATED => array($mockLogger, LogLevel::WARNING)));
     }
 
-    #[Group('no-hhvm')]
     /**
+     * @group no-hhvm
      */
+    #[Group('no-hhvm')]
     public function testHandleFatalError()
     {
         try {
@@ -534,9 +536,10 @@ class ErrorHandlerTest extends TestCase
         }
     }
 
-    #[RequiresPhp('7')]
     /**
+     * @requires PHP 7
      */
+    #[RequiresPhp('7')]
     public function testHandleErrorException()
     {
         $exception = new \Error("Class 'Foo' not found");
@@ -552,9 +555,10 @@ class ErrorHandlerTest extends TestCase
         $this->assertStringStartsWith("Attempted to load class \"Foo\" from the global namespace.\nDid you forget a \"use\" statement", $args[0]->getMessage());
     }
 
-    #[Group('no-hhvm')]
     /**
+     * @group no-hhvm
      */
+    #[Group('no-hhvm')]
     public function testHandleFatalErrorOnHHVM()
     {
         if (\PHP_VERSION_ID >= 80500) {
@@ -605,7 +609,11 @@ class ErrorHandlerTest extends TestCase
         }
     }
 
-    #[Group('legacy')]    public function testLegacyInterface()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyInterface()
     {
         error_reporting(E_ALL);
         try {
@@ -645,9 +653,10 @@ class ErrorHandlerTest extends TestCase
         }
     }
 
-    #[Group('no-hhvm')]
     /**
+     * @group no-hhvm
      */
+    #[Group('no-hhvm')]
     public function testCustomExceptionHandler()
     {
         $this->expectException(\Exception::class);

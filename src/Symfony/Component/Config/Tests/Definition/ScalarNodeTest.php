@@ -18,7 +18,11 @@ use Symfony\Component\Config\Definition\ScalarNode;
 
 class ScalarNodeTest extends TestCase
 {
-    #[DataProvider('getValidValues')]    public function testNormalize($value)
+    /**
+     * @dataProvider getValidValues
+     */
+    #[DataProvider('getValidValues')]
+    public function testNormalize($value)
     {
         $node = new ScalarNode('test');
         $this->assertSame($value, $node->normalize($value));
@@ -39,7 +43,11 @@ class ScalarNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getInvalidValues')]    public function testNormalizeThrowsExceptionOnInvalidValues($value)
+    /**
+     * @dataProvider getInvalidValues
+     */
+    #[DataProvider('getInvalidValues')]
+    public function testNormalizeThrowsExceptionOnInvalidValues($value)
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidTypeException::class);
 
@@ -89,11 +97,12 @@ class ScalarNodeTest extends TestCase
         $node->normalize(array());
     }
 
-    #[DataProvider('getValidNonEmptyValues')]
     /**
      *
      * @param mixed $value
+     * @dataProvider getValidNonEmptyValues
      */
+    #[DataProvider('getValidNonEmptyValues')]
     public function testValidNonEmptyValues($value)
     {
         $node = new ScalarNode('test');
@@ -115,11 +124,12 @@ class ScalarNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getEmptyValues')]
     /**
      *
      * @param mixed $value
+     * @dataProvider getEmptyValues
      */
+    #[DataProvider('getEmptyValues')]
     public function testNotAllowedEmptyValuesThrowException($value)
     {
         $this->expectException(\Symfony\Component\Config\Definition\Exception\InvalidConfigurationException::class);

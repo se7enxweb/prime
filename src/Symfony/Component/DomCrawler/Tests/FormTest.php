@@ -184,7 +184,11 @@ class FormTest extends TestCase
         $this->assertEquals($form->get('bar[foo][foobar]')->getValue(), 'foobar');
     }
 
-    #[DataProvider('provideInitializeValues')]    public function testConstructor($message, $form, $values)
+    /**
+     * @dataProvider provideInitializeValues
+     */
+    #[DataProvider('provideInitializeValues')]
+    public function testConstructor($message, $form, $values)
     {
         $form = $this->createForm('<form>'.$form.'</form>');
         $this->assertEquals(
@@ -475,7 +479,11 @@ class FormTest extends TestCase
         $this->assertEquals(array('size' => array('error' => array('name' => '', 'type' => '', 'tmp_name' => '', 'error' => 4, 'size' => 0))), $form->getPhpFiles(), '->getPhpFiles() int conversion does not collide with file names');
     }
 
-    #[DataProvider('provideGetUriValues')]    public function testGetUri($message, $form, $values, $uri, $method = null)
+    /**
+     * @dataProvider provideGetUriValues
+     */
+    #[DataProvider('provideGetUriValues')]
+    public function testGetUri($message, $form, $values, $uri, $method = null)
     {
         $form = $this->createForm($form, $method);
         $form->setValues($values);

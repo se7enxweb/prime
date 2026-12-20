@@ -18,10 +18,11 @@ use Symfony\Component\ClassLoader\Psr4ClassLoader;
 
 class Psr4ClassLoaderTest extends TestCase
 {
-    #[DataProvider('getLoadClassTests')]
     /**
      * @param string $className
+     * @dataProvider getLoadClassTests
      */
+    #[DataProvider('getLoadClassTests')]
     public function testLoadClass($className)
     {
         $loader = new Psr4ClassLoader();
@@ -46,10 +47,11 @@ class Psr4ClassLoaderTest extends TestCase
         );
     }
 
-    #[DataProvider('getLoadNonexistentClassTests')]
     /**
      * @param string $className
+     * @dataProvider getLoadNonexistentClassTests
      */
+    #[DataProvider('getLoadNonexistentClassTests')]
     public function testLoadNonexistentClass($className)
     {
         $loader = new Psr4ClassLoader();

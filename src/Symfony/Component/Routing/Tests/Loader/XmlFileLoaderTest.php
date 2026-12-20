@@ -49,7 +49,11 @@ class XmlFileLoaderTest extends TestCase
         $this->assertEquals('context.getMethod() == "GET"', $route->getCondition());
     }
 
-    #[Group('legacy')]    public function testLegacyRouteDefinitionLoading()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyRouteDefinitionLoading()
     {
         $loader = new XmlFileLoader(new FileLocator(array(__DIR__.'/../Fixtures')));
         $routeCollection = $loader->load('legacy_validpattern.xml');
@@ -102,7 +106,11 @@ class XmlFileLoaderTest extends TestCase
         }
     }
 
-    #[DataProvider('getPathsToInvalidFiles')]    public function testLoadThrowsExceptionWithInvalidFile($filePath)
+    /**
+     * @dataProvider getPathsToInvalidFiles
+     */
+    #[DataProvider('getPathsToInvalidFiles')]
+    public function testLoadThrowsExceptionWithInvalidFile($filePath)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -110,7 +118,11 @@ class XmlFileLoaderTest extends TestCase
         $loader->load($filePath);
     }
 
-    #[DataProvider('getPathsToInvalidFiles')]    public function testLoadThrowsExceptionWithInvalidFileEvenWithoutSchemaValidation($filePath)
+    /**
+     * @dataProvider getPathsToInvalidFiles
+     */
+    #[DataProvider('getPathsToInvalidFiles')]
+    public function testLoadThrowsExceptionWithInvalidFileEvenWithoutSchemaValidation($filePath)
     {
         $this->expectException(\InvalidArgumentException::class);
 

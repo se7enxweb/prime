@@ -24,7 +24,11 @@ class TextTypeTest extends BaseTypeTest
         parent::testSubmitNull($expected, $norm, '');
     }
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('text');
 
@@ -51,11 +55,12 @@ class TextTypeTest extends BaseTypeTest
         );
     }
 
-    #[DataProvider('provideZeros')]
     /**
      *
      * @see https://github.com/symfony/symfony/issues/1986
+     * @dataProvider provideZeros
      */
+    #[DataProvider('provideZeros')]
     public function testSetDataThroughParamsWithZero($data, $dataAsString)
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(

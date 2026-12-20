@@ -137,7 +137,11 @@ class ContextListenerTest extends TestCase
         $this->assertFalse($session->isStarted());
     }
 
-    #[DataProvider('provideInvalidToken')]    public function testInvalidTokenInSession($token)
+    /**
+     * @dataProvider provideInvalidToken
+     */
+    #[DataProvider('provideInvalidToken')]
+    public function testInvalidTokenInSession($token)
     {
         $tokenStorage = $this->getMockBuilder('Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface')->getMock();
         $event = $this->getMockBuilder('Symfony\Component\HttpKernel\Event\GetResponseEvent')

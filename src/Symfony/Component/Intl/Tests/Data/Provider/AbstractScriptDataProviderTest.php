@@ -19,10 +19,11 @@ use Symfony\Component\Intl\Data\Provider\ScriptDataProvider;
 use Symfony\Component\Intl\Intl;
 use Symfony\Component\Intl\Locale;
 
-#[Group('intl-data')]
 /**
  * @author Bernhard Schussek <bschussek@gmail.com>
+ * @group intl-data
  */
+#[Group('intl-data')]
 abstract class AbstractScriptDataProviderTest extends AbstractDataProviderTest
 {
     // The below arrays document the state of the ICU data bundled with this package.
@@ -285,7 +286,11 @@ abstract class AbstractScriptDataProviderTest extends AbstractDataProviderTest
         $this->assertSame(static::$scripts, $this->dataProvider->getScripts());
     }
 
-    #[DataProvider('provideLocales')]    public function testGetNames($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetNames($displayLocale)
     {
         $scripts = array_keys($this->dataProvider->getNames($displayLocale));
 
@@ -307,7 +312,11 @@ abstract class AbstractScriptDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLocaleAliases')]    public function testGetNamesSupportsAliases($alias, $ofLocale)
+    /**
+     * @dataProvider provideLocaleAliases
+     */
+    #[DataProvider('provideLocaleAliases')]
+    public function testGetNamesSupportsAliases($alias, $ofLocale)
     {
         // Can't use assertSame(), because some aliases contain scripts with
         // different collation (=order of output) than their aliased locale
@@ -318,7 +327,11 @@ abstract class AbstractScriptDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLocales')]    public function testGetName($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetName($displayLocale)
     {
         $names = $this->dataProvider->getNames($displayLocale);
 

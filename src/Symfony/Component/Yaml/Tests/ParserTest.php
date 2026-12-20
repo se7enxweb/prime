@@ -36,7 +36,11 @@ class ParserTest extends TestCase
         $this->parser = null;
     }
 
-    #[DataProvider('getDataFormSpecifications')]    public function testSpecifications($file, $expected, $yaml, $comment)
+    /**
+     * @dataProvider getDataFormSpecifications
+     */
+    #[DataProvider('getDataFormSpecifications')]
+    public function testSpecifications($file, $expected, $yaml, $comment)
     {
         $this->assertEquals($expected, var_export($this->parser->parse($yaml), true), (string) $comment);
     }
@@ -411,7 +415,11 @@ EOF;
         return $tests;
     }
 
-    #[DataProvider('getBlockChompingTests')]    public function testBlockChomping($expected, $yaml)
+    /**
+     * @dataProvider getBlockChompingTests
+     */
+    #[DataProvider('getBlockChompingTests')]
+    public function testBlockChomping($expected, $yaml)
     {
         $this->assertSame($expected, $this->parser->parse($yaml));
     }
@@ -452,12 +460,20 @@ EOF;
         $this->assertEquals(array('foo' => new B(), 'bar' => 1), $this->parser->parse($input, false, true), '->parse() is able to parse objects');
     }
 
-    #[DataProvider('invalidDumpedObjectProvider')]    public function testObjectSupportDisabledButNoExceptions($input)
+    /**
+     * @dataProvider invalidDumpedObjectProvider
+     */
+    #[DataProvider('invalidDumpedObjectProvider')]
+    public function testObjectSupportDisabledButNoExceptions($input)
     {
         $this->assertEquals(array('foo' => null, 'bar' => 1), $this->parser->parse($input), '->parse() does not parse objects');
     }
 
-    #[DataProvider('getObjectForMapTests')]    public function testObjectForMap($yaml, $expected)
+    /**
+     * @dataProvider getObjectForMapTests
+     */
+    #[DataProvider('getObjectForMapTests')]
+    public function testObjectForMap($yaml, $expected)
     {
         $this->assertEquals($expected, $this->parser->parse($yaml, false, false, true));
     }
@@ -525,7 +541,11 @@ YAML;
         return $tests;
     }
 
-    #[DataProvider('invalidDumpedObjectProvider')]    public function testObjectsSupportDisabledWithExceptions($yaml)
+    /**
+     * @dataProvider invalidDumpedObjectProvider
+     */
+    #[DataProvider('invalidDumpedObjectProvider')]
+    public function testObjectsSupportDisabledWithExceptions($yaml)
     {
         $this->expectException(\Symfony\Component\Yaml\Exception\ParseException::class);
 
@@ -549,7 +569,11 @@ EOF;
         );
     }
 
-    #[RequiresPhpExtension('iconv')]    public function testNonUtf8Exception()
+    /**
+     * @requires extension iconv
+     */
+    #[RequiresPhpExtension('iconv')]
+    public function testNonUtf8Exception()
     {
         $yamls = array(
             iconv('UTF-8', 'ISO-8859-1', "foo: 'äöüß'"),
@@ -937,10 +961,11 @@ EOF;
         $this->assertEquals($expected, $this->parser->parse($yaml));
     }
 
-    #[Group('legacy')]
     /**
      * throw ParseException in Symfony 3.0
+     * @group legacy
      */
+    #[Group('legacy')]
     public function testColonInMappingValueException()
     {
         $this->expectUserDeprecationMessage('Using a colon in the unquoted mapping value "bar: baz" in line 1 is deprecated since Symfony 2.8 and will throw a ParseException in 3.0.');
@@ -962,7 +987,11 @@ EOT;
         $this->assertSame(array('foo' => array('bar' => 'foobar')), $this->parser->parse($yaml));
     }
 
-    #[DataProvider('getCommentLikeStringInScalarBlockData')]    public function testCommentLikeStringsAreNotStrippedInBlockScalars($yaml, $expectedParserResult)
+    /**
+     * @dataProvider getCommentLikeStringInScalarBlockData
+     */
+    #[DataProvider('getCommentLikeStringInScalarBlockData')]
+    public function testCommentLikeStringsAreNotStrippedInBlockScalars($yaml, $expectedParserResult)
     {
         $this->assertSame($expectedParserResult, $this->parser->parse($yaml));
     }
@@ -1144,11 +1173,12 @@ EOT
         );
     }
 
-    #[DataProvider('parserThrowsExceptionWithCorrectLineNumberProvider')]
     /**
      * @param $lineNumber
      * @param $yaml
+     * @dataProvider parserThrowsExceptionWithCorrectLineNumberProvider
      */
+    #[DataProvider('parserThrowsExceptionWithCorrectLineNumberProvider')]
     public function testParserThrowsExceptionWithCorrectLineNumber($lineNumber, $yaml)
     {
 $this->expectException('\Symfony\Component\Yaml\Exception\ParseException');

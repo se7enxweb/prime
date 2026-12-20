@@ -19,7 +19,11 @@ use Symfony\Component\Asset\VersionStrategy\StaticVersionStrategy;
 
 class PathPackageTest extends TestCase
 {
-    #[DataProvider('getConfigs')]    public function testGetUrl($basePath, $format, $path, $expected)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testGetUrl($basePath, $format, $path, $expected)
     {
         $package = new PathPackage($basePath, new StaticVersionStrategy('v1', $format));
         $this->assertEquals($expected, $package->getUrl($path));
@@ -47,7 +51,11 @@ class PathPackageTest extends TestCase
         );
     }
 
-    #[DataProvider('getContextConfigs')]    public function testGetUrlWithContext($basePathRequest, $basePath, $format, $path, $expected)
+    /**
+     * @dataProvider getContextConfigs
+     */
+    #[DataProvider('getContextConfigs')]
+    public function testGetUrlWithContext($basePathRequest, $basePath, $format, $path, $expected)
     {
         $package = new PathPackage($basePath, new StaticVersionStrategy('v1', $format), $this->getContext($basePathRequest));
 

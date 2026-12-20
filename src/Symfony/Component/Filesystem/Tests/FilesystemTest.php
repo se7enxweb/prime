@@ -171,7 +171,11 @@ class FilesystemTest extends FilesystemTestCase
         $this->assertStringEqualsFile($targetFilePath, 'SOURCE FILE');
     }
 
-    #[Group('network')]    public function testCopyForOriginUrlsAndExistingLocalFileDefaultsToCopy()
+    /**
+     * @group network
+     */
+    #[Group('network')]
+    public function testCopyForOriginUrlsAndExistingLocalFileDefaultsToCopy()
     {
         if (!\in_array('https', stream_get_wrappers())) {
             $this->markTestSkipped('"https" stream wrapper is not enabled.');
@@ -789,7 +793,11 @@ class FilesystemTest extends FilesystemTestCase
         $this->assertEquals($file, readlink($link));
     }
 
-    #[Depends('testSymlink')]    public function testRemoveSymlink()
+    /**
+     * @depends testSymlink
+     */
+    #[Depends('testSymlink')]
+    public function testRemoveSymlink()
     {
         $this->markAsSkippedIfSymlinkIsMissing();
 
@@ -853,7 +861,11 @@ class FilesystemTest extends FilesystemTestCase
         $this->assertEquals($file, readlink($link2));
     }
 
-    #[DataProvider('providePathsForMakePathRelative')]    public function testMakePathRelative($endPath, $startPath, $expectedPath)
+    /**
+     * @dataProvider providePathsForMakePathRelative
+     */
+    #[DataProvider('providePathsForMakePathRelative')]
+    public function testMakePathRelative($endPath, $startPath, $expectedPath)
     {
         $path = $this->filesystem->makePathRelative($endPath, $startPath);
 
@@ -1087,7 +1099,11 @@ class FilesystemTest extends FilesystemTestCase
         $this->assertFileDoesNotExist($targetPath.'target');
     }
 
-    #[DataProvider('providePathsForIsAbsolutePath')]    public function testIsAbsolutePath($path, $expectedResult)
+    /**
+     * @dataProvider providePathsForIsAbsolutePath
+     */
+    #[DataProvider('providePathsForIsAbsolutePath')]
+    public function testIsAbsolutePath($path, $expectedResult)
     {
         $result = $this->filesystem->isAbsolutePath($path);
 
@@ -1248,7 +1264,11 @@ class FilesystemTest extends FilesystemTestCase
         $this->assertStringEqualsFile($filename, 'bar');
     }
 
-    #[Group('legacy')]    public function testDumpFileAndSetPermissions()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testDumpFileAndSetPermissions()
     {
         $filename = $this->workspace.\DIRECTORY_SEPARATOR.'foo'.\DIRECTORY_SEPARATOR.'baz.txt';
 

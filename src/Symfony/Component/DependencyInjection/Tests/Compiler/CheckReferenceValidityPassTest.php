@@ -22,7 +22,11 @@ use Symfony\Component\DependencyInjection\Scope;
 
 class CheckReferenceValidityPassTest extends TestCase
 {
-    #[Group('legacy')]    public function testProcessIgnoresScopeWideningIfNonStrictReference()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessIgnoresScopeWideningIfNonStrictReference()
     {
         $container = new ContainerBuilder();
         $container->register('a')->addArgument(new Reference('b', ContainerInterface::EXCEPTION_ON_INVALID_REFERENCE, false));
@@ -33,7 +37,11 @@ class CheckReferenceValidityPassTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    #[Group('legacy')]    public function testProcessDetectsScopeWidening()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessDetectsScopeWidening()
     {
         $this->expectException(\RuntimeException::class);
 
@@ -46,7 +54,11 @@ class CheckReferenceValidityPassTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    #[Group('legacy')]    public function testProcessIgnoresCrossScopeHierarchyReferenceIfNotStrict()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessIgnoresCrossScopeHierarchyReferenceIfNotStrict()
     {
         $container = new ContainerBuilder();
         $container->addScope(new Scope('a'));
@@ -60,7 +72,11 @@ class CheckReferenceValidityPassTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    #[Group('legacy')]    public function testProcessDetectsCrossScopeHierarchyReference()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessDetectsCrossScopeHierarchyReference()
     {
         $this->expectException(\RuntimeException::class);
 

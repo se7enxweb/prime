@@ -20,7 +20,11 @@ use Symfony\Component\Security\Http\HttpUtils;
 
 class DefaultAuthenticationSuccessHandlerTest extends TestCase
 {
-    #[DataProvider('getRequestRedirections')]    public function testRequestRedirections(Request $request, $options, $redirectedUrl)
+    /**
+     * @dataProvider getRequestRedirections
+     */
+    #[DataProvider('getRequestRedirections')]
+    public function testRequestRedirections(Request $request, $options, $redirectedUrl)
     {
         $urlGenerator = $this->getMockBuilder('Symfony\Component\Routing\Generator\UrlGeneratorInterface')->getMock();
         $urlGenerator->expects($this->any())->method('generate')->willReturn('http://localhost/login');

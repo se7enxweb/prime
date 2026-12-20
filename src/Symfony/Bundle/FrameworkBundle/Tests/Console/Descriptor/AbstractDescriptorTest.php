@@ -37,6 +37,9 @@ abstract class AbstractDescriptorTest extends TestCase
     {
         return self::getDescriptionTestData(ObjectsProvider::getRouteCollections());
     }
+    /**
+     * @dataProvider getDescribeRouteTestData
+     */
     #[DataProvider('getDescribeRouteTestData')]
     public function testDescribeRoute(Route $route, $expectedDescription)
     {
@@ -47,6 +50,9 @@ abstract class AbstractDescriptorTest extends TestCase
     {
         return self::getDescriptionTestData(ObjectsProvider::getRoutes());
     }
+    /**
+     * @dataProvider getDescribeContainerParametersTestData
+     */
     #[DataProvider('getDescribeContainerParametersTestData')]
     public function testDescribeContainerParameters(ParameterBag $parameters, $expectedDescription)
     {
@@ -57,6 +63,9 @@ abstract class AbstractDescriptorTest extends TestCase
     {
         return self::getDescriptionTestData(ObjectsProvider::getContainerParameters());
     }
+    /**
+     * @dataProvider getDescribeContainerBuilderTestData
+     */
     #[DataProvider('getDescribeContainerBuilderTestData')]
     public function testDescribeContainerBuilder(ContainerBuilder $builder, $expectedDescription, array $options)
     {
@@ -67,21 +76,27 @@ abstract class AbstractDescriptorTest extends TestCase
     {
         return self::getContainerBuilderDescriptionTestData(ObjectsProvider::getContainerBuilders());
     }
+    /**
+     * @dataProvider provideLegacySynchronizedServiceDefinitionTestData
+     * @group legacy
+     */
     #[DataProvider('provideLegacySynchronizedServiceDefinitionTestData')]
     #[Group('legacy')]
-    /**
-     */
     public function testLegacyDescribeSynchronizedServiceDefinition(Definition $definition, $expectedDescription)
     {
         $this->assertDescription($expectedDescription, $definition);
     }
-    #[Group('legacy')]
     /**
+     * @group legacy
      */
+    #[Group('legacy')]
     public static function provideLegacySynchronizedServiceDefinitionTestData()
     {
         return self::getDescriptionTestData(ObjectsProvider::getLegacyContainerDefinitions());
     }
+    /**
+     * @dataProvider getDescribeContainerDefinitionTestData
+     */
     #[DataProvider('getDescribeContainerDefinitionTestData')]
     public function testDescribeContainerDefinition(Definition $definition, $expectedDescription)
     {
@@ -92,6 +107,9 @@ abstract class AbstractDescriptorTest extends TestCase
     {
         return self::getDescriptionTestData(ObjectsProvider::getContainerDefinitions());
     }
+    /**
+     * @dataProvider getDescribeContainerAliasTestData
+     */
     #[DataProvider('getDescribeContainerAliasTestData')]
     public function testDescribeContainerAlias(Alias $alias, $expectedDescription)
     {
@@ -102,6 +120,9 @@ abstract class AbstractDescriptorTest extends TestCase
     {
         return self::getDescriptionTestData(ObjectsProvider::getContainerAliases());
     }
+    /**
+     * @dataProvider getDescribeContainerParameterTestData
+     */
     #[DataProvider('getDescribeContainerParameterTestData')]
     public function testDescribeContainerParameter($parameter, $expectedDescription, array $options)
     {
@@ -117,6 +138,9 @@ abstract class AbstractDescriptorTest extends TestCase
 
         return $data;
     }
+    /**
+     * @dataProvider getDescribeEventDispatcherTestData
+     */
     #[DataProvider('getDescribeEventDispatcherTestData')]
     public function testDescribeEventDispatcher(EventDispatcher $eventDispatcher, $expectedDescription, array $options)
     {
@@ -127,6 +151,9 @@ abstract class AbstractDescriptorTest extends TestCase
     {
         return self::getEventDispatcherDescriptionTestData(ObjectsProvider::getEventDispatchers());
     }
+    /**
+     * @dataProvider getDescribeCallableTestData
+     */
     #[DataProvider('getDescribeCallableTestData')]
     public function testDescribeCallable($callable, $expectedDescription)
     {

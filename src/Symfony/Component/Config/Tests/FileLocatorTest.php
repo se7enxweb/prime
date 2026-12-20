@@ -18,7 +18,11 @@ use Symfony\Component\Config\FileLocator;
 
 class FileLocatorTest extends TestCase
 {
-    #[DataProvider('getIsAbsolutePathTests')]    public function testIsAbsolutePath($path)
+    /**
+     * @dataProvider getIsAbsolutePathTests
+     */
+    #[DataProvider('getIsAbsolutePathTests')]
+    public function testIsAbsolutePath($path)
     {
         $loader = new FileLocator(array());
         $r = new \ReflectionObject($loader);

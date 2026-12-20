@@ -15,7 +15,11 @@ namespace Symfony\Bundle\SecurityBundle\Tests\Functional;
 use PHPUnit\Framework\Attributes\DataProvider;
 class CsrfFormLoginTest extends WebTestCase
 {
-    #[DataProvider('getConfigs')]    public function testFormLoginAndLogoutWithCsrfTokens($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFormLoginAndLogoutWithCsrfTokens($config)
     {
         $client = $this->createClient(array('test_case' => 'CsrfFormLogin', 'root_config' => $config));
 
@@ -42,7 +46,11 @@ class CsrfFormLoginTest extends WebTestCase
         $this->assertRedirect($client->getResponse(), '/');
     }
 
-    #[DataProvider('getConfigs')]    public function testFormLoginWithInvalidCsrfToken($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFormLoginWithInvalidCsrfToken($config)
     {
         $client = $this->createClient(array('test_case' => 'CsrfFormLogin', 'root_config' => $config));
 
@@ -56,7 +64,11 @@ class CsrfFormLoginTest extends WebTestCase
         $this->assertStringContainsString('Invalid CSRF token.', $text);
     }
 
-    #[DataProvider('getConfigs')]    public function testFormLoginWithCustomTargetPath($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFormLoginWithCustomTargetPath($config)
     {
         $client = $this->createClient(array('test_case' => 'CsrfFormLogin', 'root_config' => $config));
 
@@ -73,7 +85,11 @@ class CsrfFormLoginTest extends WebTestCase
         $this->assertStringContainsString('You\'re browsing to path "/foo".', $text);
     }
 
-    #[DataProvider('getConfigs')]    public function testFormLoginRedirectsToProtectedResourceAfterLogin($config)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testFormLoginRedirectsToProtectedResourceAfterLogin($config)
     {
         $client = $this->createClient(array('test_case' => 'CsrfFormLogin', 'root_config' => $config));
 

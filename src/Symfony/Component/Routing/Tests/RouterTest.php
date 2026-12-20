@@ -98,7 +98,11 @@ class RouterTest extends TestCase
         $this->assertSame($routeCollection, $this->router->getRouteCollection());
     }
 
-    #[DataProvider('provideMatcherOptionsPreventingCaching')]    public function testMatcherIsCreatedIfCacheIsNotConfigured($option)
+    /**
+     * @dataProvider provideMatcherOptionsPreventingCaching
+     */
+    #[DataProvider('provideMatcherOptionsPreventingCaching')]
+    public function testMatcherIsCreatedIfCacheIsNotConfigured($option)
     {
         $this->router->setOption($option, null);
 
@@ -117,7 +121,11 @@ class RouterTest extends TestCase
         );
     }
 
-    #[DataProvider('provideGeneratorOptionsPreventingCaching')]    public function testGeneratorIsCreatedIfCacheIsNotConfigured($option)
+    /**
+     * @dataProvider provideGeneratorOptionsPreventingCaching
+     */
+    #[DataProvider('provideGeneratorOptionsPreventingCaching')]
+    public function testGeneratorIsCreatedIfCacheIsNotConfigured($option)
     {
         $this->router->setOption($option, null);
 

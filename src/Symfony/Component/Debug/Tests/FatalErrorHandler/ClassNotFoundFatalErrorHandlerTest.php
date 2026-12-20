@@ -43,7 +43,11 @@ class ClassNotFoundFatalErrorHandlerTest extends TestCase
         }
     }
 
-    #[DataProvider('provideClassNotFoundData')]    public function testHandleClassNotFound($error, $translatedMessage, $autoloader = null)
+    /**
+     * @dataProvider provideClassNotFoundData
+     */
+    #[DataProvider('provideClassNotFoundData')]
+    public function testHandleClassNotFound($error, $translatedMessage, $autoloader = null)
     {
         if ($autoloader) {
             // Unregister all autoloaders to ensure the custom provided
@@ -69,7 +73,11 @@ class ClassNotFoundFatalErrorHandlerTest extends TestCase
         $this->assertSame($error['line'], $exception->getLine());
     }
 
-    #[Group('legacy')]    public function testLegacyHandleClassNotFound()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyHandleClassNotFound()
     {
         $prefixes = array('Symfony\Component\Debug\Exception\\' => realpath(__DIR__.'/../../Exception'));
         $symfonyUniversalClassLoader = new SymfonyUniversalClassLoader();

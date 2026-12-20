@@ -27,13 +27,21 @@ class CamelCaseToSnakeCaseNameConverterTest extends TestCase
         $this->assertInstanceOf('Symfony\Component\Serializer\NameConverter\NameConverterInterface', $attributeMetadata);
     }
 
-    #[DataProvider('attributeProvider')]    public function testNormalize($underscored, $camelCased, $useLowerCamelCase)
+    /**
+     * @dataProvider attributeProvider
+     */
+    #[DataProvider('attributeProvider')]
+    public function testNormalize($underscored, $camelCased, $useLowerCamelCase)
     {
         $nameConverter = new CamelCaseToSnakeCaseNameConverter(null, $useLowerCamelCase);
         $this->assertEquals($nameConverter->normalize($camelCased), $underscored);
     }
 
-    #[DataProvider('attributeProvider')]    public function testDenormalize($underscored, $camelCased, $useLowerCamelCase)
+    /**
+     * @dataProvider attributeProvider
+     */
+    #[DataProvider('attributeProvider')]
+    public function testDenormalize($underscored, $camelCased, $useLowerCamelCase)
     {
         $nameConverter = new CamelCaseToSnakeCaseNameConverter(null, $useLowerCamelCase);
         $this->assertEquals($nameConverter->denormalize($underscored), $camelCased);

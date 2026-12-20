@@ -19,8 +19,6 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Session\Attribute\AttributeBag;
 use Symfony\Component\HttpFoundation\Session\Storage\PhpBridgeSessionStorage;
 
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
 /**
  * Test class for PhpSessionStorage.
  *
@@ -28,7 +26,11 @@ use Symfony\Component\HttpFoundation\Session\Storage\PhpBridgeSessionStorage;
  *
  * These tests require separate processes.
  *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState(false)]
 class PhpBridgeSessionStorageTest extends TestCase
 {
     private $savePath;
@@ -90,9 +92,10 @@ class PhpBridgeSessionStorageTest extends TestCase
         $this->assertArrayHasKey($key, $_SESSION);
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testPhpSession54()
     {
         $storage = $this->getStorage();

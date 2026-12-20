@@ -94,42 +94,66 @@ class NumberFormatterTest extends AbstractNumberFormatterTest
         parent::testFormatWithCurrencyStyle();
     }
 
-    #[DataProvider('formatTypeInt32Provider')]    public function testFormatTypeInt32($formatter, $value, $expected, $message = '')
+    /**
+     * @dataProvider formatTypeInt32Provider
+     */
+    #[DataProvider('formatTypeInt32Provider')]
+    public function testFormatTypeInt32($formatter, $value, $expected, $message = '')
     {
         $this->expectException(\Symfony\Component\Intl\Exception\MethodArgumentValueNotImplementedException::class);
 
         parent::testFormatTypeInt32($formatter, $value, $expected, $message);
     }
 
-    #[DataProvider('formatTypeInt32WithCurrencyStyleProvider')]    public function testFormatTypeInt32WithCurrencyStyle($formatter, $value, $expected, $message = '')
+    /**
+     * @dataProvider formatTypeInt32WithCurrencyStyleProvider
+     */
+    #[DataProvider('formatTypeInt32WithCurrencyStyleProvider')]
+    public function testFormatTypeInt32WithCurrencyStyle($formatter, $value, $expected, $message = '')
     {
         $this->expectException(\Symfony\Component\Intl\Exception\NotImplementedException::class);
 
         parent::testFormatTypeInt32WithCurrencyStyle($formatter, $value, $expected, $message);
     }
 
-    #[DataProvider('formatTypeInt64Provider')]    public function testFormatTypeInt64($formatter, $value, $expected)
+    /**
+     * @dataProvider formatTypeInt64Provider
+     */
+    #[DataProvider('formatTypeInt64Provider')]
+    public function testFormatTypeInt64($formatter, $value, $expected)
     {
         $this->expectException(\Symfony\Component\Intl\Exception\MethodArgumentValueNotImplementedException::class);
 
         parent::testFormatTypeInt64($formatter, $value, $expected);
     }
 
-    #[DataProvider('formatTypeInt64WithCurrencyStyleProvider')]    public function testFormatTypeInt64WithCurrencyStyle($formatter, $value, $expected)
+    /**
+     * @dataProvider formatTypeInt64WithCurrencyStyleProvider
+     */
+    #[DataProvider('formatTypeInt64WithCurrencyStyleProvider')]
+    public function testFormatTypeInt64WithCurrencyStyle($formatter, $value, $expected)
     {
         $this->expectException(\Symfony\Component\Intl\Exception\NotImplementedException::class);
 
         parent::testFormatTypeInt64WithCurrencyStyle($formatter, $value, $expected);
     }
 
-    #[DataProvider('formatTypeDoubleProvider')]    public function testFormatTypeDouble($formatter, $value, $expected)
+    /**
+     * @dataProvider formatTypeDoubleProvider
+     */
+    #[DataProvider('formatTypeDoubleProvider')]
+    public function testFormatTypeDouble($formatter, $value, $expected)
     {
         $this->expectException(\Symfony\Component\Intl\Exception\MethodArgumentValueNotImplementedException::class);
 
         parent::testFormatTypeDouble($formatter, $value, $expected);
     }
 
-    #[DataProvider('formatTypeDoubleWithCurrencyStyleProvider')]    public function testFormatTypeDoubleWithCurrencyStyle($formatter, $value, $expected)
+    /**
+     * @dataProvider formatTypeDoubleWithCurrencyStyleProvider
+     */
+    #[DataProvider('formatTypeDoubleWithCurrencyStyleProvider')]
+    public function testFormatTypeDoubleWithCurrencyStyle($formatter, $value, $expected)
     {
         $this->expectException(\Symfony\Component\Intl\Exception\NotImplementedException::class);
 

@@ -18,7 +18,11 @@ use Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator;
 
 class ExcludeDirectoryFilterIteratorTest extends RealIteratorTestCase
 {
-    #[DataProvider('getAcceptData')]    public function testAccept($directories, $expected)
+    /**
+     * @dataProvider getAcceptData
+     */
+    #[DataProvider('getAcceptData')]
+    public function testAccept($directories, $expected)
     {
         $inner = new \RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->toAbsolute(), \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::SELF_FIRST);
 

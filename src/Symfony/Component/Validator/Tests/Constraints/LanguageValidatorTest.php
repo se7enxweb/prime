@@ -53,7 +53,11 @@ class LanguageValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Language());
     }
 
-    #[DataProvider('getValidLanguages')]    public function testValidLanguages($language)
+    /**
+     * @dataProvider getValidLanguages
+     */
+    #[DataProvider('getValidLanguages')]
+    public function testValidLanguages($language)
     {
         $this->validator->validate($language, new Language());
 
@@ -69,7 +73,11 @@ class LanguageValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidLanguages')]    public function testInvalidLanguages($language)
+    /**
+     * @dataProvider getInvalidLanguages
+     */
+    #[DataProvider('getInvalidLanguages')]
+    public function testInvalidLanguages($language)
     {
         $constraint = new Language(array(
             'message' => 'myMessage',

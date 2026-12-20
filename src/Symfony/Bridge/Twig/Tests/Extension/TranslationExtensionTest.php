@@ -29,7 +29,11 @@ class TranslationExtensionTest extends TestCase
 
         $this->assertEquals('Percent: 12% (approx.)', $output);
     }
-    #[DataProvider('getTransTests')]    public function testTrans($template, $expected, array $variables = array())
+    /**
+     * @dataProvider getTransTests
+     */
+    #[DataProvider('getTransTests')]
+    public function testTrans($template, $expected, array $variables = array())
     {
         if ($expected != $this->getTemplate($template)->render($variables)) {
             echo $template."\n";

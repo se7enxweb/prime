@@ -137,7 +137,11 @@ $this->assertInstanceOf('Symfony\Component\DependencyInjection\ContainerInterfac
 
         $this->assertEquals($invokableController, $controller);
     }
-    #[DataProvider('getUndefinedControllers')]    public function testGetControllerOnNonUndefinedFunction($controller, $exceptionName = null, $exceptionMessage = null)
+    /**
+     * @dataProvider getUndefinedControllers
+     */
+    #[DataProvider('getUndefinedControllers')]
+    public function testGetControllerOnNonUndefinedFunction($controller, $exceptionName = null, $exceptionMessage = null)
     {
         if (method_exists($this, 'expectException')) {
             $this->expectException($exceptionName);

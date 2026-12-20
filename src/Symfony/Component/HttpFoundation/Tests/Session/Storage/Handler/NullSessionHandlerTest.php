@@ -19,14 +19,16 @@ use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\Handler\NullSessionHandler;
 use Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorage;
 
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
 /**
  * Test class for NullSessionHandler.
  *
  * @author Drak <drak@zikula.org>
  *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState(false)]
 class NullSessionHandlerTest extends TestCase
 {
     public function testSaveHandlers()

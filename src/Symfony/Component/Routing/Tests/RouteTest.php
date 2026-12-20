@@ -125,7 +125,11 @@ class RouteTest extends TestCase
         $this->assertTrue($route->hasRequirement('foo'), '->hasRequirement() return true if requirement is set');
     }
 
-    #[DataProvider('getInvalidRequirements')]    public function testSetInvalidRequirement($req)
+    /**
+     * @dataProvider getInvalidRequirements
+     */
+    #[DataProvider('getInvalidRequirements')]
+    public function testSetInvalidRequirement($req)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -166,7 +170,11 @@ class RouteTest extends TestCase
         $this->assertTrue($route->hasScheme('httpS'));
     }
 
-    #[Group('legacy')]    public function testLegacySchemeRequirement()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySchemeRequirement()
     {
         $route = new Route('/');
         $route->setRequirement('_scheme', 'http|https');
@@ -191,7 +199,11 @@ class RouteTest extends TestCase
         $this->assertEquals(array('GET', 'POST'), $route->getMethods(), '->onlyMethods() accepts an array of methods and uppercases them');
     }
 
-    #[Group('legacy')]    public function testLegacyMethodRequirement()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyMethodRequirement()
     {
         $route = new Route('/');
         $route->setRequirement('_method', 'GET|POST');
@@ -220,7 +232,11 @@ class RouteTest extends TestCase
         $this->assertNotSame($compiled, $route->compile(), '->compile() recompiles if the route was modified');
     }
 
-    #[Group('legacy')]    public function testLegacyPattern()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyPattern()
     {
         $route = new Route('/{foo}');
         $this->assertEquals('/{foo}', $route->getPattern());

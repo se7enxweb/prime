@@ -182,7 +182,11 @@ class FormTypeCsrfExtensionTest extends TypeTestCase
         );
     }
 
-    #[DataProvider('provideBoolean')]    public function testValidateTokenOnSubmitIfRootAndCompound($valid)
+    /**
+     * @dataProvider provideBoolean
+     */
+    #[DataProvider('provideBoolean')]
+    public function testValidateTokenOnSubmitIfRootAndCompound($valid)
     {
         $this->tokenManager->expects($this->once())
             ->method('isTokenValid')
@@ -211,7 +215,11 @@ class FormTypeCsrfExtensionTest extends TypeTestCase
         $this->assertSame($valid, $form->isValid());
     }
 
-    #[DataProvider('provideBoolean')]    public function testValidateTokenOnSubmitIfRootAndCompoundUsesFormNameAsIntentionByDefault($valid)
+    /**
+     * @dataProvider provideBoolean
+     */
+    #[DataProvider('provideBoolean')]
+    public function testValidateTokenOnSubmitIfRootAndCompoundUsesFormNameAsIntentionByDefault($valid)
     {
         $this->tokenManager->expects($this->once())
             ->method('isTokenValid')
@@ -239,7 +247,11 @@ class FormTypeCsrfExtensionTest extends TypeTestCase
         $this->assertSame($valid, $form->isValid());
     }
 
-    #[DataProvider('provideBoolean')]    public function testValidateTokenOnSubmitIfRootAndCompoundUsesTypeClassAsIntentionIfEmptyFormName($valid)
+    /**
+     * @dataProvider provideBoolean
+     */
+    #[DataProvider('provideBoolean')]
+    public function testValidateTokenOnSubmitIfRootAndCompoundUsesTypeClassAsIntentionIfEmptyFormName($valid)
     {
         $this->tokenManager->expects($this->once())
             ->method('isTokenValid')

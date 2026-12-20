@@ -97,9 +97,10 @@ EOTXT
         );
     }
 
-    #[RequiresPhp('7.0')]
     /**
+     * @requires PHP 7.0
      */
+    #[RequiresPhp('7.0')]
     public function testReflectionParameterScalar()
     {
         $f = eval('return function (int $a) {};');
@@ -117,9 +118,10 @@ EOTXT
         );
     }
 
-    #[RequiresPhp('7.0')]
     /**
+     * @requires PHP 7.0
      */
+    #[RequiresPhp('7.0')]
     public function testReturnType()
     {
         $f = eval('return function ():int {};');
@@ -139,9 +141,10 @@ EOTXT
         );
     }
 
-    #[RequiresPhp('7.0')]
     /**
+     * @requires PHP 7.0
      */
+    #[RequiresPhp('7.0')]
     public function testGenerator()
     {
         if (\extension_loaded('xdebug')) {

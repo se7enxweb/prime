@@ -19,7 +19,11 @@ use Symfony\Component\Config\Definition\Processor;
 
 class ConfigurationTest extends TestCase
 {
-    #[DataProvider('getDebugModes')]    public function testConfigTree($options, $results)
+    /**
+     * @dataProvider getDebugModes
+     */
+    #[DataProvider('getDebugModes')]
+    public function testConfigTree($options, $results)
     {
         $processor = new Processor();
         $configuration = new Configuration();

@@ -57,17 +57,23 @@ class DateTimeToHtml5LocalDateTimeTransformerTest extends TestCase
         );
     }
 
-    #[DataProvider('transformProvider')]    public function testTransform($fromTz, $toTz, $from, $to)
+    /**
+     * @dataProvider transformProvider
+     */
+    #[DataProvider('transformProvider')]
+    public function testTransform($fromTz, $toTz, $from, $to)
     {
         $transformer = new DateTimeToHtml5LocalDateTimeTransformer($fromTz, $toTz);
 
         $this->assertSame($to, $transformer->transform(null !== $from ? new \DateTime($from) : null));
     }
 
+    /**
+     * @dataProvider transformProvider
+     * @requires PHP 5.5
+     */
     #[DataProvider('transformProvider')]
     #[RequiresPhp('5.5')]
-    /**
-     */
     public function testTransformDateTimeImmutable($fromTz, $toTz, $from, $to)
     {
         $transformer = new DateTimeToHtml5LocalDateTimeTransformer($fromTz, $toTz);
@@ -85,7 +91,11 @@ class DateTimeToHtml5LocalDateTimeTransformerTest extends TestCase
         $transformer->transform('2010-01-01');
     }
 
-    #[DataProvider('reverseTransformProvider')]    public function testReverseTransform($toTz, $fromTz, $to, $from)
+    /**
+     * @dataProvider reverseTransformProvider
+     */
+    #[DataProvider('reverseTransformProvider')]
+    public function testReverseTransform($toTz, $fromTz, $to, $from)
     {
         $transformer = new DateTimeToHtml5LocalDateTimeTransformer($toTz, $fromTz);
 

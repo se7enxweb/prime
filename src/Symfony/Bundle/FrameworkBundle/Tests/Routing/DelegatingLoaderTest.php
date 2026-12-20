@@ -21,12 +21,20 @@ class DelegatingLoaderTest extends TestCase
             ->disableOriginalConstructor()
             ->getMock();
     }
-    #[Group('legacy')]    public function testLegacyConstructorApi()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyConstructorApi()
     {
         new DelegatingLoader($this->controllerNameParser, new NullLogger(), new LoaderResolver());
         $this->assertTrue(true, '__construct() accepts a LoggerInterface instance as its second argument');
     }
-    #[Group('legacy')]    public function testLegacyConstructorApiAcceptsNullAsSecondArgument()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyConstructorApiAcceptsNullAsSecondArgument()
     {
         new DelegatingLoader($this->controllerNameParser, null, new LoaderResolver());
         $this->assertTrue(true, '__construct() accepts null as its second argument');

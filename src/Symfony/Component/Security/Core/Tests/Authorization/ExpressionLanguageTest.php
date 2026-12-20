@@ -23,7 +23,11 @@ use Symfony\Component\Security\Core\User\User;
 
 class ExpressionLanguageTest extends TestCase
 {
-    #[DataProvider('provider')]    public function testIsAuthenticated($token, $expression, $result, array $roles = array())
+    /**
+     * @dataProvider provider
+     */
+    #[DataProvider('provider')]
+    public function testIsAuthenticated($token, $expression, $result, array $roles = array())
     {
         $anonymousTokenClass = 'Symfony\\Component\\Security\\Core\\Authentication\\Token\\AnonymousToken';
         $rememberMeTokenClass = 'Symfony\\Component\\Security\\Core\\Authentication\\Token\\RememberMeToken';

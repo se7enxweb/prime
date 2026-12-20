@@ -27,7 +27,11 @@ class SortableIteratorTest extends RealIteratorTestCase
         }
     }
 
-    #[DataProvider('getAcceptData')]    public function testAccept($mode, $expected)
+    /**
+     * @dataProvider getAcceptData
+     */
+    #[DataProvider('getAcceptData')]
+    public function testAccept($mode, $expected)
     {
         if (!\is_callable($mode)) {
             switch ($mode) {

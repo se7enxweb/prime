@@ -18,7 +18,11 @@ use Symfony\Bridge\Doctrine\Logger\DbalLogger;
 
 class DbalLoggerTest extends TestCase
 {
-    #[DataProvider('getLogFixtures')]    public function testLog($sql, $params, $logParams)
+    /**
+     * @dataProvider getLogFixtures
+     */
+    #[DataProvider('getLogFixtures')]
+    public function testLog($sql, $params, $logParams)
     {
         $logger = $this->getMockBuilder('Psr\\Log\\LoggerInterface')->getMock();
 

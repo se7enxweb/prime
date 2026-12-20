@@ -25,7 +25,11 @@ class AcceptHeaderTest extends TestCase
         $this->assertSame('text/html', $header->first()->getValue());
     }
 
-    #[DataProvider('provideFromStringData')]    public function testFromString($string, array $items)
+    /**
+     * @dataProvider provideFromStringData
+     */
+    #[DataProvider('provideFromStringData')]
+    public function testFromString($string, array $items)
     {
         $header = AcceptHeader::fromString($string);
         $parsed = array_values($header->all());
@@ -47,7 +51,11 @@ class AcceptHeaderTest extends TestCase
         );
     }
 
-    #[DataProvider('provideToStringData')]    public function testToString(array $items, $string)
+    /**
+     * @dataProvider provideToStringData
+     */
+    #[DataProvider('provideToStringData')]
+    public function testToString(array $items, $string)
     {
         $header = new AcceptHeader($items);
         $this->assertEquals($string, (string) $header);
@@ -63,7 +71,11 @@ class AcceptHeaderTest extends TestCase
         );
     }
 
-    #[DataProvider('provideFilterData')]    public function testFilter($string, $filter, array $values)
+    /**
+     * @dataProvider provideFilterData
+     */
+    #[DataProvider('provideFilterData')]
+    public function testFilter($string, $filter, array $values)
     {
         $header = AcceptHeader::fromString($string)->filter($filter);
         $this->assertEquals($values, array_keys($header->all()));
@@ -76,7 +88,11 @@ class AcceptHeaderTest extends TestCase
         );
     }
 
-    #[DataProvider('provideSortingData')]    public function testSorting($string, array $values)
+    /**
+     * @dataProvider provideSortingData
+     */
+    #[DataProvider('provideSortingData')]
+    public function testSorting($string, array $values)
     {
         $header = AcceptHeader::fromString($string);
         $this->assertEquals($values, array_keys($header->all()));

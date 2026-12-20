@@ -86,7 +86,11 @@ class ResolveReferencesToAliasesPassTest extends TestCase
         $this->assertSame('Factory', (string) $resolvedBarFactory[0]);
     }
 
-    #[Group('legacy')]    public function testResolveFactoryService()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testResolveFactoryService()
     {
         $container = new ContainerBuilder();
         $container->register('factory', 'Factory');

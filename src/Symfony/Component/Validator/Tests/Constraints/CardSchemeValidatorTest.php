@@ -43,14 +43,22 @@ class CardSchemeValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getValidNumbers')]    public function testValidNumbers($scheme, $number)
+    /**
+     * @dataProvider getValidNumbers
+     */
+    #[DataProvider('getValidNumbers')]
+    public function testValidNumbers($scheme, $number)
     {
         $this->validator->validate($number, new CardScheme(array('schemes' => $scheme)));
 
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getInvalidNumbers')]    public function testInvalidNumbers($scheme, $number, $code)
+    /**
+     * @dataProvider getInvalidNumbers
+     */
+    #[DataProvider('getInvalidNumbers')]
+    public function testInvalidNumbers($scheme, $number, $code)
     {
         $constraint = new CardScheme(array(
             'schemes' => $scheme,

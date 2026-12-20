@@ -45,10 +45,12 @@ class MongoDbProfilerStorageTestDataCollector extends DataCollector
     }
 }
 
+/**
+ * @group legacy
+ * @requires extension mongo
+ */
 #[Group('legacy')]
 #[RequiresPhpExtension('mongo')]
-/**
- */
 class MongoDbProfilerStorageTest extends AbstractProfilerStorageTest
 {
     private $storage;
@@ -95,7 +97,11 @@ class MongoDbProfilerStorageTest extends AbstractProfilerStorageTest
         $this->storage->purge();
     }
 
-    #[DataProvider('getDsns')]    public function testDsnParser($dsn, $expected)
+    /**
+     * @dataProvider getDsns
+     */
+    #[DataProvider('getDsns')]
+    public function testDsnParser($dsn, $expected)
     {
         $m = new \ReflectionMethod($this->storage, 'parseDsn');
 

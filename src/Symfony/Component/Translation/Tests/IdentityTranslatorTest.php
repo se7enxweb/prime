@@ -19,14 +19,22 @@ use Symfony\Component\Translation\IdentityTranslator;
 
 class IdentityTranslatorTest extends TestCase
 {
-    #[DataProvider('getTransTests')]    public function testTrans($expected, $id, $parameters)
+    /**
+     * @dataProvider getTransTests
+     */
+    #[DataProvider('getTransTests')]
+    public function testTrans($expected, $id, $parameters)
     {
         $translator = new IdentityTranslator();
 
         $this->assertEquals($expected, $translator->trans($id, $parameters));
     }
 
-    #[DataProvider('getTransChoiceTests')]    public function testTransChoiceWithExplicitLocale($expected, $id, $number, $parameters)
+    /**
+     * @dataProvider getTransChoiceTests
+     */
+    #[DataProvider('getTransChoiceTests')]
+    public function testTransChoiceWithExplicitLocale($expected, $id, $number, $parameters)
     {
         $translator = new IdentityTranslator();
         $translator->setLocale('en');
@@ -34,7 +42,11 @@ class IdentityTranslatorTest extends TestCase
         $this->assertEquals($expected, $translator->transChoice($id, $number, $parameters));
     }
 
-    #[DataProvider('getTransChoiceTests')]    public function testTransChoiceWithDefaultLocale($expected, $id, $number, $parameters)
+    /**
+     * @dataProvider getTransChoiceTests
+     */
+    #[DataProvider('getTransChoiceTests')]
+    public function testTransChoiceWithDefaultLocale($expected, $id, $number, $parameters)
     {
         \Locale::setDefault('en');
 

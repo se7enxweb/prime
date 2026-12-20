@@ -39,7 +39,11 @@ class YamlFileLoaderTest extends TestCase
         $this->assertSame(array(), $r->getValue($loader));
     }
 
-    #[DataProvider('provideInvalidYamlFiles')]    public function testInvalidYamlFiles($path)
+    /**
+     * @dataProvider provideInvalidYamlFiles
+     */
+    #[DataProvider('provideInvalidYamlFiles')]
+    public function testInvalidYamlFiles($path)
     {
         $this->expectException(\InvalidArgumentException::class);
 

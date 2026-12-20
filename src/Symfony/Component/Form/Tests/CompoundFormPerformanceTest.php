@@ -20,11 +20,12 @@ use Symfony\Component\Form\Test\FormPerformanceTestCase;
  */
 class CompoundFormPerformanceTest extends FormPerformanceTestCase
 {
-    #[Group('benchmark')]
     /**
      * Create a compound form multiple times, as happens in a collection form.
      *
+     * @group benchmark
      */
+    #[Group('benchmark')]
     public function testArrayBasedForm()
     {
         $this->setMaxRunningTime(1);

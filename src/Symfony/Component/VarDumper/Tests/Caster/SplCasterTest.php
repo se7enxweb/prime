@@ -116,7 +116,11 @@ EOTXT;
         $this->assertDumpMatchesFormat($dump, $var);
     }
 
-    #[DataProvider('provideCastSplDoublyLinkedList')]    public function testCastSplDoublyLinkedList($modeValue, $modeDump)
+    /**
+     * @dataProvider provideCastSplDoublyLinkedList
+     */
+    #[DataProvider('provideCastSplDoublyLinkedList')]
+    public function testCastSplDoublyLinkedList($modeValue, $modeDump)
     {
         $var = new \SplDoublyLinkedList();
         $var->setIteratorMode($modeValue);

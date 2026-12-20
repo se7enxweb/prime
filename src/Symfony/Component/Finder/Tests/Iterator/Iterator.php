@@ -44,12 +44,13 @@ class Iterator implements \Iterator
     }
 
     #[\ReturnTypeWillChange]
-    public function current(): mixed
+    public function current()
     {
         return current($this->values);
     }
 
-    public function key(): mixed
+    #[\ReturnTypeWillChange]
+    public function key()
     {
         return key($this->values);
     }

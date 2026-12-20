@@ -37,9 +37,10 @@ class AnnotationFileLoaderTest extends AbstractAnnotationLoaderTest
         $this->loader->load(__DIR__.'/../Fixtures/AnnotatedClasses/FooClass.php');
     }
 
-    #[RequiresPhp('5.4')]
     /**
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testLoadTraitWithClassConstant()
     {
         $this->reader->expects($this->never())->method('getClassAnnotation');
@@ -47,9 +48,10 @@ class AnnotationFileLoaderTest extends AbstractAnnotationLoaderTest
         $this->loader->load(__DIR__.'/../Fixtures/AnnotatedClasses/FooTrait.php');
     }
 
-    #[RequiresPhp('5.6')]
     /**
+     * @requires PHP 5.6
      */
+    #[RequiresPhp('5.6')]
     public function testLoadVariadic()
     {
         $route = new Route(array('path' => '/path/to/{id}'));
@@ -60,9 +62,10 @@ class AnnotationFileLoaderTest extends AbstractAnnotationLoaderTest
         $this->loader->load(__DIR__.'/../Fixtures/OtherAnnotatedClasses/VariadicClass.php');
     }
 
-    #[RequiresPhp('7.0')]
     /**
+     * @requires PHP 7.0
      */
+    #[RequiresPhp('7.0')]
     public function testLoadAnonymousClass()
     {
         $this->reader->expects($this->never())->method('getClassAnnotation');

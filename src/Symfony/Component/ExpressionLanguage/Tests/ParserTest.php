@@ -44,7 +44,11 @@ class ParserTest extends TestCase
         $parser->parse($lexer->tokenize('foo'), array(0));
     }
 
-    #[DataProvider('getParseData')]    public function testParse($node, $expression, $names = array())
+    /**
+     * @dataProvider getParseData
+     */
+    #[DataProvider('getParseData')]
+    public function testParse($node, $expression, $names = array())
     {
         $lexer = new Lexer();
         $parser = new Parser(array());
@@ -164,7 +168,11 @@ class ParserTest extends TestCase
         return new Node\GetAttrNode($node, new Node\ConstantNode($item), new Node\ArgumentsNode(), $type);
     }
 
-    #[DataProvider('getInvalidPostfixData')]    public function testParseWithInvalidPostfixData($expr, $names = array())
+    /**
+     * @dataProvider getInvalidPostfixData
+     */
+    #[DataProvider('getInvalidPostfixData')]
+    public function testParseWithInvalidPostfixData($expr, $names = array())
     {
         $this->expectException(\Symfony\Component\ExpressionLanguage\SyntaxError::class);
 

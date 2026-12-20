@@ -202,7 +202,11 @@ EOF;
         $this->dumper->dump(array('foo' => new A(), 'bar' => 1), 0, 0, true, false);
     }
 
-    #[DataProvider('getEscapeSequences')]    public function testEscapedEscapeSequencesInQuotedScalar($input, $expected)
+    /**
+     * @dataProvider getEscapeSequences
+     */
+    #[DataProvider('getEscapeSequences')]
+    public function testEscapedEscapeSequencesInQuotedScalar($input, $expected)
     {
         $this->assertEquals($expected, $this->dumper->dump($input));
     }

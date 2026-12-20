@@ -42,7 +42,11 @@ class DataCollectorTranslatorPassTest extends TestCase
             ->setArguments(array(new Reference('translator.data_collector')))
         ;
     }
-    #[DataProvider('getImplementingTranslatorBagInterfaceTranslatorClassNames')]    public function testProcessKeepsDataCollectorTranslatorIfItImplementsTranslatorBagInterface($class)
+    /**
+     * @dataProvider getImplementingTranslatorBagInterfaceTranslatorClassNames
+     */
+    #[DataProvider('getImplementingTranslatorBagInterfaceTranslatorClassNames')]
+    public function testProcessKeepsDataCollectorTranslatorIfItImplementsTranslatorBagInterface($class)
     {
         $this->container->register('translator', $class);
 
@@ -50,7 +54,11 @@ class DataCollectorTranslatorPassTest extends TestCase
 
         $this->assertTrue($this->container->hasDefinition('translator.data_collector'));
     }
-    #[DataProvider('getImplementingTranslatorBagInterfaceTranslatorClassNames')]    public function testProcessKeepsDataCollectorIfTranslatorImplementsTranslatorBagInterface($class)
+    /**
+     * @dataProvider getImplementingTranslatorBagInterfaceTranslatorClassNames
+     */
+    #[DataProvider('getImplementingTranslatorBagInterfaceTranslatorClassNames')]
+    public function testProcessKeepsDataCollectorIfTranslatorImplementsTranslatorBagInterface($class)
     {
         $this->container->register('translator', $class);
 
@@ -66,7 +74,11 @@ class DataCollectorTranslatorPassTest extends TestCase
             array('%translator_implementing_bag%'),
         );
     }
-    #[DataProvider('getNotImplementingTranslatorBagInterfaceTranslatorClassNames')]    public function testProcessRemovesDataCollectorTranslatorIfItDoesNotImplementTranslatorBagInterface($class)
+    /**
+     * @dataProvider getNotImplementingTranslatorBagInterfaceTranslatorClassNames
+     */
+    #[DataProvider('getNotImplementingTranslatorBagInterfaceTranslatorClassNames')]
+    public function testProcessRemovesDataCollectorTranslatorIfItDoesNotImplementTranslatorBagInterface($class)
     {
         $this->container->register('translator', $class);
 
@@ -74,7 +86,11 @@ class DataCollectorTranslatorPassTest extends TestCase
 
         $this->assertFalse($this->container->hasDefinition('translator.data_collector'));
     }
-    #[DataProvider('getNotImplementingTranslatorBagInterfaceTranslatorClassNames')]    public function testProcessRemovesDataCollectorIfTranslatorDoesNotImplementTranslatorBagInterface($class)
+    /**
+     * @dataProvider getNotImplementingTranslatorBagInterfaceTranslatorClassNames
+     */
+    #[DataProvider('getNotImplementingTranslatorBagInterfaceTranslatorClassNames')]
+    public function testProcessRemovesDataCollectorIfTranslatorDoesNotImplementTranslatorBagInterface($class)
     {
         $this->container->register('translator', $class);
 

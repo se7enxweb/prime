@@ -158,7 +158,11 @@ class FinderTest extends Iterator\RealIteratorTestCase
         $this->assertIterator(array(), $finder->in(self::$tmpDir)->getIterator());
     }
 
-    #[DataProvider('getRegexNameTestData')]    public function testRegexName($regex)
+    /**
+     * @dataProvider getRegexNameTestData
+     */
+    #[DataProvider('getRegexNameTestData')]
+    public function testRegexName($regex)
     {
         $finder = $this->buildFinder();
         $finder->name($regex);
@@ -472,7 +476,11 @@ class FinderTest extends Iterator\RealIteratorTestCase
         \count($finder);
     }
 
-    #[DataProvider('getContainsTestData')]    public function testContains($matchPatterns, $noMatchPatterns, $expected)
+    /**
+     * @dataProvider getContainsTestData
+     */
+    #[DataProvider('getContainsTestData')]
+    public function testContains($matchPatterns, $noMatchPatterns, $expected)
     {
         $finder = $this->buildFinder();
         $finder->in(__DIR__.\DIRECTORY_SEPARATOR.'Fixtures')
@@ -574,7 +582,11 @@ class FinderTest extends Iterator\RealIteratorTestCase
         $this->assertIterator($this->toAbsoluteFixtures($expected), $finder);
     }
 
-    #[Group('legacy')]    public function testAdaptersOrdering()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testAdaptersOrdering()
     {
         $finder = Finder::create()
             ->removeAdapters()
@@ -592,7 +604,11 @@ class FinderTest extends Iterator\RealIteratorTestCase
         );
     }
 
-    #[Group('legacy')]    public function testAdaptersChaining()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testAdaptersChaining()
     {
         $iterator = new \ArrayIterator(array());
         $filenames = $this->toAbsolute(array('foo', 'foo/bar.tmp', 'test.php', 'test.py', 'toto'));
@@ -633,7 +649,11 @@ class FinderTest extends Iterator\RealIteratorTestCase
         );
     }
 
-    #[DataProvider('getTestPathData')]    public function testPath($matchPatterns, $noMatchPatterns, array $expected)
+    /**
+     * @dataProvider getTestPathData
+     */
+    #[DataProvider('getTestPathData')]
+    public function testPath($matchPatterns, $noMatchPatterns, array $expected)
     {
         $finder = $this->buildFinder();
         $finder->in(__DIR__.\DIRECTORY_SEPARATOR.'Fixtures')
@@ -643,7 +663,11 @@ class FinderTest extends Iterator\RealIteratorTestCase
         $this->assertIterator($this->toAbsoluteFixtures($expected), $finder);
     }
 
-    #[Group('legacy')]    public function testAdapterSelection()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testAdapterSelection()
     {
         // test that by default, PhpAdapter is selected
         $adapters = Finder::create()->getAdapters();

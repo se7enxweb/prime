@@ -85,6 +85,9 @@ class ControllerNameParserTest extends TestCase
         }
     }
 
+    /**
+     * @dataProvider getMissingControllersTest
+     */
     #[DataProvider('getMissingControllersTest')]
     public function testMissingControllers($name)
     {
@@ -106,6 +109,9 @@ class ControllerNameParserTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider getInvalidBundleNameTests
+     */
     #[DataProvider('getInvalidBundleNameTests')]
     public function testInvalidBundleName($bundleName, $suggestedBundleName)
     {

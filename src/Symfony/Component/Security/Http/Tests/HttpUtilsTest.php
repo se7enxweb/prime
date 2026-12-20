@@ -55,6 +55,9 @@ class HttpUtilsTest extends TestCase
         $this->assertTrue($response->isRedirect('http://localhost/blog'));
     }
 
+    /**
+     * @dataProvider badRequestDomainUrls
+     */
     #[DataProvider('badRequestDomainUrls')]
     public function testCreateRedirectResponseWithBadRequestsDomain($url)
     {
@@ -160,6 +163,9 @@ class HttpUtilsTest extends TestCase
         $this->assertSame($session, $subRequest->getSession());
     }
 
+    /**
+     * @dataProvider provideSecurityContextAttributes
+     */
     #[DataProvider('provideSecurityContextAttributes')]
     public function testCreateRequestPassesSecurityContextAttributesToTheNewRequest($attribute)
     {

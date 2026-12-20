@@ -45,11 +45,12 @@ class PhpExecutableFinderTest extends TestCase
         $this->assertEquals($f->find(false), $current, '::find() returns the executable PHP');
     }
 
-    #[RequiresPhp('5.4')]
     /**
      * tests find() with the constant PHP_BINARY.
      *
+     * @requires PHP 5.4
      */
+    #[RequiresPhp('5.4')]
     public function testFind()
     {
         if (\defined('HHVM_VERSION')) {

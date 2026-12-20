@@ -23,14 +23,22 @@ use Symfony\Component\Translation\Translator;
 
 class TranslatorTest extends TestCase
 {
-    #[DataProvider('getInvalidLocalesTests')]    public function testConstructorInvalidLocale($locale)
+    /**
+     * @dataProvider getInvalidLocalesTests
+     */
+    #[DataProvider('getInvalidLocalesTests')]
+    public function testConstructorInvalidLocale($locale)
     {
         $this->expectException(\InvalidArgumentException::class);
 
         new Translator($locale, new MessageSelector());
     }
 
-    #[DataProvider('getValidLocalesTests')]    public function testConstructorValidLocale($locale)
+    /**
+     * @dataProvider getValidLocalesTests
+     */
+    #[DataProvider('getValidLocalesTests')]
+    public function testConstructorValidLocale($locale)
     {
         $translator = new Translator($locale, new MessageSelector());
 
@@ -54,7 +62,11 @@ class TranslatorTest extends TestCase
         $this->assertEquals('fr', $translator->getLocale());
     }
 
-    #[DataProvider('getInvalidLocalesTests')]    public function testSetInvalidLocale($locale)
+    /**
+     * @dataProvider getInvalidLocalesTests
+     */
+    #[DataProvider('getInvalidLocalesTests')]
+    public function testSetInvalidLocale($locale)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -62,7 +74,11 @@ class TranslatorTest extends TestCase
         $translator->setLocale($locale);
     }
 
-    #[DataProvider('getValidLocalesTests')]    public function testSetValidLocale($locale)
+    /**
+     * @dataProvider getValidLocalesTests
+     */
+    #[DataProvider('getValidLocalesTests')]
+    public function testSetValidLocale($locale)
     {
         $translator = new Translator($locale, new MessageSelector());
         $translator->setLocale($locale);
@@ -132,7 +148,11 @@ class TranslatorTest extends TestCase
         $this->assertEquals('bar (fr)', $translator->trans('bar'));
     }
 
-    #[DataProvider('getInvalidLocalesTests')]    public function testSetFallbackInvalidLocales($locale)
+    /**
+     * @dataProvider getInvalidLocalesTests
+     */
+    #[DataProvider('getInvalidLocalesTests')]
+    public function testSetFallbackInvalidLocales($locale)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -140,7 +160,11 @@ class TranslatorTest extends TestCase
         $translator->setFallbackLocales(array('fr', $locale));
     }
 
-    #[DataProvider('getValidLocalesTests')]    public function testSetFallbackValidLocales($locale)
+    /**
+     * @dataProvider getValidLocalesTests
+     */
+    #[DataProvider('getValidLocalesTests')]
+    public function testSetFallbackValidLocales($locale)
     {
         $translator = new Translator($locale, new MessageSelector());
         $translator->setFallbackLocales(array('fr', $locale));
@@ -159,7 +183,11 @@ class TranslatorTest extends TestCase
         $this->assertEquals('foobar', $translator->trans('bar'));
     }
 
-    #[DataProvider('getInvalidLocalesTests')]    public function testAddResourceInvalidLocales($locale)
+    /**
+     * @dataProvider getInvalidLocalesTests
+     */
+    #[DataProvider('getInvalidLocalesTests')]
+    public function testAddResourceInvalidLocales($locale)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -167,7 +195,11 @@ class TranslatorTest extends TestCase
         $translator->addResource('array', array('foo' => 'foofoo'), $locale);
     }
 
-    #[DataProvider('getValidLocalesTests')]    public function testAddResourceValidLocales($locale)
+    /**
+     * @dataProvider getValidLocalesTests
+     */
+    #[DataProvider('getValidLocalesTests')]
+    public function testAddResourceValidLocales($locale)
     {
         $translator = new Translator('fr', new MessageSelector());
         $translator->addResource('array', array('foo' => 'foofoo'), $locale);
@@ -189,7 +221,11 @@ class TranslatorTest extends TestCase
         $this->assertEquals('foobar', $translator->trans('bar'));
     }
 
-    #[DataProvider('getTransFileTests')]    public function testTransWithoutFallbackLocaleFile($format, $loader)
+    /**
+     * @dataProvider getTransFileTests
+     */
+    #[DataProvider('getTransFileTests')]
+    public function testTransWithoutFallbackLocaleFile($format, $loader)
     {
         $this->expectException(\Symfony\Component\Translation\Exception\NotFoundResourceException::class);
 
@@ -203,7 +239,11 @@ class TranslatorTest extends TestCase
         $translator->trans('foo');
     }
 
-    #[DataProvider('getTransFileTests')]    public function testTransWithFallbackLocaleFile($format, $loader)
+    /**
+     * @dataProvider getTransFileTests
+     */
+    #[DataProvider('getTransFileTests')]
+    public function testTransWithFallbackLocaleFile($format, $loader)
     {
         $loaderClass = 'Symfony\\Component\\Translation\\Loader\\'.$loader;
         $translator = new Translator('en_GB');
@@ -287,7 +327,11 @@ class TranslatorTest extends TestCase
         $this->assertContains(realpath(__DIR__.\DIRECTORY_SEPARATOR.'fixtures'.\DIRECTORY_SEPARATOR.'resources.yml'), $resources);
     }
 
-    #[DataProvider('getTransTests')]    public function testTrans($expected, $id, $translation, $parameters, $locale, $domain)
+    /**
+     * @dataProvider getTransTests
+     */
+    #[DataProvider('getTransTests')]
+    public function testTrans($expected, $id, $translation, $parameters, $locale, $domain)
     {
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
@@ -296,7 +340,11 @@ class TranslatorTest extends TestCase
         $this->assertEquals($expected, $translator->trans($id, $parameters, $domain, $locale));
     }
 
-    #[DataProvider('getInvalidLocalesTests')]    public function testTransInvalidLocale($locale)
+    /**
+     * @dataProvider getInvalidLocalesTests
+     */
+    #[DataProvider('getInvalidLocalesTests')]
+    public function testTransInvalidLocale($locale)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -307,7 +355,11 @@ class TranslatorTest extends TestCase
         $translator->trans('foo', array(), '', $locale);
     }
 
-    #[DataProvider('getValidLocalesTests')]    public function testTransValidLocale($locale)
+    /**
+     * @dataProvider getValidLocalesTests
+     */
+    #[DataProvider('getValidLocalesTests')]
+    public function testTransValidLocale($locale)
     {
         $translator = new Translator($locale, new MessageSelector());
         $translator->addLoader('array', new ArrayLoader());
@@ -317,7 +369,11 @@ class TranslatorTest extends TestCase
         $this->assertEquals('OK', $translator->trans('test', array(), null, $locale));
     }
 
-    #[DataProvider('getFlattenedTransTests')]    public function testFlattenedTrans($expected, $messages, $id)
+    /**
+     * @dataProvider getFlattenedTransTests
+     */
+    #[DataProvider('getFlattenedTransTests')]
+    public function testFlattenedTrans($expected, $messages, $id)
     {
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
@@ -326,7 +382,11 @@ class TranslatorTest extends TestCase
         $this->assertEquals($expected, $translator->trans($id, array(), '', 'fr'));
     }
 
-    #[DataProvider('getTransChoiceTests')]    public function testTransChoice($expected, $id, $translation, $number, $parameters, $locale, $domain)
+    /**
+     * @dataProvider getTransChoiceTests
+     */
+    #[DataProvider('getTransChoiceTests')]
+    public function testTransChoice($expected, $id, $translation, $number, $parameters, $locale, $domain)
     {
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
@@ -335,7 +395,11 @@ class TranslatorTest extends TestCase
         $this->assertEquals($expected, $translator->transChoice($id, $number, $parameters, $domain, $locale));
     }
 
-    #[DataProvider('getInvalidLocalesTests')]    public function testTransChoiceInvalidLocale($locale)
+    /**
+     * @dataProvider getInvalidLocalesTests
+     */
+    #[DataProvider('getInvalidLocalesTests')]
+    public function testTransChoiceInvalidLocale($locale)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -346,7 +410,11 @@ class TranslatorTest extends TestCase
         $translator->transChoice('foo', 1, array(), '', $locale);
     }
 
-    #[DataProvider('getValidLocalesTests')]    public function testTransChoiceValidLocale($locale)
+    /**
+     * @dataProvider getValidLocalesTests
+     */
+    #[DataProvider('getValidLocalesTests')]
+    public function testTransChoiceValidLocale($locale)
     {
         $translator = new Translator('en', new MessageSelector());
         $translator->addLoader('array', new ArrayLoader());
@@ -492,10 +560,12 @@ class TranslatorTest extends TestCase
         $this->assertEquals('some_message2', $translator->transChoice('some_message2', 10, array('%count%' => 10)));
     }
 
+    /**
+     * @group legacy
+     * @dataProvider dataProviderGetMessages
+     */
     #[Group('legacy')]
     #[DataProvider('dataProviderGetMessages')]
-    /**
-     */
     public function testLegacyGetMessages($resources, $locale, $expected)
     {
         $locales = array_keys($resources);

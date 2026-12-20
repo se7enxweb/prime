@@ -33,7 +33,11 @@ class CasterTest extends VarDumperTestCase
         "\0Foo\0private" => 'priv',
     );
 
-    #[DataProvider('provideFilter')]    public function testFilter($filter, $expectedDiff, $listedProperties = null)
+    /**
+     * @dataProvider provideFilter
+     */
+    #[DataProvider('provideFilter')]
+    public function testFilter($filter, $expectedDiff, $listedProperties = null)
     {
         if (null === $listedProperties) {
             $filteredArray = Caster::filter($this->referenceArray, $filter);
@@ -157,9 +161,10 @@ class CasterTest extends VarDumperTestCase
         );
     }
 
-    #[RequiresPhp('7.0')]
     /**
+     * @requires PHP 7.0
      */
+    #[RequiresPhp('7.0')]
     public function testAnonymousClass()
     {
         $c = eval('return new class extends stdClass { private $foo = "foo"; };');

@@ -18,9 +18,10 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler;
 
-#[RequiresPhpExtension('pdo_sqlite')]
 /**
+ * @requires extension pdo_sqlite
  */
+#[RequiresPhpExtension('pdo_sqlite')]
 class PdoSessionHandlerTest extends TestCase
 {
     private $dbFile;
@@ -275,9 +276,10 @@ class PdoSessionHandlerTest extends TestCase
         $this->assertSame('', $data, 'Destroyed session returns empty string');
     }
 
-    #[RunInSeparateProcess]
     /**
+     * @runInSeparateProcess
      */
+    #[RunInSeparateProcess]
     public function testSessionGC()
     {
         $previousLifeTime = ini_set('session.gc_maxlifetime', 1000);
@@ -347,7 +349,8 @@ class MockPdo extends \PDO
         $this->errorMode = null !== $errorMode ?: \PDO::ERRMODE_EXCEPTION;
     }
 
-    public function getAttribute($attribute): mixed
+    #[\ReturnTypeWillChange]
+    public function getAttribute($attribute)
     {
         if (\PDO::ATTR_ERRMODE === $attribute) {
             return $this->errorMode;

@@ -516,7 +516,11 @@ class UrlGeneratorTest extends TestCase
         $this->assertSame('/app.php/route', $generator->generate('test', array(), UrlGeneratorInterface::ABSOLUTE_URL));
     }
 
-    #[Group('legacy')]    public function testLegacyGenerateNetworkPath()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGenerateNetworkPath()
     {
         $routes = $this->getRoutes('test', new Route('/{name}', array(), array('_scheme' => 'http'), array(), '{locale}.example.com'));
 
@@ -586,7 +590,11 @@ class UrlGeneratorTest extends TestCase
         );
     }
 
-    #[DataProvider('provideRelativePaths')]    public function testGetRelativePath($sourcePath, $targetPath, $expectedPath)
+    /**
+     * @dataProvider provideRelativePaths
+     */
+    #[DataProvider('provideRelativePaths')]
+    public function testGetRelativePath($sourcePath, $targetPath, $expectedPath)
     {
         $this->assertSame($expectedPath, UrlGenerator::getRelativePath($sourcePath, $targetPath));
     }

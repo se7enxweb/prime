@@ -30,7 +30,11 @@ class ExpressionRequestMatcherTest extends TestCase
         $expressionRequestMatcher->matches(new Request());
     }
 
-    #[DataProvider('provideExpressions')]    public function testMatchesWhenParentMatchesIsTrue($expression, $expected)
+    /**
+     * @dataProvider provideExpressions
+     */
+    #[DataProvider('provideExpressions')]
+    public function testMatchesWhenParentMatchesIsTrue($expression, $expected)
     {
         $request = Request::create('/foo');
         $expressionRequestMatcher = new ExpressionRequestMatcher();
@@ -39,7 +43,11 @@ class ExpressionRequestMatcherTest extends TestCase
         $this->assertSame($expected, $expressionRequestMatcher->matches($request));
     }
 
-    #[DataProvider('provideExpressions')]    public function testMatchesWhenParentMatchesIsFalse($expression)
+    /**
+     * @dataProvider provideExpressions
+     */
+    #[DataProvider('provideExpressions')]
+    public function testMatchesWhenParentMatchesIsFalse($expression)
     {
         $request = Request::create('/foo');
         $request->attributes->set('foo', 'foo');

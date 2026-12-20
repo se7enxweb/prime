@@ -28,7 +28,11 @@ class MoneyTypeTest extends BaseTypeTest
         parent::setUp();
     }
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('money');
 

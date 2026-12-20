@@ -65,7 +65,11 @@ class ContainerBuilderTest extends TestCase
         }
     }
 
-    #[Group('legacy')]    public function testCreateDeprecatedService()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateDeprecatedService()
     {
         $this->expectUserDeprecationMessage('The "deprecated_foo" service is deprecated. You should stop using it, as it will soon be removed.');
 
@@ -132,7 +136,11 @@ class ContainerBuilderTest extends TestCase
         $this->assertNotSame($builder->get('bar'), $builder->get('bar'));
     }
 
-    #[DataProvider('provideBadId')]    public function testBadAliasId($id)
+    /**
+     * @dataProvider provideBadId
+     */
+    #[DataProvider('provideBadId')]
+    public function testBadAliasId($id)
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\InvalidArgumentException::class);
 
@@ -140,7 +148,11 @@ class ContainerBuilderTest extends TestCase
         $builder->setAlias($id, 'foo');
     }
 
-    #[DataProvider('provideBadId')]    public function testBadDefinitionId($id)
+    /**
+     * @dataProvider provideBadId
+     */
+    #[DataProvider('provideBadId')]
+    public function testBadDefinitionId($id)
     {
         $this->expectException(\Symfony\Component\DependencyInjection\Exception\InvalidArgumentException::class);
 
@@ -180,7 +192,11 @@ class ContainerBuilderTest extends TestCase
         $builder->get('foo');
     }
 
-    #[Group('legacy')]    public function testGetReturnsNullOnInactiveScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetReturnsNullOnInactiveScope()
     {
         $builder = new ContainerBuilder();
         $builder->register('foo', 'stdClass')->setScope('request');
@@ -188,7 +204,11 @@ class ContainerBuilderTest extends TestCase
         $this->assertNull($builder->get('foo', ContainerInterface::NULL_ON_INVALID_REFERENCE));
     }
 
-    #[Group('legacy')]    public function testGetReturnsNullOnInactiveScopeWhenServiceIsCreatedByAMethod()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetReturnsNullOnInactiveScopeWhenServiceIsCreatedByAMethod()
     {
         $builder = new ProjectContainer();
 
@@ -358,7 +378,11 @@ class ContainerBuilderTest extends TestCase
         $this->assertTrue($builder->get('baz')->called, '->createService() uses another service as factory');
     }
 
-    #[Group('legacy')]    public function testLegacyCreateServiceFactory()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCreateServiceFactory()
     {
         $builder = new ContainerBuilder();
         $builder->register('bar', 'Bar\FooClass');
@@ -374,7 +398,11 @@ class ContainerBuilderTest extends TestCase
         $this->assertEquals(array('foo' => 'bar', 'bar' => 'foo', $builder->get('bar')), $builder->get('foo1')->arguments, '->createService() passes the arguments to the factory method');
     }
 
-    #[Group('legacy')]    public function testLegacyCreateServiceFactoryService()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCreateServiceFactoryService()
     {
         $builder = new ContainerBuilder();
         $builder->register('foo_service', 'Bar\FooClass');
@@ -758,7 +786,11 @@ $container->loadFromExtension('project', array('foo' => 'bar'));
         $this->assertEquals($a, $container->get('a'));
     }
 
-    #[Group('legacy')]    public function testLegacySetOnSynchronizedService()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySetOnSynchronizedService()
     {
         $container = new ContainerBuilder();
         $container->register('baz', 'BazClass')
@@ -775,7 +807,11 @@ $container->loadFromExtension('project', array('foo' => 'bar'));
         $this->assertSame($baz, $container->get('bar')->getBaz());
     }
 
-    #[Group('legacy')]    public function testLegacySynchronizedServiceWithScopes()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySynchronizedServiceWithScopes()
     {
         $container = new ContainerBuilder();
         $container->addScope(new Scope('foo'));
@@ -929,11 +965,12 @@ $container->loadFromExtension('project', array('foo' => 'bar'));
         $this->assertEquals('a', (string) $container->getDefinition('b')->getArgument(0));
     }
 
-    #[Group('legacy')]
     /**
      * This test checks the trigger of a deprecation note and should not be removed in major releases.
      *
+     * @group legacy
      */
+    #[Group('legacy')]
     public function testPrivateServiceTriggersDeprecation()
     {
         $this->expectUserDeprecationMessage('The "foo" service is deprecated. You should stop using it, as it will soon be removed.');

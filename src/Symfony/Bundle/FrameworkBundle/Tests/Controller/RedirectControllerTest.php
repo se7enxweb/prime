@@ -44,7 +44,11 @@ class RedirectControllerTest extends TestCase
             $this->assertSame(404, $e->getStatusCode());
         }
     }
-    #[DataProvider('provider')]    public function testRoute($permanent, $ignoreAttributes, $expectedCode, $expectedAttributes)
+    /**
+     * @dataProvider provider
+     */
+    #[DataProvider('provider')]
+    public function testRoute($permanent, $ignoreAttributes, $expectedCode, $expectedAttributes)
     {
         $request = new Request();
 
@@ -179,7 +183,11 @@ $this->assertEquals($expectedCode, $returnResponse->getStatusCode());
             array('http',  80,    4443, 'https', 8443, ''),
         );
     }
-    #[DataProvider('urlRedirectProvider')]    public function testUrlRedirect($scheme, $httpPort, $httpsPort, $requestScheme, $requestPort, $expectedPort)
+    /**
+     * @dataProvider urlRedirectProvider
+     */
+    #[DataProvider('urlRedirectProvider')]
+    public function testUrlRedirect($scheme, $httpPort, $httpsPort, $requestScheme, $requestPort, $expectedPort)
     {
         $host = 'www.example.com';
         $baseUrl = '/base';
@@ -203,7 +211,11 @@ $this->assertEquals($expectedCode, $returnResponse->getStatusCode());
             array('http://www.example.com/base/redirect-path?foo=bar&abc=example&baz=def', '/redirect-path?foo=bar', 'abc=example&baz=def'),
         );
     }
-    #[DataProvider('pathQueryParamsProvider')]    public function testPathQueryParams($expectedUrl, $path, $queryString)
+    /**
+     * @dataProvider pathQueryParamsProvider
+     */
+    #[DataProvider('pathQueryParamsProvider')]
+    public function testPathQueryParams($expectedUrl, $path, $queryString)
     {
         $scheme = 'http';
         $host = 'www.example.com';

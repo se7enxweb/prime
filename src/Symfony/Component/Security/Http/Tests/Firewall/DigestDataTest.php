@@ -102,9 +102,10 @@ class DigestDataTest extends TestCase
         $this->assertEquals('"u\\ser"', $digestAuth->getUsername());
     }
 
-    #[Group('time-sensitive')]
     /**
+     * @group time-sensitive
      */
+    #[Group('time-sensitive')]
     public function testValidateAndDecode()
     {
         $time = microtime(true);

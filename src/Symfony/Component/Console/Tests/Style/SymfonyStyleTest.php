@@ -39,7 +39,11 @@ class SymfonyStyleTest extends TestCase
         $this->tester = null;
     }
 
-    #[DataProvider('inputCommandToOutputFilesProvider')]    public function testOutputs($inputCommandFilepath, $outputFilepath)
+    /**
+     * @dataProvider inputCommandToOutputFilesProvider
+     */
+    #[DataProvider('inputCommandToOutputFilesProvider')]
+    public function testOutputs($inputCommandFilepath, $outputFilepath)
     {
         $code = require $inputCommandFilepath;
         $this->command->setCode($code);

@@ -18,7 +18,11 @@ use Symfony\Component\HttpFoundation\AcceptHeaderItem;
 
 class AcceptHeaderItemTest extends TestCase
 {
-    #[DataProvider('provideFromStringData')]    public function testFromString($string, $value, array $attributes)
+    /**
+     * @dataProvider provideFromStringData
+     */
+    #[DataProvider('provideFromStringData')]
+    public function testFromString($string, $value, array $attributes)
     {
         $item = AcceptHeaderItem::fromString($string);
         $this->assertEquals($value, $item->getValue());
@@ -47,7 +51,11 @@ class AcceptHeaderItemTest extends TestCase
         );
     }
 
-    #[DataProvider('provideToStringData')]    public function testToString($value, array $attributes, $string)
+    /**
+     * @dataProvider provideToStringData
+     */
+    #[DataProvider('provideToStringData')]
+    public function testToString($value, array $attributes, $string)
     {
         $item = new AcceptHeaderItem($value, $attributes);
         $this->assertEquals($string, (string) $item);

@@ -17,9 +17,10 @@ use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Tester\CommandTester;
-    #[Group('functional')]
 /**
+ * @group functional
  */
+    #[Group('functional')]
 class ConfigDebugCommandTest extends WebTestCase
 {
     private $application;

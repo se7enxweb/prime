@@ -86,7 +86,11 @@ class AbstractRememberMeServicesTest extends TestCase
         $this->assertSame('fookey', $returnedToken->getProviderKey());
     }
 
-    #[DataProvider('provideOptionsForLogout')]    public function testLogout(array $options)
+    /**
+     * @dataProvider provideOptionsForLogout
+     */
+    #[DataProvider('provideOptionsForLogout')]
+    public function testLogout(array $options)
     {
         $service = $this->getService(null, $options);
         $request = new Request();
@@ -190,7 +194,11 @@ class AbstractRememberMeServicesTest extends TestCase
         $service->loginSuccess($request, $response, $token);
     }
 
-    #[DataProvider('getPositiveRememberMeParameterValues')]    public function testLoginSuccessWhenRememberMeParameterWithPathIsPositive($value)
+    /**
+     * @dataProvider getPositiveRememberMeParameterValues
+     */
+    #[DataProvider('getPositiveRememberMeParameterValues')]
+    public function testLoginSuccessWhenRememberMeParameterWithPathIsPositive($value)
     {
         $service = $this->getService(null, array('name' => 'foo', 'always_remember_me' => false, 'remember_me_parameter' => 'foo[bar]', 'path' => null, 'domain' => null));
 
@@ -214,7 +222,11 @@ class AbstractRememberMeServicesTest extends TestCase
         $service->loginSuccess($request, $response, $token);
     }
 
-    #[DataProvider('getPositiveRememberMeParameterValues')]    public function testLoginSuccessWhenRememberMeParameterIsPositive($value)
+    /**
+     * @dataProvider getPositiveRememberMeParameterValues
+     */
+    #[DataProvider('getPositiveRememberMeParameterValues')]
+    public function testLoginSuccessWhenRememberMeParameterIsPositive($value)
     {
         $service = $this->getService(null, array('name' => 'foo', 'always_remember_me' => false, 'remember_me_parameter' => 'foo', 'path' => null, 'domain' => null));
 

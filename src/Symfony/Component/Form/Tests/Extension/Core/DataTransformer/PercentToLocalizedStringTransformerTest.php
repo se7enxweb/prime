@@ -266,7 +266,11 @@ $this->assertEquals(1234.5, $transformer->reverseTransform('1234.5'));
         $transformer->reverseTransform('12foo3');
     }
 
-    #[RequiresPhpExtension('mbstring')]    public function testReverseTransformDisallowsCenteredExtraCharactersMultibyte()
+    /**
+     * @requires extension mbstring
+     */
+    #[RequiresPhpExtension('mbstring')]
+    public function testReverseTransformDisallowsCenteredExtraCharactersMultibyte()
     {
         $this->expectException(\Symfony\Component\Form\Exception\TransformationFailedException::class);
         $this->expectExceptionMessage('The number contains unrecognized characters: "foo8"');
@@ -293,7 +297,11 @@ $this->assertEquals(1234.5, $transformer->reverseTransform('1234.5'));
         $transformer->reverseTransform('123foo');
     }
 
-    #[RequiresPhpExtension('mbstring')]    public function testReverseTransformDisallowsTrailingExtraCharactersMultibyte()
+    /**
+     * @requires extension mbstring
+     */
+    #[RequiresPhpExtension('mbstring')]
+    public function testReverseTransformDisallowsTrailingExtraCharactersMultibyte()
     {
         $this->expectException(\Symfony\Component\Form\Exception\TransformationFailedException::class);
         $this->expectExceptionMessage('The number contains unrecognized characters: "foo"');

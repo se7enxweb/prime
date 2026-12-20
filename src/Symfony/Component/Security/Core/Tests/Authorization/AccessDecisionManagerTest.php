@@ -21,7 +21,11 @@ use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 
 class AccessDecisionManagerTest extends TestCase
 {
-    #[Group('legacy')]    public function testSupportsClass()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSupportsClass()
     {
         $manager = new AccessDecisionManager(array(
             $this->getVoterSupportsClass(true),
@@ -36,7 +40,11 @@ class AccessDecisionManagerTest extends TestCase
         $this->assertFalse($manager->supportsClass('FooClass'));
     }
 
-    #[Group('legacy')]    public function testSupportsAttribute()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testSupportsAttribute()
     {
         $manager = new AccessDecisionManager(array(
             $this->getVoterSupportsAttribute(true),
@@ -60,7 +68,11 @@ class AccessDecisionManagerTest extends TestCase
         new AccessDecisionManager(array($this->getVoter(VoterInterface::ACCESS_GRANTED)), 'fooBar');
     }
 
-    #[DataProvider('getStrategyTests')]    public function testStrategies($strategy, $voters, $allowIfAllAbstainDecisions, $allowIfEqualGrantedDeniedDecisions, $expected)
+    /**
+     * @dataProvider getStrategyTests
+     */
+    #[DataProvider('getStrategyTests')]
+    public function testStrategies($strategy, $voters, $allowIfAllAbstainDecisions, $allowIfEqualGrantedDeniedDecisions, $expected)
     {
         $token = $this->getMockBuilder('Symfony\Component\Security\Core\Authentication\Token\TokenInterface')->getMock();
         $manager = new AccessDecisionManager($voters, $strategy, $allowIfAllAbstainDecisions, $allowIfEqualGrantedDeniedDecisions);
@@ -68,7 +80,11 @@ class AccessDecisionManagerTest extends TestCase
         $this->assertSame($expected, $manager->decide($token, array('ROLE_FOO')));
     }
 
-    #[DataProvider('getStrategiesWith2RolesTests')]    public function testStrategiesWith2Roles($token, $strategy, $voter, $expected)
+    /**
+     * @dataProvider getStrategiesWith2RolesTests
+     */
+    #[DataProvider('getStrategiesWith2RolesTests')]
+    public function testStrategiesWith2Roles($token, $strategy, $voter, $expected)
     {
         $manager = new AccessDecisionManager(array($voter), $strategy);
 

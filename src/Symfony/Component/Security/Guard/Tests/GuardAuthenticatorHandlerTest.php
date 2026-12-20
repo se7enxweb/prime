@@ -81,7 +81,11 @@ class GuardAuthenticatorHandlerTest extends TestCase
         $this->assertSame($response, $actualResponse);
     }
 
-    #[DataProvider('getTokenClearingTests')]    public function testHandleAuthenticationClearsToken($tokenClass, $tokenProviderKey, $actualProviderKey)
+    /**
+     * @dataProvider getTokenClearingTests
+     */
+    #[DataProvider('getTokenClearingTests')]
+    public function testHandleAuthenticationClearsToken($tokenClass, $tokenProviderKey, $actualProviderKey)
     {
         $token = $this->getMockBuilder($tokenClass)
             ->disableOriginalConstructor()

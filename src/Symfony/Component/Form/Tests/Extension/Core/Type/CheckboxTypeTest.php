@@ -20,7 +20,11 @@ class CheckboxTypeTest extends BaseTypeTest
 {
     const TESTED_TYPE = 'Symfony\Component\Form\Extension\Core\Type\CheckboxType';
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('checkbox');
 
@@ -148,7 +152,11 @@ class CheckboxTypeTest extends BaseTypeTest
         $this->assertSame('', $form->getViewData());
     }
 
-    #[DataProvider('provideCustomModelTransformerData')]    public function testCustomModelTransformer($data, $checked)
+    /**
+     * @dataProvider provideCustomModelTransformerData
+     */
+    #[DataProvider('provideCustomModelTransformerData')]
+    public function testCustomModelTransformer($data, $checked)
     {
         // present a binary status field as a checkbox
         $transformer = new CallbackTransformer(

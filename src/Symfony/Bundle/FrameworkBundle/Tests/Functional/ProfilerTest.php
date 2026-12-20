@@ -15,7 +15,11 @@ namespace Symfony\Bundle\FrameworkBundle\Tests\Functional;
 use PHPUnit\Framework\Attributes\DataProvider;
 class ProfilerTest extends WebTestCase
 {
-    #[DataProvider('getConfigs')]    public function testProfilerIsDisabled($insulate)
+    /**
+     * @dataProvider getConfigs
+     */
+    #[DataProvider('getConfigs')]
+    public function testProfilerIsDisabled($insulate)
     {
         $client = $this->createClient(array('test_case' => 'Profiler', 'root_config' => 'config.yml'));
         if ($insulate) {

@@ -47,7 +47,11 @@ class VersionTest extends TestCase
         );
     }
 
-    #[DataProvider('normalizeProvider')]    public function testNormalize($precision, $version, $result)
+    /**
+     * @dataProvider normalizeProvider
+     */
+    #[DataProvider('normalizeProvider')]
+    public function testNormalize($precision, $version, $result)
     {
         $this->assertSame($result, Version::normalize($version, $precision));
     }
@@ -77,7 +81,11 @@ class VersionTest extends TestCase
         );
     }
 
-    #[DataProvider('compareProvider')]    public function testCompare($precision, $version1, $operator, $version2, $result)
+    /**
+     * @dataProvider compareProvider
+     */
+    #[DataProvider('compareProvider')]
+    public function testCompare($precision, $version1, $operator, $version2, $result)
     {
         $this->assertSame($result, Version::compare($version1, $version2, $operator, $precision));
     }

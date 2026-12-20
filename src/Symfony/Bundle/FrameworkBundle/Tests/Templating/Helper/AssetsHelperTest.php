@@ -22,7 +22,11 @@ use Symfony\Component\Asset\VersionStrategy\StaticVersionStrategy;
 
 class AssetsHelperTest extends TestCase
 {
-    #[Group('legacy')]    public function testLegacyGetUrl()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetUrl()
     {
         $versionStrategy = new StaticVersionStrategy('22', '%s?version=%s');
         $package = new Package($versionStrategy);
@@ -34,7 +38,11 @@ class AssetsHelperTest extends TestCase
         $this->assertEquals('/images/me.png?version=42', $helper->getUrl('me.png', 'images', '42'));
     }
 
-    #[Group('legacy')]    public function testLegacyGetVersion()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetVersion()
     {
         $package = new Package(new StaticVersionStrategy('22'));
         $imagePackage = new Package(new StaticVersionStrategy('42'));

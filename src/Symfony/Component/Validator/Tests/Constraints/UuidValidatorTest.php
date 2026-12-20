@@ -66,7 +66,11 @@ class UuidValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Uuid());
     }
 
-    #[DataProvider('getValidStrictUuids')]    public function testValidStrictUuids($uuid, $versions = null)
+    /**
+     * @dataProvider getValidStrictUuids
+     */
+    #[DataProvider('getValidStrictUuids')]
+    public function testValidStrictUuids($uuid, $versions = null)
     {
         $constraint = new Uuid();
 
@@ -91,7 +95,11 @@ class UuidValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidStrictUuids')]    public function testInvalidStrictUuids($uuid, $code, $versions = null)
+    /**
+     * @dataProvider getInvalidStrictUuids
+     */
+    #[DataProvider('getInvalidStrictUuids')]
+    public function testInvalidStrictUuids($uuid, $code, $versions = null)
     {
         $constraint = new Uuid(array(
             'message' => 'testMessage',
@@ -155,7 +163,11 @@ class UuidValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getValidNonStrictUuids')]    public function testValidNonStrictUuids($uuid)
+    /**
+     * @dataProvider getValidNonStrictUuids
+     */
+    #[DataProvider('getValidNonStrictUuids')]
+    public function testValidNonStrictUuids($uuid)
     {
         $constraint = new Uuid(array(
             'strict' => false,
@@ -183,7 +195,11 @@ class UuidValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidNonStrictUuids')]    public function testInvalidNonStrictUuids($uuid, $code)
+    /**
+     * @dataProvider getInvalidNonStrictUuids
+     */
+    #[DataProvider('getInvalidNonStrictUuids')]
+    public function testInvalidNonStrictUuids($uuid, $code)
     {
         $constraint = new Uuid(array(
             'strict' => false,

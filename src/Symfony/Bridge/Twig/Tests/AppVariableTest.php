@@ -22,7 +22,11 @@ class AppVariableTest extends TestCase
     {
         $this->appVariable = new AppVariable();
     }
-    #[DataProvider('debugDataProvider')]    public function testDebug($debugFlag)
+    /**
+     * @dataProvider debugDataProvider
+     */
+    #[DataProvider('debugDataProvider')]
+    public function testDebug($debugFlag)
     {
         $this->appVariable->setDebug($debugFlag);
 
@@ -43,9 +47,10 @@ class AppVariableTest extends TestCase
 
         $this->assertEquals('dev', $this->appVariable->getEnvironment());
     }
-    #[RunInSeparateProcess]
     /**
+     * @runInSeparateProcess
      */
+    #[RunInSeparateProcess]
     public function testGetSession()
     {
         $request = $this->getMockBuilder('Symfony\Component\HttpFoundation\Request')->getMock();

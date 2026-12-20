@@ -23,6 +23,9 @@ class TranslationDefaultDomainNodeVisitorTest extends TestCase
 {
     private static $message = 'message';
     private static $domain = 'domain';
+    /**
+     * @dataProvider getDefaultDomainAssignmentTestData
+     */
     #[DataProvider('getDefaultDomainAssignmentTestData')]
     public function testDefaultDomainAssignment(Node $node)
     {
@@ -48,6 +51,9 @@ class TranslationDefaultDomainNodeVisitorTest extends TestCase
 
         $this->assertEquals(array(array(self::$message, self::$domain)), $visitor->getMessages());
     }
+    /**
+     * @dataProvider getDefaultDomainAssignmentTestData
+     */
     #[DataProvider('getDefaultDomainAssignmentTestData')]
     public function testNewModuleWithoutDefaultDomainTag(Node $node)
     {

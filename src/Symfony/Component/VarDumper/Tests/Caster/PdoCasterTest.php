@@ -22,7 +22,11 @@ use Symfony\Component\VarDumper\Cloner\Stub;
  */
 class PdoCasterTest extends TestCase
 {
-    #[RequiresPhpExtension('pdo_sqlite')]    public function testCastPdo()
+    /**
+     * @requires extension pdo_sqlite
+     */
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testCastPdo()
     {
         $pdo = new \PDO('sqlite::memory:');
         $pdo->setAttribute(\PDO::ATTR_STATEMENT_CLASS, array('PDOStatement', array($pdo)));

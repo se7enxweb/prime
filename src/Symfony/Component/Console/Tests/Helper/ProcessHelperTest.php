@@ -23,7 +23,11 @@ use Symfony\Component\Process\ProcessBuilder;
 
 class ProcessHelperTest extends TestCase
 {
-    #[DataProvider('provideCommandsAndOutput')]    public function testVariousProcessRuns($expected, $cmd, $verbosity, $error)
+    /**
+     * @dataProvider provideCommandsAndOutput
+     */
+    #[DataProvider('provideCommandsAndOutput')]
+    public function testVariousProcessRuns($expected, $cmd, $verbosity, $error)
     {
         $helper = new ProcessHelper();
         $helper->setHelperSet(new HelperSet(array(new DebugFormatterHelper())));

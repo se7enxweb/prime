@@ -29,7 +29,11 @@ class GlobalVariablesTest extends TestCase
         $this->globals = new GlobalVariables($this->container);
     }
 
-    #[Group('legacy')]    public function testLegacyGetSecurity()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetSecurity()
     {
         $securityContext = $this->getMockBuilder('Symfony\Component\Security\Core\SecurityContextInterface')->getMock();
 
@@ -50,7 +54,11 @@ class GlobalVariablesTest extends TestCase
         $this->assertNull($this->globals->getUser());
     }
 
-    #[DataProvider('getUserProvider')]    public function testGetUser($user, $expectedUser)
+    /**
+     * @dataProvider getUserProvider
+     */
+    #[DataProvider('getUserProvider')]
+    public function testGetUser($user, $expectedUser)
     {
         $tokenStorage = $this->getMockBuilder('Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface')->getMock();
         $token = $this->getMockBuilder('Symfony\Component\Security\Core\Authentication\Token\TokenInterface')->getMock();

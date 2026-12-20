@@ -77,6 +77,9 @@ abstract class AbstractComparisonValidatorTestCase extends AbstractConstraintVal
         );
     }
 
+    /**
+     * @dataProvider provideInvalidConstraintOptions
+     */
     #[DataProvider('provideInvalidConstraintOptions')]
     public function testThrowsConstraintExceptionIfNoValueOrProperty($options)
     {
@@ -88,6 +91,7 @@ abstract class AbstractComparisonValidatorTestCase extends AbstractConstraintVal
     /**
      * @param mixed $dirtyValue
      * @param mixed $comparisonValue
+     * @dataProvider provideAllValidComparisons
      */
     #[DataProvider('provideAllValidComparisons')]
     public function testValidComparisonToValue($dirtyValue, $comparisonValue)
@@ -127,6 +131,7 @@ abstract class AbstractComparisonValidatorTestCase extends AbstractConstraintVal
      * @param mixed  $comparedValue
      * @param mixed  $comparedValueString
      * @param string $comparedValueType
+     * @dataProvider provideAllInvalidComparisons
      */
     #[DataProvider('provideAllInvalidComparisons')]
     public function testInvalidComparisonToValue($dirtyValue, $dirtyValueAsString, $comparedValue, $comparedValueString, $comparedValueType)

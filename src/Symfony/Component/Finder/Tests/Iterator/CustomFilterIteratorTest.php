@@ -26,7 +26,11 @@ class CustomFilterIteratorTest extends IteratorTestCase
         new CustomFilterIterator(new Iterator(), array('foo'));
     }
 
-    #[DataProvider('getAcceptData')]    public function testAccept($filters, $expected)
+    /**
+     * @dataProvider getAcceptData
+     */
+    #[DataProvider('getAcceptData')]
+    public function testAccept($filters, $expected)
     {
         $inner = new Iterator(array('test.php', 'test.py', 'foo.php'));
 

@@ -71,7 +71,11 @@ class FormPassTest extends TestCase
             'my.type2' => 'my.type2',
         ), $extDefinition->getArgument(1));
     }
-    #[Group('legacy')]    public function testUseCustomAliasIfSet()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testUseCustomAliasIfSet()
     {
         $container = new ContainerBuilder();
         $container->addCompilerPass(new FormPass());
@@ -139,7 +143,11 @@ class FormPassTest extends TestCase
             ),
         ), $extDefinition->getArgument(2));
     }
-    #[Group('legacy')]    public function testAliasOptionForTaggedTypeExtensions()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testAliasOptionForTaggedTypeExtensions()
     {
         $container = new ContainerBuilder();
         $container->addCompilerPass(new FormPass());
@@ -202,7 +210,11 @@ class FormPassTest extends TestCase
             'my.guesser2',
         ), $extDefinition->getArgument(3));
     }
-    #[DataProvider('privateTaggedServicesProvider')]    public function testPrivateTaggedServices($id, $tagName, $expectedExceptionMessage)
+    /**
+     * @dataProvider privateTaggedServicesProvider
+     */
+    #[DataProvider('privateTaggedServicesProvider')]
+    public function testPrivateTaggedServices($id, $tagName, $expectedExceptionMessage)
     {
         $container = new ContainerBuilder();
         $container->addCompilerPass(new FormPass());

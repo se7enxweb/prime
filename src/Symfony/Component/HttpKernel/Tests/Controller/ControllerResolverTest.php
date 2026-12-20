@@ -117,7 +117,11 @@ class ControllerResolverTest extends TestCase
         $this->assertSame('Symfony\Component\HttpKernel\Tests\Controller\some_controller_function', $controller);
     }
 
-    #[DataProvider('getUndefinedControllers')]    public function testGetControllerOnNonUndefinedFunction($controller)
+    /**
+     * @dataProvider getUndefinedControllers
+     */
+    #[DataProvider('getUndefinedControllers')]
+    public function testGetControllerOnNonUndefinedFunction($controller)
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -203,9 +207,10 @@ class ControllerResolverTest extends TestCase
         $this->assertEquals(array($request), $resolver->getArguments($request, $controller), '->getArguments() injects the request');
     }
 
-    #[RequiresPhp('5.6')]
     /**
+     * @requires PHP 5.6
      */
+    #[RequiresPhp('5.6')]
     public function testGetVariadicArguments()
     {
         $resolver = new ControllerResolver();
@@ -241,9 +246,10 @@ class ControllerResolverTest extends TestCase
         $resolver->getArguments($request, $controller);
     }
 
-    #[RequiresPhp('7.1')]
     /**
+     * @requires PHP 7.1
      */
+    #[RequiresPhp('7.1')]
     public function testGetNullableArguments()
     {
         $resolver = new ControllerResolver();
@@ -256,9 +262,10 @@ class ControllerResolverTest extends TestCase
         $this->assertEquals(array('foo', new \stdClass(), 'mandatory', 'value'), $resolver->getArguments($request, $controller));
     }
 
-    #[RequiresPhp('7.1')]
     /**
+     * @requires PHP 7.1
      */
+    #[RequiresPhp('7.1')]
     public function testGetNullableArgumentsWithDefaults()
     {
         $resolver = new ControllerResolver();

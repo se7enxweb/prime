@@ -54,7 +54,11 @@ class ValidatorExtensionTest extends TestCase
         $this->assertInstanceOf('Symfony\Component\Form\Extension\Validator\ValidatorTypeGuesser', $guesser);
     }
 
-    #[Group('legacy')]    public function test2Dot4ValidationApi()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function test2Dot4ValidationApi()
     {
         $factory = $this->getMockBuilder('Symfony\Component\Validator\Mapping\Factory\MetadataFactoryInterface')->getMock();
         $validator = $this->getMockBuilder('Symfony\Component\Validator\ValidatorInterface')->getMock();
@@ -86,7 +90,11 @@ class ValidatorExtensionTest extends TestCase
         $this->assertInstanceOf('Symfony\Component\Form\Extension\Validator\ValidatorTypeGuesser', $guesser);
     }
 
-    #[Group('legacy')]    public function testInvalidValidatorInterface()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testInvalidValidatorInterface()
     {
         $this->expectException(\Symfony\Component\Form\Exception\UnexpectedTypeException::class);
 

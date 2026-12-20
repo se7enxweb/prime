@@ -108,13 +108,21 @@ class SessionTest extends TestCase
         $this->assertEquals(1, $this->session->get('foo', 1));
     }
 
-    #[DataProvider('setProvider')]    public function testSet($key, $value)
+    /**
+     * @dataProvider setProvider
+     */
+    #[DataProvider('setProvider')]
+    public function testSet($key, $value)
     {
         $this->session->set($key, $value);
         $this->assertEquals($value, $this->session->get($key));
     }
 
-    #[DataProvider('setProvider')]    public function testHas($key, $value)
+    /**
+     * @dataProvider setProvider
+     */
+    #[DataProvider('setProvider')]
+    public function testHas($key, $value)
     {
         $this->session->set($key, $value);
         $this->assertTrue($this->session->has($key));
@@ -129,13 +137,21 @@ class SessionTest extends TestCase
         $this->assertEquals(array(), $this->session->all());
     }
 
-    #[DataProvider('setProvider')]    public function testAll($key, $value, $result)
+    /**
+     * @dataProvider setProvider
+     */
+    #[DataProvider('setProvider')]
+    public function testAll($key, $value, $result)
     {
         $this->session->set($key, $value);
         $this->assertEquals($result, $this->session->all());
     }
 
-    #[DataProvider('setProvider')]    public function testClear($key, $value)
+    /**
+     * @dataProvider setProvider
+     */
+    #[DataProvider('setProvider')]
+    public function testClear($key, $value)
     {
         $this->session->set('hi', 'fabien');
         $this->session->set($key, $value);
@@ -152,7 +168,11 @@ class SessionTest extends TestCase
         );
     }
 
-    #[DataProvider('setProvider')]    public function testRemove($key, $value)
+    /**
+     * @dataProvider setProvider
+     */
+    #[DataProvider('setProvider')]
+    public function testRemove($key, $value)
     {
         $this->session->set('hi.world', 'have a nice day');
         $this->session->set($key, $value);

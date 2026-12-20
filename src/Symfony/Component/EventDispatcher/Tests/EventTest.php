@@ -63,23 +63,39 @@ class EventTest extends TestCase
         $this->assertTrue($this->event->isPropagationStopped());
     }
 
-    #[Group('legacy')]    public function testLegacySetDispatcher()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySetDispatcher()
     {
         $this->event->setDispatcher($this->dispatcher);
         $this->assertSame($this->dispatcher, $this->event->getDispatcher());
     }
 
-    #[Group('legacy')]    public function testLegacyGetDispatcher()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetDispatcher()
     {
         $this->assertNull($this->event->getDispatcher());
     }
 
-    #[Group('legacy')]    public function testLegacyGetName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetName()
     {
         $this->assertNull($this->event->getName());
     }
 
-    #[Group('legacy')]    public function testLegacySetName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySetName()
     {
         $this->event->setName('foo');
         $this->assertEquals('foo', $this->event->getName());

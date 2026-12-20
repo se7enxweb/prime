@@ -53,6 +53,9 @@ class ArrayNodeTest extends TestCase
         );
     }
 
+    /**
+     * @dataProvider ignoreAndRemoveMatrixProvider
+     */
     #[DataProvider('ignoreAndRemoveMatrixProvider')]
     public function testIgnoreAndRemoveBehaviors($ignore, $remove, $expected, $message = '')
     {
@@ -66,7 +69,11 @@ class ArrayNodeTest extends TestCase
         $this->assertSame($expected, $result, $message);
     }
 
-    #[DataProvider('getPreNormalizationTests')]    public function testPreNormalize($denormalized, $normalized)
+    /**
+     * @dataProvider getPreNormalizationTests
+     */
+    #[DataProvider('getPreNormalizationTests')]
+    public function testPreNormalize($denormalized, $normalized)
     {
         $node = new ArrayNode('foo');
 
@@ -97,7 +104,11 @@ class ArrayNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getZeroNamedNodeExamplesData')]    public function testNodeNameCanBeZero($denormalized, $normalized)
+    /**
+     * @dataProvider getZeroNamedNodeExamplesData
+     */
+    #[DataProvider('getZeroNamedNodeExamplesData')]
+    public function testNodeNameCanBeZero($denormalized, $normalized)
     {
         $zeroNode = new ArrayNode(0);
         $zeroNode->addChild(new ScalarNode('name'));
@@ -141,7 +152,11 @@ class ArrayNodeTest extends TestCase
         );
     }
 
-    #[DataProvider('getPreNormalizedNormalizedOrderedData')]    public function testChildrenOrderIsMaintainedOnNormalizeValue($prenormalized, $normalized)
+    /**
+     * @dataProvider getPreNormalizedNormalizedOrderedData
+     */
+    #[DataProvider('getPreNormalizedNormalizedOrderedData')]
+    public function testChildrenOrderIsMaintainedOnNormalizeValue($prenormalized, $normalized)
     {
         $scalar1 = new ScalarNode('1');
         $scalar2 = new ScalarNode('2');

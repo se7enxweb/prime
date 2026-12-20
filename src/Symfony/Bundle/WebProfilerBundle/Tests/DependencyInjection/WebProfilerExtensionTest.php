@@ -73,7 +73,11 @@ class WebProfilerExtensionTest extends TestCase
         $this->kernel = null;
     }
 
-    #[DataProvider('getDebugModes')]    public function testDefaultConfig($debug)
+    /**
+     * @dataProvider getDebugModes
+     */
+    #[DataProvider('getDebugModes')]
+    public function testDefaultConfig($debug)
     {
         $this->container->setParameter('kernel.debug', $debug);
 
@@ -85,7 +89,11 @@ class WebProfilerExtensionTest extends TestCase
         $this->assertSaneContainer($this->getDumpedContainer());
     }
 
-    #[DataProvider('getDebugModes')]    public function testToolbarConfig($toolbarEnabled, $interceptRedirects, $listenerInjected, $listenerEnabled)
+    /**
+     * @dataProvider getDebugModes
+     */
+    #[DataProvider('getDebugModes')]
+    public function testToolbarConfig($toolbarEnabled, $interceptRedirects, $listenerInjected, $listenerEnabled)
     {
         $extension = new WebProfilerExtension();
         $extension->load(array(array('toolbar' => $toolbarEnabled, 'intercept_redirects' => $interceptRedirects)), $this->container);

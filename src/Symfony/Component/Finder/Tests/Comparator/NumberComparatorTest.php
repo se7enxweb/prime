@@ -18,7 +18,11 @@ use Symfony\Component\Finder\Comparator\NumberComparator;
 
 class NumberComparatorTest extends TestCase
 {
-    #[DataProvider('getConstructorTestData')]    public function testConstructor($successes, $failures)
+    /**
+     * @dataProvider getConstructorTestData
+     */
+    #[DataProvider('getConstructorTestData')]
+    public function testConstructor($successes, $failures)
     {
         foreach ($successes as $s) {
             new NumberComparator($s);
@@ -34,7 +38,11 @@ class NumberComparatorTest extends TestCase
         }
     }
 
-    #[DataProvider('getTestData')]    public function testTest($test, $match, $noMatch)
+    /**
+     * @dataProvider getTestData
+     */
+    #[DataProvider('getTestData')]
+    public function testTest($test, $match, $noMatch)
     {
         $c = new NumberComparator($test);
 

@@ -84,24 +84,40 @@ class PropertyAccessorTest extends TestCase
         );
     }
 
-    #[DataProvider('getValidPropertyPaths')]    public function testGetValue($objectOrArray, $path, $value)
+    /**
+     * @dataProvider getValidPropertyPaths
+     */
+    #[DataProvider('getValidPropertyPaths')]
+    public function testGetValue($objectOrArray, $path, $value)
     {
         $this->assertSame($value, $this->propertyAccessor->getValue($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingProperty')]    public function testGetValueThrowsExceptionIfPropertyNotFound($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingProperty
+     */
+    #[DataProvider('getPathsWithMissingProperty')]
+    public function testGetValueThrowsExceptionIfPropertyNotFound($objectOrArray, $path)
     {
         $this->expectException(\Symfony\Component\PropertyAccess\Exception\NoSuchPropertyException::class);
 
         $this->propertyAccessor->getValue($objectOrArray, $path);
     }
 
-    #[DataProvider('getPathsWithMissingIndex')]    public function testGetValueThrowsNoExceptionIfIndexNotFound($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingIndex
+     */
+    #[DataProvider('getPathsWithMissingIndex')]
+    public function testGetValueThrowsNoExceptionIfIndexNotFound($objectOrArray, $path)
     {
         $this->assertNull($this->propertyAccessor->getValue($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingIndex')]    public function testGetValueThrowsExceptionIfIndexNotFoundAndIndexExceptionsEnabled($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingIndex
+     */
+    #[DataProvider('getPathsWithMissingIndex')]
+    public function testGetValueThrowsExceptionIfIndexNotFoundAndIndexExceptionsEnabled($objectOrArray, $path)
     {
         $this->expectException(\Symfony\Component\PropertyAccess\Exception\NoSuchIndexException::class);
 
@@ -185,7 +201,11 @@ class PropertyAccessorTest extends TestCase
         $this->assertSame('constant value', $this->propertyAccessor->getValue(new TestClassMagicCall('Bernhard'), 'constantMagicCallProperty'));
     }
 
-    #[DataProvider('getPathsWithUnexpectedType')]    public function testGetValueThrowsExceptionIfNotObjectOrArray($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithUnexpectedType
+     */
+    #[DataProvider('getPathsWithUnexpectedType')]
+    public function testGetValueThrowsExceptionIfNotObjectOrArray($objectOrArray, $path)
     {
         $this->expectException(\Symfony\Component\PropertyAccess\Exception\UnexpectedTypeException::class);
         $this->expectExceptionMessage('PropertyAccessor requires a graph of objects or arrays to operate on');
@@ -193,28 +213,44 @@ class PropertyAccessorTest extends TestCase
         $this->propertyAccessor->getValue($objectOrArray, $path);
     }
 
-    #[DataProvider('getValidPropertyPaths')]    public function testSetValue($objectOrArray, $path)
+    /**
+     * @dataProvider getValidPropertyPaths
+     */
+    #[DataProvider('getValidPropertyPaths')]
+    public function testSetValue($objectOrArray, $path)
     {
         $this->propertyAccessor->setValue($objectOrArray, $path, 'Updated');
 
         $this->assertSame('Updated', $this->propertyAccessor->getValue($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingProperty')]    public function testSetValueThrowsExceptionIfPropertyNotFound($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingProperty
+     */
+    #[DataProvider('getPathsWithMissingProperty')]
+    public function testSetValueThrowsExceptionIfPropertyNotFound($objectOrArray, $path)
     {
         $this->expectException(\Symfony\Component\PropertyAccess\Exception\NoSuchPropertyException::class);
 
         $this->propertyAccessor->setValue($objectOrArray, $path, 'Updated');
     }
 
-    #[DataProvider('getPathsWithMissingIndex')]    public function testSetValueThrowsNoExceptionIfIndexNotFound($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingIndex
+     */
+    #[DataProvider('getPathsWithMissingIndex')]
+    public function testSetValueThrowsNoExceptionIfIndexNotFound($objectOrArray, $path)
     {
         $this->propertyAccessor->setValue($objectOrArray, $path, 'Updated');
 
         $this->assertSame('Updated', $this->propertyAccessor->getValue($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingIndex')]    public function testSetValueThrowsNoExceptionIfIndexNotFoundAndIndexExceptionsEnabled($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingIndex
+     */
+    #[DataProvider('getPathsWithMissingIndex')]
+    public function testSetValueThrowsNoExceptionIfIndexNotFoundAndIndexExceptionsEnabled($objectOrArray, $path)
     {
         $this->propertyAccessor = new PropertyAccessor(false, true);
         $this->propertyAccessor->setValue($objectOrArray, $path, 'Updated');
@@ -275,7 +311,11 @@ class PropertyAccessorTest extends TestCase
         $this->assertEquals('Updated', $author->__call('getMagicCallProperty', array()));
     }
 
-    #[DataProvider('getPathsWithUnexpectedType')]    public function testSetValueThrowsExceptionIfNotObjectOrArray($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithUnexpectedType
+     */
+    #[DataProvider('getPathsWithUnexpectedType')]
+    public function testSetValueThrowsExceptionIfNotObjectOrArray($objectOrArray, $path)
     {
         $this->expectException(\Symfony\Component\PropertyAccess\Exception\UnexpectedTypeException::class);
         $this->expectExceptionMessage('PropertyAccessor requires a graph of objects or arrays to operate on');
@@ -289,23 +329,39 @@ class PropertyAccessorTest extends TestCase
         $this->assertNull($this->propertyAccessor->getValue(array('index' => array('nullable' => null)), '[index][nullable]'));
     }
 
-    #[DataProvider('getValidPropertyPaths')]    public function testIsReadable($objectOrArray, $path)
+    /**
+     * @dataProvider getValidPropertyPaths
+     */
+    #[DataProvider('getValidPropertyPaths')]
+    public function testIsReadable($objectOrArray, $path)
     {
         $this->assertTrue($this->propertyAccessor->isReadable($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingProperty')]    public function testIsReadableReturnsFalseIfPropertyNotFound($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingProperty
+     */
+    #[DataProvider('getPathsWithMissingProperty')]
+    public function testIsReadableReturnsFalseIfPropertyNotFound($objectOrArray, $path)
     {
         $this->assertFalse($this->propertyAccessor->isReadable($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingIndex')]    public function testIsReadableReturnsTrueIfIndexNotFound($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingIndex
+     */
+    #[DataProvider('getPathsWithMissingIndex')]
+    public function testIsReadableReturnsTrueIfIndexNotFound($objectOrArray, $path)
     {
         // Non-existing indices can be read. In this case, null is returned
         $this->assertTrue($this->propertyAccessor->isReadable($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingIndex')]    public function testIsReadableReturnsFalseIfIndexNotFoundAndIndexExceptionsEnabled($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingIndex
+     */
+    #[DataProvider('getPathsWithMissingIndex')]
+    public function testIsReadableReturnsFalseIfIndexNotFoundAndIndexExceptionsEnabled($objectOrArray, $path)
     {
         $this->propertyAccessor = new PropertyAccessor(false, true);
 
@@ -330,28 +386,48 @@ class PropertyAccessorTest extends TestCase
         $this->assertTrue($this->propertyAccessor->isReadable(new TestClassMagicCall('Bernhard'), 'magicCallProperty'));
     }
 
-    #[DataProvider('getPathsWithUnexpectedType')]    public function testIsReadableReturnsFalseIfNotObjectOrArray($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithUnexpectedType
+     */
+    #[DataProvider('getPathsWithUnexpectedType')]
+    public function testIsReadableReturnsFalseIfNotObjectOrArray($objectOrArray, $path)
     {
         $this->assertFalse($this->propertyAccessor->isReadable($objectOrArray, $path));
     }
 
-    #[DataProvider('getValidPropertyPaths')]    public function testIsWritable($objectOrArray, $path)
+    /**
+     * @dataProvider getValidPropertyPaths
+     */
+    #[DataProvider('getValidPropertyPaths')]
+    public function testIsWritable($objectOrArray, $path)
     {
         $this->assertTrue($this->propertyAccessor->isWritable($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingProperty')]    public function testIsWritableReturnsFalseIfPropertyNotFound($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingProperty
+     */
+    #[DataProvider('getPathsWithMissingProperty')]
+    public function testIsWritableReturnsFalseIfPropertyNotFound($objectOrArray, $path)
     {
         $this->assertFalse($this->propertyAccessor->isWritable($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingIndex')]    public function testIsWritableReturnsTrueIfIndexNotFound($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingIndex
+     */
+    #[DataProvider('getPathsWithMissingIndex')]
+    public function testIsWritableReturnsTrueIfIndexNotFound($objectOrArray, $path)
     {
         // Non-existing indices can be written. Arrays are created on-demand.
         $this->assertTrue($this->propertyAccessor->isWritable($objectOrArray, $path));
     }
 
-    #[DataProvider('getPathsWithMissingIndex')]    public function testIsWritableReturnsTrueIfIndexNotFoundAndIndexExceptionsEnabled($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithMissingIndex
+     */
+    #[DataProvider('getPathsWithMissingIndex')]
+    public function testIsWritableReturnsTrueIfIndexNotFoundAndIndexExceptionsEnabled($objectOrArray, $path)
     {
         $this->propertyAccessor = new PropertyAccessor(false, true);
 
@@ -376,7 +452,11 @@ class PropertyAccessorTest extends TestCase
         $this->assertTrue($this->propertyAccessor->isWritable(new TestClassMagicCall('Bernhard'), 'magicCallProperty'));
     }
 
-    #[DataProvider('getPathsWithUnexpectedType')]    public function testIsWritableReturnsFalseIfNotObjectOrArray($objectOrArray, $path)
+    /**
+     * @dataProvider getPathsWithUnexpectedType
+     */
+    #[DataProvider('getPathsWithUnexpectedType')]
+    public function testIsWritableReturnsFalseIfNotObjectOrArray($objectOrArray, $path)
     {
         $this->assertFalse($this->propertyAccessor->isWritable($objectOrArray, $path));
     }
@@ -454,7 +534,11 @@ class PropertyAccessorTest extends TestCase
         );
     }
 
-    #[DataProvider('getReferenceChainObjectsForSetValue')]    public function testSetValueForReferenceChainIssue($object, $path, $value)
+    /**
+     * @dataProvider getReferenceChainObjectsForSetValue
+     */
+    #[DataProvider('getReferenceChainObjectsForSetValue')]
+    public function testSetValueForReferenceChainIssue($object, $path, $value)
     {
         $this->propertyAccessor->setValue($object, $path, $value);
 
@@ -470,7 +554,11 @@ class PropertyAccessorTest extends TestCase
         );
     }
 
-    #[DataProvider('getReferenceChainObjectsForIsWritable')]    public function testIsWritableForReferenceChainIssue($object, $path, $value)
+    /**
+     * @dataProvider getReferenceChainObjectsForIsWritable
+     */
+    #[DataProvider('getReferenceChainObjectsForIsWritable')]
+    public function testIsWritableForReferenceChainIssue($object, $path, $value)
     {
         $this->assertEquals($value, $this->propertyAccessor->isWritable($object, $path));
     }
@@ -530,10 +618,11 @@ class PropertyAccessorTest extends TestCase
         $this->propertyAccessor->setValue($object, 'countable', 'This is a string, \Countable expected.');
     }
 
-    #[RequiresPhp('7')]
     /**
      *
+     * @requires PHP 7
      */
+    #[RequiresPhp('7')]
     public function testDoNotDiscardReturnTypeError()
     {
         $this->expectException(\TypeError::class);
@@ -543,10 +632,11 @@ class PropertyAccessorTest extends TestCase
         $this->propertyAccessor->setValue($object, 'foos', array(new \DateTime()));
     }
 
-    #[RequiresPhp('7')]
     /**
      *
+     * @requires PHP 7
      */
+    #[RequiresPhp('7')]
     public function testDoNotDiscardReturnTypeErrorWhenWriterMethodIsMisconfigured()
     {
         $this->expectException(\TypeError::class);

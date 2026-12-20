@@ -18,9 +18,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\TwigBundle\Extension\AssetsExtension;
 use Symfony\Bundle\TwigBundle\Tests\TestCase;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class LegacyAssetsExtensionTest extends TestCase
 {
     protected function setUp(): void
@@ -30,7 +31,11 @@ class LegacyAssetsExtensionTest extends TestCase
         }
     }
 
-    #[DataProvider('provideGetAssetUrlArguments')]    public function testGetAssetUrl($path, $packageName, $absolute, $relativeUrl, $expectedUrl, $scheme, $host, $httpPort, $httpsPort)
+    /**
+     * @dataProvider provideGetAssetUrlArguments
+     */
+    #[DataProvider('provideGetAssetUrlArguments')]
+    public function testGetAssetUrl($path, $packageName, $absolute, $relativeUrl, $expectedUrl, $scheme, $host, $httpPort, $httpsPort)
     {
         $helper = $this->createHelperMock($path, $packageName, $relativeUrl);
         $container = $this->createContainerMock($helper);

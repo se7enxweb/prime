@@ -71,7 +71,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getTenToTwenty')]    public function testValidValuesMin($value)
+    /**
+     * @dataProvider getTenToTwenty
+     */
+    #[DataProvider('getTenToTwenty')]
+    public function testValidValuesMin($value)
     {
         $constraint = new Range(array('min' => 10));
         $this->validator->validate($value, $constraint);
@@ -79,7 +83,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getTenToTwenty')]    public function testValidValuesMax($value)
+    /**
+     * @dataProvider getTenToTwenty
+     */
+    #[DataProvider('getTenToTwenty')]
+    public function testValidValuesMax($value)
     {
         $constraint = new Range(array('max' => 20));
         $this->validator->validate($value, $constraint);
@@ -87,7 +95,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getTenToTwenty')]    public function testValidValuesMinMax($value)
+    /**
+     * @dataProvider getTenToTwenty
+     */
+    #[DataProvider('getTenToTwenty')]
+    public function testValidValuesMinMax($value)
     {
         $constraint = new Range(array('min' => 10, 'max' => 20));
         $this->validator->validate($value, $constraint);
@@ -95,7 +107,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getLessThanTen')]    public function testInvalidValuesMin($value, $formattedValue)
+    /**
+     * @dataProvider getLessThanTen
+     */
+    #[DataProvider('getLessThanTen')]
+    public function testInvalidValuesMin($value, $formattedValue)
     {
         $constraint = new Range(array(
             'min' => 10,
@@ -111,7 +127,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getMoreThanTwenty')]    public function testInvalidValuesMax($value, $formattedValue)
+    /**
+     * @dataProvider getMoreThanTwenty
+     */
+    #[DataProvider('getMoreThanTwenty')]
+    public function testInvalidValuesMax($value, $formattedValue)
     {
         $constraint = new Range(array(
             'max' => 20,
@@ -127,7 +147,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getMoreThanTwenty')]    public function testInvalidValuesCombinedMax($value, $formattedValue)
+    /**
+     * @dataProvider getMoreThanTwenty
+     */
+    #[DataProvider('getMoreThanTwenty')]
+    public function testInvalidValuesCombinedMax($value, $formattedValue)
     {
         $constraint = new Range(array(
             'min' => 10,
@@ -145,7 +169,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getLessThanTen')]    public function testInvalidValuesCombinedMin($value, $formattedValue)
+    /**
+     * @dataProvider getLessThanTen
+     */
+    #[DataProvider('getLessThanTen')]
+    public function testInvalidValuesCombinedMin($value, $formattedValue)
     {
         $constraint = new Range(array(
             'min' => 10,
@@ -228,7 +256,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
         return $tests;
     }
 
-    #[DataProvider('getTenthToTwentiethMarch2014')]    public function testValidDatesMin($value)
+    /**
+     * @dataProvider getTenthToTwentiethMarch2014
+     */
+    #[DataProvider('getTenthToTwentiethMarch2014')]
+    public function testValidDatesMin($value)
     {
         $constraint = new Range(array('min' => 'March 10, 2014'));
         $this->validator->validate($value, $constraint);
@@ -236,7 +268,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getTenthToTwentiethMarch2014')]    public function testValidDatesMax($value)
+    /**
+     * @dataProvider getTenthToTwentiethMarch2014
+     */
+    #[DataProvider('getTenthToTwentiethMarch2014')]
+    public function testValidDatesMax($value)
     {
         $constraint = new Range(array('max' => 'March 20, 2014'));
         $this->validator->validate($value, $constraint);
@@ -244,7 +280,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getTenthToTwentiethMarch2014')]    public function testValidDatesMinMax($value)
+    /**
+     * @dataProvider getTenthToTwentiethMarch2014
+     */
+    #[DataProvider('getTenthToTwentiethMarch2014')]
+    public function testValidDatesMinMax($value)
     {
         $constraint = new Range(array('min' => 'March 10, 2014', 'max' => 'March 20, 2014'));
         $this->validator->validate($value, $constraint);
@@ -252,7 +292,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getSoonerThanTenthMarch2014')]    public function testInvalidDatesMin($value, $dateTimeAsString)
+    /**
+     * @dataProvider getSoonerThanTenthMarch2014
+     */
+    #[DataProvider('getSoonerThanTenthMarch2014')]
+    public function testInvalidDatesMin($value, $dateTimeAsString)
     {
         // Conversion of dates to string differs between ICU versions
         // Make sure we have the correct version loaded
@@ -272,7 +316,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getLaterThanTwentiethMarch2014')]    public function testInvalidDatesMax($value, $dateTimeAsString)
+    /**
+     * @dataProvider getLaterThanTwentiethMarch2014
+     */
+    #[DataProvider('getLaterThanTwentiethMarch2014')]
+    public function testInvalidDatesMax($value, $dateTimeAsString)
     {
         // Conversion of dates to string differs between ICU versions
         // Make sure we have the correct version loaded
@@ -292,7 +340,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getLaterThanTwentiethMarch2014')]    public function testInvalidDatesCombinedMax($value, $dateTimeAsString)
+    /**
+     * @dataProvider getLaterThanTwentiethMarch2014
+     */
+    #[DataProvider('getLaterThanTwentiethMarch2014')]
+    public function testInvalidDatesCombinedMax($value, $dateTimeAsString)
     {
         // Conversion of dates to string differs between ICU versions
         // Make sure we have the correct version loaded
@@ -314,7 +366,11 @@ class RangeValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getSoonerThanTenthMarch2014')]    public function testInvalidDatesCombinedMin($value, $dateTimeAsString)
+    /**
+     * @dataProvider getSoonerThanTenthMarch2014
+     */
+    #[DataProvider('getSoonerThanTenthMarch2014')]
+    public function testInvalidDatesCombinedMin($value, $dateTimeAsString)
     {
         // Conversion of dates to string differs between ICU versions
         // Make sure we have the correct version loaded

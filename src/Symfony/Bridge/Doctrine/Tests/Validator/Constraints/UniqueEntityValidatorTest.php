@@ -378,7 +378,11 @@ class UniqueEntityValidatorTest extends AbstractConstraintValidatorTest
 
         $this->assertNoViolation();
     }
-    #[DataProvider('resultTypesProvider')]    public function testValidateResultTypes($entity1, $result)
+    /**
+     * @dataProvider resultTypesProvider
+     */
+    #[DataProvider('resultTypesProvider')]
+    public function testValidateResultTypes($entity1, $result)
     {
         $constraint = new UniqueEntity(array(
             'message' => 'myMessage',

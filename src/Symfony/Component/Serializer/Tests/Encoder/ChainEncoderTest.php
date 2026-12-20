@@ -87,7 +87,11 @@ class ChainEncoderTest extends TestCase
         $this->assertTrue($this->chainEncoder->needsNormalization(self::FORMAT_2));
     }
 
-    #[DataProvider('booleanProvider')]    public function testNeedsNormalizationChainNormalizationAware($bool)
+    /**
+     * @dataProvider booleanProvider
+     */
+    #[DataProvider('booleanProvider')]
+    public function testNeedsNormalizationChainNormalizationAware($bool)
     {
         $chainEncoder = $this
             ->getMockBuilder('Symfony\Component\Serializer\Tests\Encoder\ChainNormalizationAwareEncoder')

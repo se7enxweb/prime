@@ -28,7 +28,11 @@ class RouteTest extends TestCase
         $route = new Route(array('foo' => 'bar'));
     }
 
-    #[DataProvider('getValidParameters')]    public function testRouteParameters($parameter, $value, $getter)
+    /**
+     * @dataProvider getValidParameters
+     */
+    #[DataProvider('getValidParameters')]
+    public function testRouteParameters($parameter, $value, $getter)
     {
         $route = new Route(array($parameter => $value));
         $this->assertEquals($route->$getter(), $value);
@@ -49,7 +53,11 @@ class RouteTest extends TestCase
         );
     }
 
-    #[Group('legacy')]    public function testLegacyGetPattern()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyGetPattern()
     {
         $route = new Route(array('value' => '/Blog'));
         $this->assertEquals($route->getPattern(), '/Blog');

@@ -197,7 +197,11 @@ class SimpleFormTest extends AbstractFormTest
         $this->assertFalse($child->isRequired());
     }
 
-    #[DataProvider('getDisabledStates')]    public function testAlwaysDisabledIfParentDisabled($parentDisabled, $disabled, $result)
+    /**
+     * @dataProvider getDisabledStates
+     */
+    #[DataProvider('getDisabledStates')]
+    public function testAlwaysDisabledIfParentDisabled($parentDisabled, $disabled, $result)
     {
         $parent = $this->getBuilder()->setDisabled($parentDisabled)->getForm();
         $child = $this->getBuilder()->setDisabled($disabled)->getForm();
@@ -753,7 +757,11 @@ $this->assertSame($view, $form->createView());
 $this->assertSame($view, $form->createView($parentView));
     }
 
-    #[Group('legacy')]    public function testGetErrorsAsString()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testGetErrorsAsString()
     {
 $this->form->addError(new FormError('Error!'));
 

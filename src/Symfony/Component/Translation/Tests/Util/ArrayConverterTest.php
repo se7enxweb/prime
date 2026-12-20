@@ -18,7 +18,11 @@ use Symfony\Component\Translation\Util\ArrayConverter;
 
 class ArrayConverterTest extends TestCase
 {
-    #[DataProvider('messagesData')]    public function testDump($input, $expectedOutput)
+    /**
+     * @dataProvider messagesData
+     */
+    #[DataProvider('messagesData')]
+    public function testDump($input, $expectedOutput)
     {
         $this->assertEquals($expectedOutput, ArrayConverter::expandToTree($input));
     }

@@ -157,7 +157,11 @@ class StringUtilTest extends TestCase
         );
     }
 
-    #[DataProvider('singularifyProvider')]    public function testSingularify($plural, $singular)
+    /**
+     * @dataProvider singularifyProvider
+     */
+    #[DataProvider('singularifyProvider')]
+    public function testSingularify($plural, $singular)
     {
         $single = StringUtil::singularify($plural);
         if (\is_string($singular) && \is_array($single)) {

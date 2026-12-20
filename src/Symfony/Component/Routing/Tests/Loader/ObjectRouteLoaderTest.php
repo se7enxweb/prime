@@ -42,7 +42,11 @@ class ObjectRouteLoaderTest extends TestCase
         $this->assertNotEmpty($actualRoutes->getResources());
     }
 
-    #[DataProvider('getBadResourceStrings')]    public function testExceptionWithoutSyntax($resourceString)
+    /**
+     * @dataProvider getBadResourceStrings
+     */
+    #[DataProvider('getBadResourceStrings')]
+    public function testExceptionWithoutSyntax($resourceString)
     {
         $this->expectException(\InvalidArgumentException::class);
 

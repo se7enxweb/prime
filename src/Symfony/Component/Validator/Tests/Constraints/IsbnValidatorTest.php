@@ -154,7 +154,11 @@ class IsbnValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), $constraint);
     }
 
-    #[DataProvider('getValidIsbn10')]    public function testValidIsbn10($isbn)
+    /**
+     * @dataProvider getValidIsbn10
+     */
+    #[DataProvider('getValidIsbn10')]
+    public function testValidIsbn10($isbn)
     {
         $constraint = new Isbn(array(
             'type' => 'isbn10',
@@ -165,7 +169,11 @@ class IsbnValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getInvalidIsbn10')]    public function testInvalidIsbn10($isbn, $code)
+    /**
+     * @dataProvider getInvalidIsbn10
+     */
+    #[DataProvider('getInvalidIsbn10')]
+    public function testInvalidIsbn10($isbn, $code)
     {
         $constraint = new Isbn(array(
             'type' => 'isbn10',
@@ -180,7 +188,11 @@ class IsbnValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getValidIsbn13')]    public function testValidIsbn13($isbn)
+    /**
+     * @dataProvider getValidIsbn13
+     */
+    #[DataProvider('getValidIsbn13')]
+    public function testValidIsbn13($isbn)
     {
         $constraint = new Isbn(array('type' => 'isbn13'));
 
@@ -189,7 +201,11 @@ class IsbnValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getInvalidIsbn13')]    public function testInvalidIsbn13($isbn, $code)
+    /**
+     * @dataProvider getInvalidIsbn13
+     */
+    #[DataProvider('getInvalidIsbn13')]
+    public function testInvalidIsbn13($isbn, $code)
     {
         $constraint = new Isbn(array(
             'type' => 'isbn13',
@@ -204,7 +220,11 @@ class IsbnValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getValidIsbn')]    public function testValidIsbnAny($isbn)
+    /**
+     * @dataProvider getValidIsbn
+     */
+    #[DataProvider('getValidIsbn')]
+    public function testValidIsbnAny($isbn)
     {
         $constraint = new Isbn();
 
@@ -213,7 +233,11 @@ class IsbnValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('getInvalidIsbn10')]    public function testInvalidIsbnAnyIsbn10($isbn, $code)
+    /**
+     * @dataProvider getInvalidIsbn10
+     */
+    #[DataProvider('getInvalidIsbn10')]
+    public function testInvalidIsbnAnyIsbn10($isbn, $code)
     {
         $constraint = new Isbn(array(
             'bothIsbnMessage' => 'myMessage',
@@ -232,7 +256,11 @@ class IsbnValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('getInvalidIsbn13')]    public function testInvalidIsbnAnyIsbn13($isbn, $code)
+    /**
+     * @dataProvider getInvalidIsbn13
+     */
+    #[DataProvider('getInvalidIsbn13')]
+    public function testInvalidIsbnAnyIsbn13($isbn, $code)
     {
         $constraint = new Isbn(array(
             'bothIsbnMessage' => 'myMessage',

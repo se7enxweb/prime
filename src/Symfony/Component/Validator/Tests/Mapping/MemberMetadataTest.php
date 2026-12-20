@@ -38,7 +38,11 @@ class MemberMetadataTest extends TestCase
         $this->metadata = null;
     }
 
-    #[Group('legacy')]    public function testLegacyAddValidSetsMemberToCascaded()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAddValidSetsMemberToCascaded()
     {
         $result = $this->metadata->addConstraint(new Valid());
 
@@ -47,7 +51,11 @@ class MemberMetadataTest extends TestCase
         $this->assertTrue($this->metadata->isCascaded());
     }
 
-    #[Group('legacy')]    public function testLegacyAddOtherConstraintDoesNotSetMemberToCascaded()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyAddOtherConstraintDoesNotSetMemberToCascaded()
     {
         $result = $this->metadata->addConstraint($constraint = new ConstraintA());
 
@@ -82,7 +90,11 @@ class MemberMetadataTest extends TestCase
         $this->assertEquals($this->metadata, $metadata);
     }
 
-    #[Group('legacy')]    public function testLegacySerializeCollectionCascadedDeeply()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacySerializeCollectionCascadedDeeply()
     {
         $this->metadata->addConstraint(new Valid(array('traverse' => true)));
 

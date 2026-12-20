@@ -64,7 +64,11 @@ class InlineServiceDefinitionsPassTest extends TestCase
         $this->assertSame($ref, $arguments[0]);
     }
 
-    #[Group('legacy')]    public function testProcessDoesNotInlineWhenAliasedServiceIsNotOfPrototypeScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessDoesNotInlineWhenAliasedServiceIsNotOfPrototypeScope()
     {
         $container = new ContainerBuilder();
         $container
@@ -113,7 +117,11 @@ class InlineServiceDefinitionsPassTest extends TestCase
         $this->assertNotSame($container->getDefinition('bar'), $arguments[2]);
     }
 
-    #[Group('legacy')]    public function testProcessDoesInlineServiceOfPrototypeScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessDoesInlineServiceOfPrototypeScope()
     {
         $container = new ContainerBuilder();
         $container
@@ -240,7 +248,11 @@ class InlineServiceDefinitionsPassTest extends TestCase
         $this->assertSame($ref, $args[0]);
     }
 
-    #[Group('legacy')]    public function testProcessInlinesOnlyIfSameScope()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testProcessInlinesOnlyIfSameScope()
     {
         $container = new ContainerBuilder();
 

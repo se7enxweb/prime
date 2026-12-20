@@ -17,9 +17,10 @@ use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\CssSelector\CssSelector;
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class CssSelectorTest extends TestCase
 {
     public function testCssToXPath()

@@ -55,14 +55,22 @@ $form = $this->createForm(array('constraints' => $valid = new Valid()));
 $this->assertSame(array($valid), $form->getConfig()->getOption('constraints'));
     }
 
-    #[Group('legacy')]    public function testCascadeValidationCanBeSetToTrue()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCascadeValidationCanBeSetToTrue()
     {
         $form = $this->createForm(array('cascade_validation' => true));
 
         $this->assertTrue($form->getConfig()->getOption('cascade_validation'));
     }
 
-    #[Group('legacy')]    public function testCascadeValidationCanBeSetToFalse()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCascadeValidationCanBeSetToFalse()
     {
         $form = $this->createForm(array('cascade_validation' => false));
 

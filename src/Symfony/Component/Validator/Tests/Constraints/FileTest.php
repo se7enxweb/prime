@@ -19,7 +19,11 @@ use Symfony\Component\Validator\Exception\ConstraintDefinitionException;
 
 class FileTest extends TestCase
 {
-    #[DataProvider('provideValidSizes')]    public function testMaxSize($maxSize, $bytes, $binaryFormat)
+    /**
+     * @dataProvider provideValidSizes
+     */
+    #[DataProvider('provideValidSizes')]
+    public function testMaxSize($maxSize, $bytes, $binaryFormat)
     {
         $file = new File(array('maxSize' => $maxSize));
 
@@ -37,7 +41,11 @@ class FileTest extends TestCase
         $this->assertFalse($file->__isset('toto'));
     }
 
-    #[DataProvider('provideValidSizes')]    public function testMaxSizeCanBeSetAfterInitialization($maxSize, $bytes, $binaryFormat)
+    /**
+     * @dataProvider provideValidSizes
+     */
+    #[DataProvider('provideValidSizes')]
+    public function testMaxSizeCanBeSetAfterInitialization($maxSize, $bytes, $binaryFormat)
     {
         $file = new File();
         $file->maxSize = $maxSize;
@@ -46,7 +54,11 @@ class FileTest extends TestCase
         $this->assertSame($binaryFormat, $file->binaryFormat);
     }
 
-    #[DataProvider('provideInvalidSizes')]    public function testInvalidValueForMaxSizeThrowsExceptionAfterInitialization($maxSize)
+    /**
+     * @dataProvider provideInvalidSizes
+     */
+    #[DataProvider('provideInvalidSizes')]
+    public function testInvalidValueForMaxSizeThrowsExceptionAfterInitialization($maxSize)
     {
         $this->expectException(\Symfony\Component\Validator\Exception\ConstraintDefinitionException::class);
 
@@ -54,7 +66,11 @@ class FileTest extends TestCase
         $file->maxSize = $maxSize;
     }
 
-    #[DataProvider('provideInvalidSizes')]    public function testMaxSizeCannotBeSetToInvalidValueAfterInitialization($maxSize)
+    /**
+     * @dataProvider provideInvalidSizes
+     */
+    #[DataProvider('provideInvalidSizes')]
+    public function testMaxSizeCannotBeSetToInvalidValueAfterInitialization($maxSize)
     {
         $file = new File(array('maxSize' => 1000));
 
@@ -66,7 +82,11 @@ class FileTest extends TestCase
         $this->assertSame(1000, $file->maxSize);
     }
 
-    #[DataProvider('provideInValidSizes')]    public function testInvalidMaxSize($maxSize)
+    /**
+     * @dataProvider provideInValidSizes
+     */
+    #[DataProvider('provideInValidSizes')]
+    public function testInvalidMaxSize($maxSize)
     {
         $this->expectException(\Symfony\Component\Validator\Exception\ConstraintDefinitionException::class);
 
@@ -101,7 +121,11 @@ class FileTest extends TestCase
         );
     }
 
-    #[DataProvider('provideFormats')]    public function testBinaryFormat($maxSize, $guessedFormat, $binaryFormat)
+    /**
+     * @dataProvider provideFormats
+     */
+    #[DataProvider('provideFormats')]
+    public function testBinaryFormat($maxSize, $guessedFormat, $binaryFormat)
     {
         $file = new File(array('maxSize' => $maxSize, 'binaryFormat' => $guessedFormat));
 

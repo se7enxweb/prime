@@ -163,7 +163,11 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('provideMaxSizeExceededTests')]    public function testMaxSizeExceeded($bytesWritten, $limit, $sizeAsString, $limitAsString, $suffix)
+    /**
+     * @dataProvider provideMaxSizeExceededTests
+     */
+    #[DataProvider('provideMaxSizeExceededTests')]
+    public function testMaxSizeExceeded($bytesWritten, $limit, $sizeAsString, $limitAsString, $suffix)
     {
         fseek($this->file, $bytesWritten - 1, SEEK_SET);
         fwrite($this->file, '0');
@@ -208,7 +212,11 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('provideMaxSizeNotExceededTests')]    public function testMaxSizeNotExceeded($bytesWritten, $limit)
+    /**
+     * @dataProvider provideMaxSizeNotExceededTests
+     */
+    #[DataProvider('provideMaxSizeNotExceededTests')]
+    public function testMaxSizeNotExceeded($bytesWritten, $limit)
     {
         fseek($this->file, $bytesWritten - 1, SEEK_SET);
         fwrite($this->file, '0');
@@ -259,7 +267,11 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('provideBinaryFormatTests')]    public function testBinaryFormat($bytesWritten, $limit, $binaryFormat, $sizeAsString, $limitAsString, $suffix)
+    /**
+     * @dataProvider provideBinaryFormatTests
+     */
+    #[DataProvider('provideBinaryFormatTests')]
+    public function testBinaryFormat($bytesWritten, $limit, $binaryFormat, $sizeAsString, $limitAsString, $suffix)
     {
         fseek($this->file, $bytesWritten - 1, SEEK_SET);
         fwrite($this->file, '0');
@@ -406,7 +418,11 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
             ->assertRaised();
     }
 
-    #[DataProvider('uploadedFileErrorProvider')]    public function testUploadedFileError($error, $message, array $params = array(), $maxSize = null)
+    /**
+     * @dataProvider uploadedFileErrorProvider
+     */
+    #[DataProvider('uploadedFileErrorProvider')]
+    public function testUploadedFileError($error, $message, array $params = array(), $maxSize = null)
     {
         $file = new UploadedFile('/path/to/file', 'originalName', 'mime', 0, $error);
 

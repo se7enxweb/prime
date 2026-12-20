@@ -197,7 +197,11 @@ class DebugClassLoaderTest extends TestCase
         $this->assertTrue(class_exists(__NAMESPACE__.'\Fixtures\ClassAlias', true));
     }
 
-    #[DataProvider('provideDeprecatedSuper')]    public function testDeprecatedSuper($class, $super, $type)
+    /**
+     * @dataProvider provideDeprecatedSuper
+     */
+    #[DataProvider('provideDeprecatedSuper')]
+    public function testDeprecatedSuper($class, $super, $type)
     {
         set_error_handler(function () { return false; });
         $e = error_reporting(0);

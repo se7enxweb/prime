@@ -359,7 +359,11 @@ $this->assertEquals($engine, $form->getData());
         $this->mapper->mapFormsToData(array($form), $car);
     }
 
-    #[DataProvider('provideDate')]    public function testMapFormsToDataDoesNotChangeEqualDateTimeInstance($date)
+    /**
+     * @dataProvider provideDate
+     */
+    #[DataProvider('provideDate')]
+    public function testMapFormsToDataDoesNotChangeEqualDateTimeInstance($date)
     {
         $article = array();
         $publishedAt = $date;

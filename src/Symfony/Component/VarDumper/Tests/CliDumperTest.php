@@ -123,7 +123,11 @@ EOTXT
         );
     }
 
-    #[RequiresPhpExtension('xml')]    public function testXmlResource()
+    /**
+     * @requires extension xml
+     */
+    #[RequiresPhpExtension('xml')]
+    public function testXmlResource()
     {
         $var = xml_parser_create();
       $dump = $this->getDump($var);
@@ -226,7 +230,11 @@ EOTXT
         );
     }
 
-    #[RequiresFunction('Twig\Template::getSourceContext')]    public function testThrowingCaster()
+    /**
+     * @requires function Twig\Template::getSourceContext
+     */
+    #[RequiresFunction('Twig\Template::getSourceContext')]
+    public function testThrowingCaster()
     {
         $out = fopen('php://memory', 'r+b');
 
@@ -295,11 +303,14 @@ EOTXT
         );
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     * @requires PHP 5.6
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     #[RequiresPhp('5.6')]
-    /**
-     */
     public function testSpecialVars56()
     {
         $var = $this->getSpecialVars();
@@ -309,10 +320,12 @@ EOTXT
         $this->assertTrue(false !== strpos($dump, '&1 array:1 [&1]'));
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
-    /**
-     */
     public function testGlobalsNoExt()
     {
         $var = $this->getSpecialVars();
@@ -337,10 +350,12 @@ EOTXT
         $this->assertTrue(false !== strpos($out, '1 =>'));
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
-    /**
-     */
     public function testBuggyRefs()
     {
         if (\PHP_VERSION_ID >= 50600) {

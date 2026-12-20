@@ -109,7 +109,7 @@ $this->assertEquals('bar', $response->getContent());
         $dispatcher = $this->getMockBuilder('Symfony\Component\EventDispatcher\EventDispatcherInterface')->getMock();
         $dispatcher->expects($this->never())->method('dispatch');
 
-        $strategy = new InlineFragmentRenderer($this->getKernel(fn() => throw new \RuntimeException('foo')), $dispatcher);
+        $strategy = new InlineFragmentRenderer($this->getKernel(function () { throw new \RuntimeException('foo'); }), $dispatcher);
 
 $this->assertEquals('foo', $strategy->render('/', Request::create('/'))->getContent());
     }
@@ -119,7 +119,7 @@ $this->assertEquals('foo', $strategy->render('/', Request::create('/'))->getCont
         $dispatcher = $this->getMockBuilder('Symfony\Component\EventDispatcher\EventDispatcherInterface')->getMock();
         $dispatcher->expects($this->once())->method('dispatch')->with(KernelEvents::EXCEPTION);
 
-        $strategy = new InlineFragmentRenderer($this->getKernel(fn() => throw new \RuntimeException('foo')), $dispatcher);
+        $strategy = new InlineFragmentRenderer($this->getKernel(function () { throw new \RuntimeException('foo'); }), $dispatcher);
 
 $this->assertEmpty($strategy->render('/', Request::create('/'), array('ignore_errors' => true))->getContent());
     }

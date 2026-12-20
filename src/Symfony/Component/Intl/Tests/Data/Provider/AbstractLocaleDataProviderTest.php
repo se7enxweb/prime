@@ -49,7 +49,11 @@ abstract class AbstractLocaleDataProviderTest extends AbstractDataProviderTest
         $this->assertSame($this->getLocaleAliases(), $this->dataProvider->getAliases());
     }
 
-    #[DataProvider('provideLocales')]    public function testGetNames($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetNames($displayLocale)
     {
         $locales = array_keys($this->dataProvider->getNames($displayLocale));
 
@@ -71,7 +75,11 @@ abstract class AbstractLocaleDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLocaleAliases')]    public function testGetNamesSupportsAliases($alias, $ofLocale)
+    /**
+     * @dataProvider provideLocaleAliases
+     */
+    #[DataProvider('provideLocaleAliases')]
+    public function testGetNamesSupportsAliases($alias, $ofLocale)
     {
         // Can't use assertSame(), because some aliases contain scripts with
         // different collation (=order of output) than their aliased locale
@@ -82,7 +90,11 @@ abstract class AbstractLocaleDataProviderTest extends AbstractDataProviderTest
         );
     }
 
-    #[DataProvider('provideLocales')]    public function testGetName($displayLocale)
+    /**
+     * @dataProvider provideLocales
+     */
+    #[DataProvider('provideLocales')]
+    public function testGetName($displayLocale)
     {
         $names = $this->dataProvider->getNames($displayLocale);
 

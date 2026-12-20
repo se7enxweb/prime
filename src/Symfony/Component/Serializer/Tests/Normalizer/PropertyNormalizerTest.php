@@ -67,7 +67,11 @@ class PropertyNormalizerTest extends TestCase
         $this->assertEquals('bar', $obj->getBar());
     }
 
-    #[Group('legacy')]    public function testLegacyDenormalizeOnCamelCaseFormat()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyDenormalizeOnCamelCaseFormat()
     {
         $this->normalizer->setCamelizedAttributes(array('camel_case'));
         $obj = $this->normalizer->denormalize(
@@ -77,7 +81,11 @@ class PropertyNormalizerTest extends TestCase
         $this->assertEquals('value', $obj->getCamelCase());
     }
 
-    #[Group('legacy')]    public function testLegacyCamelizedAttributesNormalize()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCamelizedAttributesNormalize()
     {
         $obj = new PropertyCamelizedDummy('dunglas.fr');
         $obj->fooBar = 'les-tilleuls.coop';
@@ -98,7 +106,11 @@ class PropertyNormalizerTest extends TestCase
         ));
     }
 
-    #[Group('legacy')]    public function testLegacyCamelizedAttributesDenormalize()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyCamelizedAttributesDenormalize()
     {
         $obj = new PropertyCamelizedDummy('dunglas.fr');
         $obj->fooBar = 'les-tilleuls.coop';
@@ -151,7 +163,11 @@ class PropertyNormalizerTest extends TestCase
         $this->assertEquals('bar', $obj->getBar());
     }
 
-    #[DataProvider('provideCallbacks')]    public function testCallbacks($callbacks, $value, $result, $message)
+    /**
+     * @dataProvider provideCallbacks
+     */
+    #[DataProvider('provideCallbacks')]
+    public function testCallbacks($callbacks, $value, $result, $message)
     {
         $this->normalizer->setCallbacks($callbacks);
 

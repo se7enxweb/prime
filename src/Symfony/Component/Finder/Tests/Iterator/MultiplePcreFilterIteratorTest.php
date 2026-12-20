@@ -18,7 +18,11 @@ use Symfony\Component\Finder\Iterator\MultiplePcreFilterIterator;
 
 class MultiplePcreFilterIteratorTest extends TestCase
 {
-    #[DataProvider('getIsRegexFixtures')]    public function testIsRegex($string, $isRegex, $message)
+    /**
+     * @dataProvider getIsRegexFixtures
+     */
+    #[DataProvider('getIsRegexFixtures')]
+    public function testIsRegex($string, $isRegex, $message)
     {
         $testIterator = new TestMultiplePcreFilterIterator();
         $this->assertEquals($isRegex, $testIterator->isRegex($string), $message);

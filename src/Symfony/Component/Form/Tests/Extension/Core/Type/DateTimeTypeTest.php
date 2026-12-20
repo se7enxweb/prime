@@ -27,7 +27,11 @@ class DateTimeTypeTest extends BaseTypeTest
         parent::setUp();
     }
 
-    #[Group('legacy')]    public function testLegacyName()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testLegacyName()
     {
         $form = $this->factory->create('datetime');
 
@@ -344,7 +348,11 @@ class DateTimeTypeTest extends BaseTypeTest
         $this->assertSame('Empty', $view['time']['second']->vars['placeholder']);
     }
 
-    #[Group('legacy')]    public function testPassEmptyValueBC()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testPassEmptyValueBC()
     {
         $view = $this->factory->create(static::TESTED_TYPE, null, array(
             'empty_value' => 'Empty',
@@ -629,7 +637,11 @@ class DateTimeTypeTest extends BaseTypeTest
         $this->assertSame($expectedData, $form->getData());
     }
 
-    #[DataProvider('provideEmptyData')]    public function testSubmitNullUsesDateEmptyData($widget, $emptyData, $expectedData)
+    /**
+     * @dataProvider provideEmptyData
+     */
+    #[DataProvider('provideEmptyData')]
+    public function testSubmitNullUsesDateEmptyData($widget, $emptyData, $expectedData)
     {
         $form = $this->factory->create(static::TESTED_TYPE, null, array(
             'widget' => $widget,

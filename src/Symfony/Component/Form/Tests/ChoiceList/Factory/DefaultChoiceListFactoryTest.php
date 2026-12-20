@@ -196,7 +196,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertObjectListWithCustomValues($list);
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesEmpty()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesEmpty()
     {
         $list = $this->factory->createListFromFlippedChoices(array());
 
@@ -204,7 +208,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertSame(array(), $list->getValues());
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesFlat()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesFlat()
     {
         $list = $this->factory->createListFromFlippedChoices(
             array('a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D')
@@ -213,7 +221,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertScalarListWithChoiceValues($list);
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesFlatTraversable()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesFlatTraversable()
     {
         $list = $this->factory->createListFromFlippedChoices(
             new \ArrayIterator(array('a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D'))
@@ -222,7 +234,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertScalarListWithChoiceValues($list);
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesFlatValuesAsCallable()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesFlatValuesAsCallable()
     {
         $list = $this->factory->createListFromFlippedChoices(
             array('a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D'),
@@ -232,7 +248,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertScalarListWithCustomValues($list);
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesFlatValuesAsClosure()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesFlatValuesAsClosure()
     {
         $list = $this->factory->createListFromFlippedChoices(
             array('a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D'),
@@ -249,7 +269,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertScalarListWithCustomValues($list);
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesGrouped()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesGrouped()
     {
         $list = $this->factory->createListFromFlippedChoices(
             array(
@@ -261,7 +285,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertScalarListWithChoiceValues($list);
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesGroupedTraversable()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesGroupedTraversable()
     {
         $list = $this->factory->createListFromFlippedChoices(
             new \ArrayIterator(array(
@@ -273,7 +301,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertScalarListWithChoiceValues($list);
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesGroupedValuesAsCallable()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesGroupedValuesAsCallable()
     {
         $list = $this->factory->createListFromFlippedChoices(
             array(
@@ -286,7 +318,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertScalarListWithCustomValues($list);
     }
 
-    #[Group('legacy')]    public function testCreateFromFlippedChoicesGroupedValuesAsClosure()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateFromFlippedChoicesGroupedValuesAsClosure()
     {
         $list = $this->factory->createListFromFlippedChoices(
             array(
@@ -738,7 +774,11 @@ class DefaultChoiceListFactoryTest extends TestCase
         $this->assertFlatViewWithAttr($view);
     }
 
-    #[Group('legacy')]    public function testCreateViewForFlatLegacyChoiceList()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateViewForFlatLegacyChoiceList()
     {
         // legacy ChoiceList instances provide legacy ChoiceView objects
         $preferred = array(new LegacyChoiceView('x', 'x', 'Preferred'));
@@ -759,7 +799,11 @@ $view = $this->factory->createView(new LegacyChoiceListAdapter($list));
         $this->assertEquals(array(new ChoiceView('x', 'x', 'Preferred')), $view->preferredChoices);
     }
 
-    #[Group('legacy')]    public function testCreateViewForNestedLegacyChoiceList()
+    /**
+     * @group legacy
+     */
+    #[Group('legacy')]
+    public function testCreateViewForNestedLegacyChoiceList()
     {
         // legacy ChoiceList instances provide legacy ChoiceView objects
         $preferred = array('Section 1' => array(new LegacyChoiceView('x', 'x', 'Preferred')));

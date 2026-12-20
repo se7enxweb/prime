@@ -21,6 +21,9 @@ use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\EmailValidator;
 use Symfony\Component\Validator\Validation;
 
+/**
+ * @group dns-sensitive
+ */
 #[Group('dns-sensitive')]
 class EmailValidatorTest extends AbstractConstraintValidatorTest
 {
@@ -57,7 +60,11 @@ class EmailValidatorTest extends AbstractConstraintValidatorTest
         $this->validator->validate(new \stdClass(), new Email());
     }
 
-    #[DataProvider('getValidEmails')]    public function testValidEmails($email)
+    /**
+     * @dataProvider getValidEmails
+     */
+    #[DataProvider('getValidEmails')]
+    public function testValidEmails($email)
     {
         $this->validator->validate($email, new Email());
 
@@ -73,7 +80,11 @@ class EmailValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[DataProvider('getInvalidEmails')]    public function testInvalidEmails($email)
+    /**
+     * @dataProvider getInvalidEmails
+     */
+    #[DataProvider('getInvalidEmails')]
+    public function testInvalidEmails($email)
     {
         $constraint = new Email(array(
             'message' => 'myMessage',
@@ -106,10 +117,12 @@ class EmailValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
+    /**
+     * @dataProvider getDnsChecks
+     * @requires function Symfony\Bridge\PhpUnit\DnsMock::withMockedHosts
+     */
     #[DataProvider('getDnsChecks')]
     #[RequiresFunction('Symfony\Bridge\PhpUnit\DnsMock::withMockedHosts')]
-    /**
-     */
     public function testDnsChecks($type, $violation)
     {
         DnsMock::withMockedHosts(array('example.com' => array(array('type' => $violation ? false : $type))));
@@ -143,7 +156,11 @@ class EmailValidatorTest extends AbstractConstraintValidatorTest
         );
     }
 
-    #[RequiresFunction('Symfony\Bridge\PhpUnit\DnsMock::withMockedHosts')]    public function testHostnameIsProperlyParsed()
+    /**
+     * @requires function Symfony\Bridge\PhpUnit\DnsMock::withMockedHosts
+     */
+    #[RequiresFunction('Symfony\Bridge\PhpUnit\DnsMock::withMockedHosts')]
+    public function testHostnameIsProperlyParsed()
     {
         DnsMock::withMockedHosts(array('baz.com' => array(array('type' => 'MX'))));
 
@@ -155,7 +172,11 @@ class EmailValidatorTest extends AbstractConstraintValidatorTest
         $this->assertNoViolation();
     }
 
-    #[DataProvider('provideCheckTypes')]    public function testEmptyHostIsNotValid($checkType, $violation)
+    /**
+     * @dataProvider provideCheckTypes
+     */
+    #[DataProvider('provideCheckTypes')]
+    public function testEmptyHostIsNotValid($checkType, $violation)
     {
         $this->validator->validate(
             'foo@bar.fr@',

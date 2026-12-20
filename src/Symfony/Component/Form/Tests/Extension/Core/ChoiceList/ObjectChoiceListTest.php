@@ -31,9 +31,10 @@ class ObjectChoiceListTest_EntityWithToString
     }
 }
 
-#[Group('legacy')]
 /**
+ * @group legacy
  */
+#[Group('legacy')]
 class ObjectChoiceListTest extends AbstractChoiceListTest
 {
     private $obj1;

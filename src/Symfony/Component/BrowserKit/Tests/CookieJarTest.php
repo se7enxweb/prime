@@ -116,7 +116,11 @@ class CookieJarTest extends TestCase
         $this->assertEquals($timestamp, $phpCookie->getExpiresTime());
     }
 
-    #[DataProvider('provideAllValuesValues')]    public function testAllValues($uri, $values)
+    /**
+     * @dataProvider provideAllValuesValues
+     */
+    #[DataProvider('provideAllValuesValues')]
+    public function testAllValues($uri, $values)
     {
         $cookieJar = new CookieJar();
         $cookieJar->set($cookie1 = new Cookie('foo_nothing', 'foo'));
