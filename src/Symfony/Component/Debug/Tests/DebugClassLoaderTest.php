@@ -127,7 +127,7 @@ class DebugClassLoaderTest extends TestCase
             // Error stacking works around the bug above and everything is fine.
 
             eval('
-                namespace '.__NAMESPACE__.');
+                namespace '.__NAMESPACE__.';
                 class ChildTestingStacking extends TestingStacking { function foo($bar) {} }
             ');
             $this->fail('ContextErrorException expected');
