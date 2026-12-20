@@ -35,7 +35,39 @@ It is NOT affiliated with Fabien Potencier or the upstream Symfony project.
    `str_starts_with()`, `str_ends_with()`, `get_debug_type()` and `\ValueError`
    on PHP 7.4.
 
+### Fixes
+
+ * Reflection `setAccessible(true)` calls removed in 2.9.0.0 are back,
+   guarded by `PHP_VERSION_ID < 80100` (a no-op since 8.1, deprecated in
+   8.5). PHP 7.4 and 8.0 need them: without them `PropertyNormalizer`,
+   `PropertyMetadata`, `ExceptionListener`, `AssetExtension`,
+   `AssetsHelper`, `TableHelper`, `FatalErrorException`,
+   `ConfigDebugCommand` and the PhpUnit bridge's `DeprecationErrorHandler`
+   failed on private and protected members.
+ * Form `NumberToLocalizedStringTransformer` and
+   `PercentToLocalizedStringTransformer`: since PHP 8.4
+   `NumberFormatter::parse()` reports a byte offset, so the "unrecognized
+   characters" message lost characters after a multibyte grouping
+   separator (`"oo8"` instead of `"foo8"`). Fixed for PHP 8.4+.
+ * Twig bridge: the `trans` and `transchoice` tags pass the template
+   `Source` to `SyntaxError`; with Twig 2 a template name there turned the
+   syntax error into a `TypeError`.
+
 ### Test suite
+
+ * The `tty` group (console question/dialog helpers, TTY processes) and
+   the new `network` group (reason phrases against the live IANA
+   registry) are left out of the default run; CI runs `tty` under a
+   pseudo-terminal and `network` as an informational step. The live
+   registry now uses the RFC 9110 phrases for 413 ("Content Too Large")
+   and 422 ("Unprocessable Content"); `Response::$statusTexts` keeps the
+   2.8 phrases.
+ * The bundled IANA registry schema accepts the current registry format.
+ * `phpunit.9.xml.dist` reports PHP warnings and notices instead of
+   converting them to exceptions, as PHPUnit 10+ does.
+ * The `ocramius/proxy-manager` dev dependency is limited to `~0.4|~1.0`
+   (the ProxyManager bridge is written against `Zend\Code`; 2.x uses
+   laminas-code).
 
  * Test metadata: every PHPUnit 11 attribute now sits on its own line (written
    on the declaration line, PHP 7.4 read it as a comment that swallowed the

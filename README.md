@@ -656,6 +656,15 @@ a blocking `composer audit`, and the full PHPUnit suite:
 | 7.4, 8.0, 8.1 | 9.6 | `phpunit.9.xml.dist` |
 | 8.2, 8.3, 8.4, 8.5, 8.6 | 11.5 | `phpunit.xml.dist` |
 
+The `tty` group needs a terminal and the `network` group the live internet; both are left
+out of the default run. CI runs `tty` under a pseudo-terminal and `network` as an
+informational step:
+
+```bash
+script -qec "phpunit -c phpunit.xml.dist --group tty" /dev/null
+phpunit -c phpunit.xml.dist --group network
+```
+
 Test classes carry both PHPUnit 11 attributes and the equivalent docblock annotations
 (`@dataProvider`, `@group`, `@requires` ...), so both PHPUnit lines see the same metadata.
 PHPUnit is installed separately (global install or PHAR) because the bundled

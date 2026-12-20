@@ -85,12 +85,16 @@ class NumberFormatterTest extends AbstractNumberFormatterTest
 
     public static function parseProvider()
     {
+        // PHP 8.6's intl extension leaves the position untouched when parsing
+        // fails; earlier versions report where ICU stopped.
+        $failedPosition = \PHP_VERSION_ID >= 80600 ? 0 : 1;
+
         return array(
             array('prefix1', false, '->parse() does not parse a number with a string prefix.', 0),
             array('1.4suffix', (float) 1.4, '->parse() parses a number with a string suffix.', 3),
             array('-.4suffix', (float) -0.4, '->parse() parses a negative dot float with suffix.', 3),
-            array('-123,4', false, '->parse() does not parse when invalid grouping used.', 1),
-            array('-123,4567', false, '->parse() does not parse when invalid grouping used.', 1),
+            array('-123,4', false, '->parse() does not parse when invalid grouping used.', $failedPosition),
+            array('-123,4567', false, '->parse() does not parse when invalid grouping used.', $failedPosition),
             array('-123,,456', -123.0, '->parse() does not parse when invalid grouping used.', 4),
             array('-123,,456', -123.0, '->parse() parses when grouping is disabled.', 4, false),
             array('239.', 239.0, '->parse() parses when string ends with decimal separator.', 4, false),
