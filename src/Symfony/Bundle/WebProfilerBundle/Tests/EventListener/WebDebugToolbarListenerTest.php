@@ -30,6 +30,9 @@ class WebDebugToolbarListenerTest extends TestCase
     {
         $listener = new WebDebugToolbarListener($this->getTwigMock());
         $m = new \ReflectionMethod($listener, 'injectToolbar');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $response = new Response($content);
 

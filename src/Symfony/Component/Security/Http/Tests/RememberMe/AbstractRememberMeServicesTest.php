@@ -313,6 +313,9 @@ class AbstractRememberMeServicesTest extends TestCase
     {
         $reflection = new \ReflectionClass(\get_class($object));
         $reflectionMethod = $reflection->getMethod($method);
+        if (\PHP_VERSION_ID < 80100) {
+            $reflectionMethod->setAccessible(true);
+        }
 
         return $reflectionMethod->invokeArgs($object, $args);
     }

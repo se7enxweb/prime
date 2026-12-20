@@ -32,6 +32,9 @@ class MemoryDataCollectorTest extends TestCase
     {
         $collector = new MemoryDataCollector();
         $method = new \ReflectionMethod($collector, 'convertToBytes');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $this->assertEquals($bytes, $method->invoke($collector, $limit));
     }
 

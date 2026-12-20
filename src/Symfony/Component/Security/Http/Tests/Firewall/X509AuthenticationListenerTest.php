@@ -42,6 +42,9 @@ class X509AuthenticationListenerTest extends TestCase
         $listener = new X509AuthenticationListener($tokenStorage, $authenticationManager, 'TheProviderKey');
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
         $this->assertSame($result, array($user, $credentials));
@@ -71,6 +74,9 @@ class X509AuthenticationListenerTest extends TestCase
         $listener = new X509AuthenticationListener($tokenStorage, $authenticationManager, 'TheProviderKey');
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
         $this->assertSame($result, array($emailAddress, $credentials));
@@ -99,6 +105,9 @@ class X509AuthenticationListenerTest extends TestCase
         $listener = new X509AuthenticationListener($tokenStorage, $authenticationManager, 'TheProviderKey');
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
     }
@@ -118,6 +127,9 @@ class X509AuthenticationListenerTest extends TestCase
         $listener = new X509AuthenticationListener($tokenStorage, $authenticationManager, 'TheProviderKey', 'TheUserKey', 'TheCredentialsKey');
 
         $method = new \ReflectionMethod($listener, 'getPreAuthenticatedData');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $result = $method->invokeArgs($listener, array($request));
         $this->assertSame($result, $userCredentials);

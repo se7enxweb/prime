@@ -70,6 +70,9 @@ class SymfonyStyleWithForcedLineLength extends SymfonyStyle
         parent::__construct($input, $output);
 
         $ref = new \ReflectionProperty(get_parent_class($this), 'lineLength');
+        if (\PHP_VERSION_ID < 80100) {
+            $ref->setAccessible(true);
+        }
         $ref->setValue($this, 120);
     }
 }

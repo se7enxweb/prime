@@ -47,6 +47,9 @@ class LegacyApacheMatcherDumperTest extends TestCase
     public function testEscapePattern($src, $dest, $char, $with, $message)
     {
         $r = new \ReflectionMethod(new ApacheMatcherDumper($this->getRouteCollection()), 'escape');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
         $this->assertEquals($dest, $r->invoke(null, $src, $char, $with), $message);
     }
 

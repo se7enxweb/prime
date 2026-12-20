@@ -903,6 +903,9 @@ $container->loadFromExtension('project', array('foo' => 'bar'));
         $reflectionClass = new \ReflectionClass($class);
 
         $r = new \ReflectionProperty($container, 'resources');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
         $resources = $r->getValue($container);
 
         $classInList = false;

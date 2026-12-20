@@ -699,6 +699,9 @@ class ResponseTest extends ResponseTestCase
         $response->setStatusCode($code, $text);
 
         $statusText = new \ReflectionProperty($response, 'statusText');
+        if (\PHP_VERSION_ID < 80100) {
+            $statusText->setAccessible(true);
+        }
 
         $this->assertEquals($expectedText, $statusText->getValue($response));
     }

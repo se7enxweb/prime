@@ -60,6 +60,9 @@ class PropertyNormalizer extends AbstractNormalizer
 
             // Override visibility
             if (!$property->isPublic()) {
+                if (\PHP_VERSION_ID < 80100) {
+                    $property->setAccessible(true);
+                }
             }
 
             $attributeValue = $property->getValue($object);
@@ -115,6 +118,9 @@ class PropertyNormalizer extends AbstractNormalizer
 
                 // Override visibility
                 if (!$property->isPublic()) {
+                    if (\PHP_VERSION_ID < 80100) {
+                        $property->setAccessible(true);
+                    }
                 }
 
                 $property->setValue($object, $value);

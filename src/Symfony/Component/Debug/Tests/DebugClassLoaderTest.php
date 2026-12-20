@@ -50,6 +50,9 @@ class DebugClassLoaderTest extends TestCase
             if (is_array($function) && $function[0] instanceof DebugClassLoader) {
                 $reflClass = new \ReflectionClass($function[0]);
                 $reflProp = $reflClass->getProperty('classLoader');
+                if (\PHP_VERSION_ID < 80100) {
+                    $reflProp->setAccessible(true);
+                }
 
                 $this->assertNotInstanceOf('Symfony\Component\Debug\DebugClassLoader', $reflProp->getValue($function[0]));
 

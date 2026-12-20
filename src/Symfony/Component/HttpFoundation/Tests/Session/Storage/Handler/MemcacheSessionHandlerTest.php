@@ -139,6 +139,9 @@ $this->assertNotFalse($this->storage->gc(123));
     public function testGetConnection()
     {
         $method = new \ReflectionMethod($this->storage, 'getMemcache');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $this->assertInstanceOf('\Memcache', $method->invoke($this->storage));
     }

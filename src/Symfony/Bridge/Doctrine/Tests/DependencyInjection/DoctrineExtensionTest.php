@@ -73,6 +73,9 @@ class DoctrineExtensionTest extends TestCase
 
         $reflection = new \ReflectionClass(\get_class($this->extension));
         $method = $reflection->getMethod('fixManagersAutoMappings');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $method->invoke($this->extension, $emConfigs, $bundles);
     }
@@ -161,6 +164,9 @@ class DoctrineExtensionTest extends TestCase
 
         $reflection = new \ReflectionClass(\get_class($this->extension));
         $method = $reflection->getMethod('fixManagersAutoMappings');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $newEmConfigs = $method->invoke($this->extension, $emConfigs, $bundles);
 
@@ -263,6 +269,9 @@ class DoctrineExtensionTest extends TestCase
     {
         $method = new \ReflectionMethod($this->extension, 'loadObjectManagerCacheDriver');
 
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $method->invokeArgs($this->extension, array($objectManager, $container, $cacheName));
     }

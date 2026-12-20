@@ -1606,6 +1606,9 @@ class RequestTest extends TestCase
         $request = new Request();
 
         $me = new \ReflectionMethod($request, 'getUrlencodedPrefix');
+        if (\PHP_VERSION_ID < 80100) {
+            $me->setAccessible(true);
+        }
 
         $this->assertSame($expect, $me->invoke($request, $string, $prefix));
     }
@@ -1628,6 +1631,9 @@ class RequestTest extends TestCase
     {
         $class = new \ReflectionClass('Symfony\\Component\\HttpFoundation\\Request');
         $property = $class->getProperty('httpMethodParameterOverride');
+        if (\PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
         $property->setValue(null, false);
     }
 

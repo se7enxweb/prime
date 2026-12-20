@@ -83,6 +83,9 @@ class FileProfilerStorageTest extends AbstractProfilerStorageTest
     {
         $r = new \ReflectionMethod($this->storage, 'readLineFromFile');
 
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         $h = tmpfile();
 

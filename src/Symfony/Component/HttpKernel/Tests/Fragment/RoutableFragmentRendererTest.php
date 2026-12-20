@@ -83,6 +83,9 @@ class RoutableFragmentRendererTest extends TestCase
         $renderer = $this->createMock('Symfony\Component\HttpKernel\Fragment\RoutableFragmentRenderer');
         $r = new \ReflectionObject($renderer);
         $m = $r->getMethod('generateFragmentUri');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         return $m->invoke($renderer, $reference, $request, $absolute);
     }

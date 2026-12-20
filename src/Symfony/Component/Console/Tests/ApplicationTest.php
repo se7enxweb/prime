@@ -168,6 +168,9 @@ class ApplicationTest extends TestCase
         // simulate --help
         $r = new \ReflectionObject($application);
         $p = $r->getProperty('wantHelps');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $p->setValue($application, true);
         $command = $application->get('foo:bar');
         $this->assertInstanceOf('Symfony\Component\Console\Command\HelpCommand', $command, '->get() returns the help command if --help is provided as the input');

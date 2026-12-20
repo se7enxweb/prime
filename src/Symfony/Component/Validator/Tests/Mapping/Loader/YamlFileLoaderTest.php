@@ -36,6 +36,9 @@ class YamlFileLoaderTest extends TestCase
         $this->assertFalse($loader->loadClassMetadata($metadata));
 
         $r = new \ReflectionProperty($loader, 'classes');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
         $this->assertSame(array(), $r->getValue($loader));
     }
 

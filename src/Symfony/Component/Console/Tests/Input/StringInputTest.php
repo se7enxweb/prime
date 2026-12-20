@@ -30,6 +30,9 @@ class StringInputTest extends TestCase
         $input = new StringInput($input);
         $r = new \ReflectionClass('Symfony\Component\Console\Input\ArgvInput');
         $p = $r->getProperty('tokens');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $this->assertEquals($tokens, $p->getValue($input), $message);
     }
 

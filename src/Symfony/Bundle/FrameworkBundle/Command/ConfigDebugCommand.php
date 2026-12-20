@@ -101,6 +101,9 @@ EOF
         $kernel->boot();
 
         $method = new \ReflectionMethod($kernel, 'buildContainer');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $container = $method->invoke($kernel);
         $container->getCompiler()->compile($container);
 

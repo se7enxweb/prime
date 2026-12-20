@@ -35,6 +35,9 @@ class ClassCollectionLoaderTest extends TestCase
 
         $r = new \ReflectionClass('Symfony\Component\ClassLoader\ClassCollectionLoader');
         $m = $r->getMethod('getOrderedClasses');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $ordered = $m->invoke(null, array('CTFoo'));
 
@@ -66,6 +69,9 @@ class ClassCollectionLoaderTest extends TestCase
 
         $r = new \ReflectionClass('Symfony\Component\ClassLoader\ClassCollectionLoader');
         $m = $r->getMethod('getOrderedClasses');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $ordered = $m->invoke(null, $classes);
 
@@ -125,6 +131,9 @@ class ClassCollectionLoaderTest extends TestCase
 
         $r = new \ReflectionClass('Symfony\Component\ClassLoader\ClassCollectionLoader');
         $m = $r->getMethod('getOrderedClasses');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $ordered = $m->invoke(null, $classes);
 
@@ -167,6 +176,9 @@ class ClassCollectionLoaderTest extends TestCase
 
         $r = new \ReflectionClass('Symfony\Component\ClassLoader\ClassCollectionLoader');
         $m = $r->getMethod('getOrderedClasses');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $ordered = $m->invoke(null, $classes);
 

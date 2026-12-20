@@ -248,6 +248,9 @@ class TableHelper extends Helper
     public function render(OutputInterface $output)
     {
         $p = new \ReflectionProperty($this->table, 'output');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $p->setValue($this->table, $output);
 
         $this->table->render();

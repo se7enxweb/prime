@@ -83,6 +83,9 @@ class ProcessBuilderTest extends TestCase
 
         $r = new \ReflectionObject($pb);
         $p = $r->getProperty('timeout');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
 
         $this->assertNull($p->getValue($pb));
     }

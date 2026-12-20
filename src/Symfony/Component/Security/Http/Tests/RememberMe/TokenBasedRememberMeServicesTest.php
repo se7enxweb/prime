@@ -259,6 +259,9 @@ class TokenBasedRememberMeServicesTest extends TestCase
     {
         $service = $this->getService();
         $r = new \ReflectionMethod($service, 'generateCookieValue');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         return $r->invoke($service, $class, $username, $expires, $password);
     }
@@ -267,6 +270,9 @@ class TokenBasedRememberMeServicesTest extends TestCase
     {
         $service = $this->getService();
         $r = new \ReflectionMethod($service, 'encodeCookie');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         return $r->invoke($service, $parts);
     }

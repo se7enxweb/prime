@@ -146,6 +146,9 @@ class KernelTest extends TestCase
 
         $reflection = new \ReflectionClass(\get_class($kernel));
         $method = $reflection->getMethod('buildContainer');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
         $method->invoke($kernel);
 
         $found = false;
@@ -860,6 +863,9 @@ EOF;
             ->willReturn($bundles)
         ;
         $p = new \ReflectionProperty($kernel, 'rootDir');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $p->setValue($kernel, __DIR__.'/Fixtures');
 
         return $kernel;
@@ -872,6 +878,9 @@ EOF;
             ->onlyMethods($methods)
             ->getMock();
         $p = new \ReflectionProperty($kernel, 'rootDir');
+        if (\PHP_VERSION_ID < 80100) {
+            $p->setAccessible(true);
+        }
         $p->setValue($kernel, __DIR__.'/Fixtures');
 
         return $kernel;

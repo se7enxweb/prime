@@ -279,9 +279,15 @@ class StoreTest extends TestCase
     {
         $r = new \ReflectionObject($this->store);
         $m = $r->getMethod('getMetadata');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         if ($key instanceof Request) {
             $m1 = $r->getMethod('getCacheKey');
+            if (\PHP_VERSION_ID < 80100) {
+                $m1->setAccessible(true);
+            }
             $key = $m1->invoke($this->store, $key);
         }
 
@@ -292,6 +298,9 @@ class StoreTest extends TestCase
     {
         $r = new \ReflectionObject($this->store);
         $m = $r->getMethod('getPath');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         return $m->invoke($this->store, $key);
     }

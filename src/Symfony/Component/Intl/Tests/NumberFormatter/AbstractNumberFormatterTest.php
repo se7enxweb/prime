@@ -620,6 +620,9 @@ abstract class AbstractNumberFormatterTest extends TestCase
         $currencyFormatter = static::getNumberFormatter('en', NumberFormatter::CURRENCY);
 
         $r = new \ReflectionProperty('Symfony\Component\Intl\NumberFormatter\NumberFormatter', 'enSymbols');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
         $expected = $r->getValue(null);
 
         for ($i = 0; $i <= 17; ++$i) {
@@ -634,6 +637,9 @@ abstract class AbstractNumberFormatterTest extends TestCase
         $currencyFormatter = static::getNumberFormatter('en', NumberFormatter::CURRENCY);
 
         $r = new \ReflectionProperty('Symfony\Component\Intl\NumberFormatter\NumberFormatter', 'enTextAttributes');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
         $expected = $r->getValue(null);
 
         for ($i = 0; $i <= 5; ++$i) {

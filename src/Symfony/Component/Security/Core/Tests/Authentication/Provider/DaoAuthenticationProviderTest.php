@@ -26,6 +26,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = $this->getProvider('fabien');
         $method = new \ReflectionMethod($provider, 'retrieveUser');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $method->invoke($provider, 'fabien', $this->getSupportedToken());
     }
@@ -45,6 +48,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = new DaoAuthenticationProvider($userProvider, $this->getMockBuilder('Symfony\\Component\\Security\\Core\\User\\UserCheckerInterface')->getMock(), 'key', $this->getMockBuilder('Symfony\\Component\\Security\\Core\\Encoder\\EncoderFactoryInterface')->getMock());
         $method = new \ReflectionMethod($provider, 'retrieveUser');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $method->invoke($provider, 'fabien', $this->getSupportedToken());
     }
@@ -64,6 +70,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = new DaoAuthenticationProvider($userProvider, $this->getMockBuilder('Symfony\\Component\\Security\\Core\\User\\UserCheckerInterface')->getMock(), 'key', $this->getMockBuilder('Symfony\\Component\\Security\\Core\\Encoder\\EncoderFactoryInterface')->getMock());
         $method = new \ReflectionMethod($provider, 'retrieveUser');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $method->invoke($provider, 'fabien', $this->getSupportedToken());
     }
@@ -85,6 +94,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = new DaoAuthenticationProvider($userProvider, $this->getMockBuilder('Symfony\\Component\\Security\\Core\\User\\UserCheckerInterface')->getMock(), 'key', $this->getMockBuilder('Symfony\\Component\\Security\\Core\\Encoder\\EncoderFactoryInterface')->getMock());
         $reflection = new \ReflectionMethod($provider, 'retrieveUser');
+        if (\PHP_VERSION_ID < 80100) {
+            $reflection->setAccessible(true);
+        }
         $result = $reflection->invoke($provider, null, $token);
 
         $this->assertSame($user, $result);
@@ -103,6 +115,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = new DaoAuthenticationProvider($userProvider, $this->getMockBuilder('Symfony\\Component\\Security\\Core\\User\\UserCheckerInterface')->getMock(), 'key', $this->getMockBuilder('Symfony\\Component\\Security\\Core\\Encoder\\EncoderFactoryInterface')->getMock());
         $method = new \ReflectionMethod($provider, 'retrieveUser');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $this->assertSame($user, $method->invoke($provider, 'fabien', $this->getSupportedToken()));
     }
@@ -121,6 +136,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = $this->getProvider(null, null, $encoder);
         $method = new \ReflectionMethod($provider, 'checkAuthentication');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $token = $this->getSupportedToken();
         $token
@@ -149,6 +167,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = $this->getProvider(null, null, $encoder);
         $method = new \ReflectionMethod($provider, 'checkAuthentication');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $token = $this->getSupportedToken();
         $token
@@ -180,6 +201,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = $this->getProvider(null, null, $encoder);
         $method = new \ReflectionMethod($provider, 'checkAuthentication');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $token = $this->getSupportedToken();
         $token->expects($this->once())
@@ -218,6 +242,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = $this->getProvider();
         $reflection = new \ReflectionMethod($provider, 'checkAuthentication');
+        if (\PHP_VERSION_ID < 80100) {
+            $reflection->setAccessible(true);
+        }
         $reflection->invoke($provider, $dbUser, $token);
     }
 
@@ -244,6 +271,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = $this->getProvider();
         $reflection = new \ReflectionMethod($provider, 'checkAuthentication');
+        if (\PHP_VERSION_ID < 80100) {
+            $reflection->setAccessible(true);
+        }
         $reflection->invoke($provider, $dbUser, $token);
     }
 
@@ -258,6 +288,9 @@ class DaoAuthenticationProviderTest extends TestCase
 
         $provider = $this->getProvider(null, null, $encoder);
         $method = new \ReflectionMethod($provider, 'checkAuthentication');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $token = $this->getSupportedToken();
         $token->expects($this->once())

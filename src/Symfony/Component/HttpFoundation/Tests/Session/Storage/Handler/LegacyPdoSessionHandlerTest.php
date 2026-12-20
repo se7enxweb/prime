@@ -112,6 +112,9 @@ class LegacyPdoSessionHandlerTest extends TestCase
         $storage = new LegacyPdoSessionHandler($this->pdo, array('db_table' => 'sessions'), array());
 
         $method = new \ReflectionMethod($storage, 'getConnection');
+        if (\PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         $this->assertInstanceOf('\PDO', $method->invoke($storage));
     }

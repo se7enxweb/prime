@@ -59,9 +59,15 @@ class StopwatchTest extends TestCase
         $stopwatch = new Stopwatch();
 
         $sections = new \ReflectionProperty('Symfony\Component\Stopwatch\Stopwatch', 'sections');
+        if (\PHP_VERSION_ID < 80100) {
+            $sections->setAccessible(true);
+        }
         $section = $sections->getValue($stopwatch);
 
         $events = new \ReflectionProperty('Symfony\Component\Stopwatch\Section', 'events');
+        if (\PHP_VERSION_ID < 80100) {
+            $events->setAccessible(true);
+        }
 
         $stopwatchMockEvent = $this->getMockBuilder('Symfony\Component\Stopwatch\StopwatchEvent')
             ->setConstructorArgs(array(microtime(true) * 1000))

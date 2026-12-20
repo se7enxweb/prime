@@ -43,6 +43,9 @@ class TwigExtractorTest extends TestCase
         $catalogue = new MessageCatalogue('en');
 
         $m = new \ReflectionMethod($extractor, 'extractTemplate');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
         $m->invoke($extractor, $template, $catalogue);
 
         foreach ($messages as $key => $domain) {

@@ -466,6 +466,9 @@ abstract class FileValidatorTest extends AbstractConstraintValidatorTest
             // access FileValidator::factorizeSizes() private method to format max file size
             $reflection = new \ReflectionClass(\get_class(new FileValidator()));
             $method = $reflection->getMethod('factorizeSizes');
+            if (\PHP_VERSION_ID < 80100) {
+                $method->setAccessible(true);
+            }
             list($sizeAsString, $limit, $suffix) = $method->invokeArgs(new FileValidator(), array(0, UploadedFile::getMaxFilesize(), false));
 
             // it correctly parses the maxSize option and not only uses simple string comparison

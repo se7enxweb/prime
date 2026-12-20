@@ -44,7 +44,13 @@ class ExceptionListenerTest extends TestCase
         $l = new ExceptionListener('foo', $logger);
 
         $_logger = new \ReflectionProperty(\get_class($l), 'logger');
+        if (\PHP_VERSION_ID < 80100) {
+            $_logger->setAccessible(true);
+        }
         $_controller = new \ReflectionProperty(\get_class($l), 'controller');
+        if (\PHP_VERSION_ID < 80100) {
+            $_controller->setAccessible(true);
+        }
 
         $this->assertSame($logger, $_logger->getValue($l));
         $this->assertSame('foo', $_controller->getValue($l));

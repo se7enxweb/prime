@@ -50,6 +50,9 @@ abstract class AbstractHandlerTest extends TestCase
     protected function assertStreamEmpty(TokenStream $stream)
     {
         $property = new \ReflectionProperty($stream, 'tokens');
+        if (\PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
 
         $this->assertEquals(array(), $property->getValue($stream));
     }

@@ -78,6 +78,9 @@ class ArrayNodeTest extends TestCase
         $node = new ArrayNode('foo');
 
         $r = new \ReflectionMethod($node, 'preNormalize');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         $this->assertSame($normalized, $r->invoke($node, $denormalized));
     }
@@ -120,6 +123,9 @@ class ArrayNodeTest extends TestCase
         $rootNode->addChild($fiveNode);
         $rootNode->addChild(new ScalarNode('string_key'));
         $r = new \ReflectionMethod($rootNode, 'normalizeValue');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         $this->assertSame($normalized, $r->invoke($rootNode, $denormalized));
     }
@@ -167,6 +173,9 @@ class ArrayNodeTest extends TestCase
         $node->addChild($scalar2);
 
         $r = new \ReflectionMethod($node, 'normalizeValue');
+        if (\PHP_VERSION_ID < 80100) {
+            $r->setAccessible(true);
+        }
 
         $this->assertSame($normalized, $r->invoke($node, $prenormalized));
     }

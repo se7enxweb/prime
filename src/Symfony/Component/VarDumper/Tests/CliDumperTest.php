@@ -341,6 +341,9 @@ EOTXT
         $cloner = new VarCloner();
 
         $refl = new \ReflectionProperty($cloner, 'useExt');
+        if (\PHP_VERSION_ID < 80100) {
+            $refl->setAccessible(true);
+        }
         $refl->setValue($cloner, false);
 
         $data = $cloner->cloneVar($var);

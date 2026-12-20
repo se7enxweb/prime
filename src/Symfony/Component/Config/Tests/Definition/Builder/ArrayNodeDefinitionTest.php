@@ -273,6 +273,9 @@ class ArrayNodeDefinitionTest extends TestCase
     protected function getField($object, $field)
     {
         $reflection = new \ReflectionProperty($object, $field);
+        if (\PHP_VERSION_ID < 80100) {
+            $reflection->setAccessible(true);
+        }
 
         return $reflection->getValue($object);
     }

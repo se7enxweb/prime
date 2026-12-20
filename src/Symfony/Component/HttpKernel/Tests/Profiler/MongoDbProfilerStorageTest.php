@@ -104,6 +104,9 @@ class MongoDbProfilerStorageTest extends AbstractProfilerStorageTest
     public function testDsnParser($dsn, $expected)
     {
         $m = new \ReflectionMethod($this->storage, 'parseDsn');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
 
         $this->assertEquals($expected, $m->invoke($this->storage, $dsn));
     }
@@ -142,6 +145,9 @@ class MongoDbProfilerStorageTest extends AbstractProfilerStorageTest
     {
         $this->storage = new MongoDbProfilerStorage('mongodb://localhost/symfony_tests/profiler_data', '', '', 86400);
         $m = new \ReflectionMethod($this->storage, 'getMongo');
+        if (\PHP_VERSION_ID < 80100) {
+            $m->setAccessible(true);
+        }
         try {
             $m->invoke($this->storage);
         } catch (\MongoConnectionException $e) {

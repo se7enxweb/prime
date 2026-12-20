@@ -281,6 +281,9 @@ class TwigExtensionTest extends TestCase
 
         $tokenParsers = $container->get('twig.extension.debug.stopwatch')->getTokenParsers();
         $stopwatchIsAvailable = new \ReflectionProperty($tokenParsers[0], 'stopwatchIsAvailable');
+        if (\PHP_VERSION_ID < 80100) {
+            $stopwatchIsAvailable->setAccessible(true);
+        }
 
         $this->assertSame($expected, $stopwatchIsAvailable->getValue($tokenParsers[0]));
     }
