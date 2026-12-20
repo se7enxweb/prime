@@ -26,7 +26,7 @@ class ConcreteProxy extends AbstractProxy
 
 class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \SessionHandlerInterface
 {
-    public function open(string $savePath, string $sessionName): bool
+    public function open($savePath, $sessionName): bool
     {
         return false;
     }
@@ -37,23 +37,23 @@ class ConcreteSessionHandlerInterfaceProxy extends AbstractProxy implements \Ses
     }
 
     #[\ReturnTypeWillChange]
-    public function read(string $id)
+    public function read($id)
     {
         return false;
     }
 
-    public function write(string $id, string $data): bool
+    public function write($id, $data): bool
     {
         return false;
     }
 
-    public function destroy(string $id): bool
+    public function destroy($id): bool
     {
         return false;
     }
 
     #[\ReturnTypeWillChange]
-    public function gc(int $maxLifetime)
+    public function gc($maxLifetime)
     {
         return 0;
     }
